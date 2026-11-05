@@ -1140,6 +1140,7 @@ let game = null;
 let tasksTab = 'route';
 let tasksStage = 'days-1-30';
 let myDayTab = 'task';
+let knowledgeTab = 'library';
 let workCalendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let workWeekCursor = new Date();
 
@@ -1433,10 +1434,7 @@ function renderHome() {
         <article class="daily-panel daily-reflection ${myDayTab === 'reflection' ? 'active' : ''}" data-my-day-panel="reflection"><span class="daily-panel-mark">Короткий вывод</span><small>${activeWeek.reflection}</small><label><span>Что сегодня стало понятнее?</span><textarea data-daily-reflection="${dayNumber}" rows="4" placeholder="Один результат, наблюдение или вопрос на завтра">${escapeHtml(reflection)}</textarea></label><div class="reflection-save-status" data-reflection-status>${reflection.trim() ? '✓ Сохранено' : 'Сохраняется автоматически'}</div></article>
       </div>
     </section>
-    <section class="opportunity-zone">
-      <div class="section-head opportunity-head"><div><span class="eyebrow">Навигатор возможностей</span><h2>Выберите трек. Запустите действие.</h2><p>Официальные направления и возможности Росмолодёжи для специалистов и молодёжи.</p></div><span class="opportunity-stamp">8 треков<br>возможностей</span></div>
-      <div class="track-deck">${youthTracks.map((track, index) => `<a class="track-card track-${index + 1}" href="${track.url}" target="_blank" rel="noopener noreferrer"><span class="track-index">${String(index + 1).padStart(2, '0')}</span><span class="track-mark">${track.mark}</span><small>${track.official}</small><strong>${track.title}</strong><p>${track.text}</p><span class="track-open">Перейти на сайт ↗</span></a>`).join('')}</div>
-    </section>`;
+     <div class="home-knowledge-link"><span>Нужны другие возможности?</span><button data-view="knowledge">Открыть базу знаний →</button></div>`;
 }
 
 function openYouthTrack(id) {
@@ -1651,6 +1649,27 @@ function showNextQuote() {
   stage.classList.add('quote-flip');
 }
 
+const routeStageTaskIds = ['days-1-30', 'days-1-30', 'days-1-30', 'days-31-60', 'days-61-90'];
+
+function firstTaskForRouteWeek(index) {
+  const week = taskWeeks[index];
+  if (!week) return null;
+  const weekTasks = week.tasks.map(item => tasks.find(task => task.id === item.id)).filter(Boolean);
+  return weekTasks.find(task => !isTaskComplete(task.id)) || weekTasks[0] || null;
+}
+
+function firstTaskForStage(stageId) {
+  const stageTasks = tasks.filter(task => task.stageId === stageId);
+  return stageTasks.find(task => !isTaskComplete(task.id)) || stageTasks[0] || null;
+}
+
+function openRouteTask(task) {
+  if (!task) return showToast('Для этого периода пока нет опубликованного задания');
+  tasksStage = task.stageId;
+  setView('tasks');
+  openTask(task.id);
+}
+
 function renderRoute() {
   const currentDayIndex = mentorDayIndex();
   const currentDay = currentDayIndex + 1;
@@ -1660,11 +1679,11 @@ function renderRoute() {
     <div class="page-title"><div><span class="eyebrow">От должности к профессиональной миссии</span><h1>Первые 90 дней</h1><p>Маршрут помогает увидеть молодого человека за каждой рабочей задачей и понять собственный вклад.</p></div><div class="route-summary"><b>День ${currentDay}</b><span>${formatRouteDate(currentDayIndex)} · прогресс ${progress()}%</span></div></div>
     <section class="mission-manifesto"><span>Миссия молодёжной политики</span><blockquote>Создавать среду, в которой молодой человек может быть услышан, раскрыть способности, найти поддержку и превратить инициативу в действие.</blockquote><p>В центре системы находится не отчёт и не мероприятие, а молодой человек и изменение, которое произошло благодаря нашей работе.</p></section>
     <div class="timeline">${stages.map((stage, i) => `
-      <article class="stage ${i < activeIndex ? 'done' : i === activeIndex ? 'active' : ''}">
+      <article class="stage route-stage-link ${i < activeIndex ? 'done' : i === activeIndex ? 'active' : ''}" data-route-stage="${routeStageTaskIds[i]}" role="button" tabindex="0" title="Открыть задания этапа">
         <div class="stage-dot">${stage.day}</div><div><h3>${stage.title}</h3><p>${stage.text}</p></div><span class="stage-status">${i < activeIndex ? `Пройдено · ${formatRouteDate(Number(stage.day) - 1)}` : i === activeIndex ? `Сейчас · ${formatRouteDate(currentDayIndex)}` : `День ${stage.day} · ${formatRouteDate(Number(stage.day) - 1)}`}</span>
       </article>`).join('')}</div>
-    <div class="section-head values-heading"><div><span class="eyebrow">13 ценностей маршрута</span><h2>Как растёт роль специалиста</h2><p>Каждая неделя добавляет не только навык, но и новый профессиональный смысл.</p></div></div>
-    <div class="values-route">${taskWeeks.map((week, index) => `<article class="value-card ${index === currentRouteWeekIndex(currentDayIndex) ? 'active' : ''} ${index < currentRouteWeekIndex(currentDayIndex) ? 'done' : ''}"><span>${String(index + 1).padStart(2, '0')}</span><small>Неделя ${index + 1}</small><h3>${week.value}</h3><b>${week.motto}</b><p>${week.youthResult}</p></article>`).join('')}</div>
+    <div class="section-head values-heading"><div><span class="eyebrow">13 недель развития</span><h2>Как растёт роль специалиста</h2><p>Нажмите на неделю, чтобы открыть соответствующее задание.</p></div></div>
+    <div class="values-route">${taskWeeks.map((week, index) => `<article class="value-card route-week-link ${index === currentRouteWeekIndex(currentDayIndex) ? 'active' : ''} ${index < currentRouteWeekIndex(currentDayIndex) ? 'done' : ''}" data-route-week="${index}" role="button" tabindex="0" title="Открыть задание недели"><span>${String(index + 1).padStart(2, '0')}</span><small>Неделя ${index + 1}</small><h3>${week.value}</h3><b>${week.motto}</b><p>${week.youthResult}</p><strong class="route-task-link">Открыть задание →</strong></article>`).join('')}</div>
     <section class="personal-mission"><span>Финальный вопрос маршрута</span><h2>Какую возможность для молодёжи создаёт моя работа?</h2><p>Ответ на него станет вашей личной профессиональной миссией.</p><button class="primary-button" data-view="tasks">Перейти к заданиям</button></section>`;
 }
 
@@ -1683,11 +1702,15 @@ function renderSituations(filter = 'Все') {
 function renderKnowledge(query = '') {
   const normalized = query.trim().toLowerCase();
   const matches = normalized ? scenarios.filter(item => `${item.title} ${item.description} ${item.category}`.toLowerCase().includes(normalized)) : [];
+  const opportunityMatches = normalized ? youthTracks.filter(item => `${item.title} ${item.official} ${item.text}`.toLowerCase().includes(normalized)) : youthTracks;
+  const opportunityCards = opportunityMatches.map((track, index) => `<a class="track-card track-${(index % 9) + 1}" href="${track.url}" target="_blank" rel="noopener noreferrer"><span class="track-index">${String(index + 1).padStart(2, '0')}</span><span class="track-mark">${track.mark}</span><small>${track.official}</small><strong>${track.title}</strong><p>${track.text}</p><span class="track-open">Перейти на сайт ↗</span></a>`).join('');
+  const isOpportunities = knowledgeTab === 'opportunities';
   content.innerHTML = `
-    <div class="page-title"><div><span class="eyebrow">Проверенные материалы</span><h1>База знаний</h1><p>Поиск по задаче, термину, документу или направлению.</p></div></div>
-    <label class="search-box"><span>⌕</span><input id="knowledgeSearch" type="search" value="${escapeHtml(query)}" placeholder="Например: отчет, письмо, мероприятие" autocomplete="off"></label>
-    ${normalized ? `<div class="result-list">${matches.length ? matches.map(item => `<button class="result-item" data-scenario="${item.id}"><span class="quick-icon">${item.number}</span><span><b>${item.title}</b><small>${item.description}</small></span></button>`).join('') : '<div class="empty">Ничего не найдено. Измените запрос или передайте вопрос специалисту.</div>'}</div>` : `<div class="knowledge-grid">${knowledge.map((item, index) => `<button class="knowledge-card" data-knowledge="${index}"><span class="quick-icon">${item.icon}</span><h3>${item.title}</h3><p>${item.text}</p><span class="card-arrow">↗</span></button>`).join('')}</div><div class="warning">В прототипе ссылки на региональные источники еще не утверждены. Материал без проверенного источника и даты не должен использоваться как основание для действия.</div>`}`;
-  const input = document.getElementById('knowledgeSearch');
+    <div class="page-title"><div><span class="eyebrow">Проверенные материалы</span><h1>База знаний</h1><p>${isOpportunities ? 'Официальные направления и возможности Росмолодёжи для специалистов и молодёжи.' : 'Поиск по задаче, термину, документу или направлению.'}</p></div></div>
+    <nav class="knowledge-tabs" aria-label="Разделы базы знаний"><button class="${!isOpportunities ? 'active' : ''}" data-knowledge-tab="library">Материалы</button><button class="${isOpportunities ? 'active' : ''}" data-knowledge-tab="opportunities">Возможности для молодёжи</button></nav>
+    <label class="search-box"><span>⌕</span><input id="knowledgeSearch" type="search" value="${escapeHtml(query)}" placeholder="${isOpportunities ? 'Найти направление или программу' : 'Например: отчет, письмо, мероприятие'}" autocomplete="off"></label>
+    ${isOpportunities ? `<section class="opportunity-zone knowledge-opportunities"><div class="section-head opportunity-head"><div><span class="eyebrow">Навигатор возможностей</span><h2>Выберите трек. Запустите действие.</h2><p>Перейдите на официальный ресурс или откройте карточку направления.</p></div><span class="opportunity-stamp">${opportunityMatches.length}<br>направлений</span></div><div class="track-deck">${opportunityCards || '<div class="empty">Ничего не найдено. Измените запрос.</div>'}</div></section>` : normalized ? `<div class="result-list">${matches.length ? matches.map(item => `<button class="result-item" data-scenario="${item.id}"><span class="quick-icon">${item.number}</span><span><b>${item.title}</b><small>${item.description}</small></span></button>`).join('') : '<div class="empty">Ничего не найдено. Измените запрос или передайте вопрос специалисту.</div>'}</div>` : `<div class="knowledge-grid">${knowledge.map((item, index) => `<button class="knowledge-card" data-knowledge="${index}"><span class="quick-icon">${item.icon}</span><h3>${item.title}</h3><p>${item.text}</p><span class="card-arrow">↗</span></button>`).join('')}</div><div class="warning">В прототипе ссылки на региональные источники еще не утверждены. Материал без проверенного источника и даты не должен использоваться как основание для действия.</div>`}`;
+   const input = document.getElementById('knowledgeSearch');
   input?.addEventListener('input', event => renderKnowledge(event.target.value));
   if (normalized) { input?.focus(); input?.setSelectionRange(query.length, query.length); }
 }
@@ -3280,9 +3303,18 @@ document.addEventListener('click', async event => {
     document.querySelectorAll('[data-saved-type]').forEach(card => { card.hidden = savedFilter.dataset.savedFilter !== 'all' && card.dataset.savedType !== savedFilter.dataset.savedFilter; });
     return;
   }
-  const savedOpen = event.target.closest('[data-saved-open]');
-  if (savedOpen) return openSavedItem(savedOpen.dataset.savedOpen);
-  const adminReview = event.target.closest('[data-admin-review]');
+   const savedOpen = event.target.closest('[data-saved-open]');
+   if (savedOpen) return openSavedItem(savedOpen.dataset.savedOpen);
+   const knowledgeTabButton = event.target.closest('[data-knowledge-tab]');
+   if (knowledgeTabButton) {
+     knowledgeTab = knowledgeTabButton.dataset.knowledgeTab;
+     return renderKnowledge('');
+   }
+   const routeWeek = event.target.closest('[data-route-week]');
+   if (routeWeek) return openRouteTask(firstTaskForRouteWeek(Number(routeWeek.dataset.routeWeek)));
+   const routeStage = event.target.closest('[data-route-stage]');
+   if (routeStage) return openRouteTask(firstTaskForStage(routeStage.dataset.routeStage));
+   const adminReview = event.target.closest('[data-admin-review]');
   if (adminReview) return reviewTask(adminReview.dataset.reviewUser, adminReview.dataset.reviewTask, adminReview.dataset.adminReview);
   const myDayTabButton = event.target.closest('[data-my-day-tab]');
   if (myDayTabButton) return switchMyDayTab(myDayTabButton.dataset.myDayTab);

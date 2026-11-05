@@ -296,10 +296,17 @@ h1 { margin-bottom: 16px; font: 700 clamp(34px, 5vw, 60px)/.98 var(--serif); let
 .search-box input { width: 100%; padding: 16px 18px 16px 51px; border: 1px solid var(--line); border-radius: 16px; outline: none; background: var(--paper); }
 .search-box input:focus { border-color: var(--green-2); box-shadow: 0 0 0 3px rgba(36,92,80,.1); }
 .knowledge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.knowledge-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+.knowledge-tabs button { padding:10px 16px; border:1px solid var(--line); border-radius:10px; cursor:pointer; color:var(--muted); background:var(--paper); font-size:12px; font-weight:700; }
+.knowledge-tabs button.active { color:#fff; border-color:var(--green); background:var(--green); }
+.knowledge-opportunities { margin-top:26px; }
 .knowledge-card { position: relative; padding: 19px; border-radius: 17px; cursor: pointer; text-align: left; }
 .knowledge-card .quick-icon { margin-bottom: 25px; }
 .knowledge-card h3 { margin-bottom: 6px; font-size: 14px; }
 .knowledge-card p { margin: 0; color: var(--muted); font-size: 10px; }
+.route-stage-link, .route-week-link { cursor: pointer; }
+.route-stage-link:hover, .route-week-link:hover { border-color: var(--red); box-shadow: 0 10px 26px rgba(25,51,44,.1); }
+.route-task-link { display:block; margin-top:12px; color:var(--red); font-size:11px; }
 .projects-library-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 18px 0 30px; }
 .rfy-project-card { position: relative; display: grid; grid-template-columns: 54px minmax(0,1fr) 20px; align-items: center; gap: 14px; min-height: 130px; padding: 20px; border: 1px solid var(--line); border-radius: 18px 5px 18px 5px; color: var(--ink); background: var(--paper); cursor: pointer; text-align: left; transition: .18s ease; }
 .rfy-project-card:hover { transform: translateY(-2px); border-color: var(--green); box-shadow: 0 10px 25px rgba(18,55,46,.09); }
