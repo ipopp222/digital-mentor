@@ -880,6 +880,11 @@ h1 { margin-bottom: 16px; font: 700 clamp(34px, 5vw, 60px)/.98 var(--serif); let
 .task-week-head p { margin: 0; color: var(--muted); font-size: 9px; }
 .task-week-head em { display: block; margin-top: 6px; color: var(--green); font-size: 8px; font-style: normal; font-weight: 900; }
 .task-week-head > strong { padding: 6px 10px; border-radius: 9px; color: var(--green); background: var(--lime-soft); font-size: 9px; }
+.task-week > summary { grid-template-columns: 54px minmax(0,1fr) auto 20px; cursor: pointer; list-style: none; }
+.task-week > summary::-webkit-details-marker { display: none; }
+.week-expand-mark { color: var(--red); font-size: 18px; transition: transform .2s; }
+.task-week[open] > summary { border-bottom: 1px solid var(--line); }
+.task-week[open] .week-expand-mark { transform: rotate(180deg); }
 .task-week.complete .task-week-head > strong { color: #fff; background: var(--green); }
 .task-week.locked { opacity: .72; }
 .task-week.locked .week-number { color: var(--muted); background: #dfe3df; }
@@ -1626,6 +1631,7 @@ h1 { margin-bottom: 16px; font: 700 clamp(34px, 5vw, 60px)/.98 var(--serif); let
   .activity-list article { grid-template-columns: 58px 1fr; }
   .activity-list time { grid-column: 2; }
   .task-week-head { grid-template-columns: 44px 1fr; padding: 15px; }
+  .task-week > summary { grid-template-columns: 44px minmax(0,1fr) auto 18px; }
   .task-week-head .week-number { width: 40px; height: 40px; }
   .task-week-head > strong { grid-column: 2; justify-self: start; }
   .task-card { grid-template-columns: auto 1fr; padding: 15px; }

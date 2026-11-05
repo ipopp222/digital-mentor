@@ -2102,9 +2102,9 @@ function renderTaskStage(stage) {
       const weekTasks = stageWeek.tasks.map(source => tasks.find(task => task.id === source.id)).filter(Boolean);
       const weekDone = weekTasks.filter(task => isTaskComplete(task.id)).length;
       const complete = weekTasks.length > 0 && weekDone === weekTasks.length;
-      return `<section class="task-week ${complete ? 'complete' : ''}">
-        <header class="task-week-head"><span class="week-number">${String(stageWeekIndex + 1).padStart(2, '0')}</span><div><small>${stageWeek.level} · ${stage.title}</small><h2>${stageWeek.title}</h2><p>${stageWeek.text}</p><em>Ценность: ${stageWeek.value} · ${stageWeek.motto}</em></div><strong>${weekDone} / ${weekTasks.length}</strong></header>
-        <div class="week-purpose"><div><span>Смысл недели</span><b>${stageWeek.mission}</b></div><div><span>Результат для молодёжи</span><b>${stageWeek.youthResult}</b></div><div><span>Вопрос к себе</span><b>${stageWeek.reflection}</b></div></div>
+       return `<details class="task-week ${complete ? 'complete' : ''}">
+         <summary class="task-week-head"><span class="week-number">${String(stageWeekIndex + 1).padStart(2, '0')}</span><div><small>${stageWeek.level} · ${stage.title}</small><h2>${stageWeek.title}</h2></div><strong>${weekDone} / ${weekTasks.length}</strong><span class="week-expand-mark" aria-hidden="true">⌄</span></summary>
+         <div class="week-purpose"><div><span>Смысл недели</span><b>${stageWeek.mission}</b></div><div><span>Результат для молодёжи</span><b>${stageWeek.youthResult}</b></div><div><span>Вопрос к себе</span><b>${stageWeek.reflection}</b></div></div>
         <div class="tasks-list">${weekTasks.map(task => {
           const done = isTaskComplete(task.id);
           const unlocked = isTaskUnlocked(task.id);
@@ -2121,7 +2121,7 @@ function renderTaskStage(stage) {
               : `<span class="${task.evidence === 'note' ? 'required' : ''} ${hasNote ? 'ready' : ''}">Заметка${hasNote ? ' ✓' : ''}</span><span class="${task.evidence === 'file' ? 'required' : ''} ${hasFile ? 'ready' : ''}">Документ${hasFile ? ' ✓' : ''}</span>`;
           return `<article class="task-card task-card-detailed ${done ? 'done' : ''} ${unlocked ? '' : 'task-locked'} review-${reviewStatus}" data-task-open="${task.id}"><span class="task-check">${done ? '✓' : unlocked ? (reviewStatus === 'rejected' ? '!' : task.number) : '⌁'}</span><div class="task-main"><div class="task-title-row"><div><small>${task.tag}</small><h3>${task.title}</h3></div><span class="task-review-status ${unlocked ? reviewStatus : 'locked'}">${unlocked ? taskReviewLabel(task.id) : 'Сначала предыдущее'}</span></div><p>${task.text}</p><div class="task-card-result"><span>Что предоставить</span><b>${task.deliverable}</b></div><div class="task-proof">${proofBadges}<em>${unlocked ? proofText : `Откроется после «${previousTask?.title || 'предыдущего задания'}»`}</em></div><strong class="task-open-hint">${unlocked ? 'Открыть задание <i>→</i>' : 'Задание пока недоступно'}</strong></div></article>`;
         }).join('')}</div>
-      </section>`;
+       </details>`;
     }).join('')}</div>
     ${published.length < stage.planned ? `<section class="task-stage-coming"><span>В разработке</span><div><b>Следующие задания этапа</b><p>Опубликовано ${published.length} из ${stage.planned}. Ещё ${stage.planned - published.length} карточек будут добавлены после согласования содержания.</p></div></section>` : ''}`;
 }
