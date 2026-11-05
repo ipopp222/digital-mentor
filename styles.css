@@ -15,6 +15,99 @@
   --serif: "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
 
+/* Compact work-oriented screens */
+.home-header { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:22px; }
+.home-header h1 { margin:4px 0 6px; font:700 34px/1.05 var(--serif); letter-spacing:-.8px; }
+.home-subtitle { max-width:650px; margin:0; color:var(--muted); }
+.home-mode-toggle { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+.home-mode-toggle button { border:0; border-radius:8px; padding:8px 14px; cursor:pointer; color:var(--muted); background:transparent; font-weight:700; }
+.home-mode-toggle button.active { color:#fff; background:var(--green); }
+.next-step-card { display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:26px; padding:26px; border-radius:8px 24px 8px 24px; color:#fff; background:linear-gradient(120deg,#173e34,#2d6655); box-shadow:0 14px 35px rgba(25,51,44,.12); }
+.next-step-meta { display:flex; align-items:center; gap:8px; color:#d4e3c8; font-size:11px; font-weight:700; }
+.status-dot { width:8px; height:8px; border-radius:50%; background:var(--lime); }
+.task-status-chip { margin-left:auto; padding:4px 8px; border-radius:12px; color:#173e34; background:#e7efc3; font-size:10px; }
+.next-step-card h2 { margin:14px 0 6px; font:700 28px/1.1 var(--serif); }
+.next-step-card p { margin:0; color:#d6e2dc; }
+.next-step-result { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; margin:18px 0; font-size:12px; }
+.next-step-result span { color:#b9d0c5; }
+.next-step-result b { font-weight:600; }
+.next-step-progress { align-self:stretch; display:flex; flex-direction:column; justify-content:center; padding-left:22px; border-left:1px solid rgba(255,255,255,.2); }
+.next-step-progress strong { font:700 38px/1 var(--serif); color:#fff; }
+.next-step-progress span,.next-step-progress small { color:#c1d3cb; font-size:11px; }
+.next-step-progress i { height:6px; margin:12px 0 8px; overflow:hidden; border-radius:8px; background:rgba(255,255,255,.18); }
+.next-step-progress i b { display:block; height:100%; border-radius:inherit; background:var(--lime); }
+.next-step-progress button,.home-priority-note button,.home-knowledge-link button { padding:0; border:0; cursor:pointer; color:var(--lime); background:transparent; font-weight:700; text-align:left; }
+.home-priority-note { display:flex; align-items:center; gap:14px; margin:18px 0; padding:14px 18px; border-left:4px solid var(--red); background:var(--paper); }
+.home-priority-note p { margin:0; color:var(--muted); }
+.home-knowledge-link,.home-week-help { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:18px; padding:16px 18px; border:1px solid var(--line); border-radius:14px; color:var(--muted); background:var(--paper); }
+.compact-daily { margin-top:18px; }
+.week-focus-card { display:flex; justify-content:space-between; gap:20px; align-items:center; margin-bottom:18px; padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+.week-focus-card h2 { margin:4px 0; font:700 25px/1.1 var(--serif); }
+.week-focus-card p { margin:0; color:var(--muted); }
+.week-focus-card > div:last-child { min-width:120px; text-align:right; }
+.week-focus-card strong { display:block; font:700 25px/1 var(--serif); color:var(--green); }
+.week-focus-card span:last-child { color:var(--muted); font-size:11px; }
+.home-week-planner { padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+.home-week-planner header,.recent-drafts header { display:flex; justify-content:space-between; align-items:start; gap:16px; margin-bottom:16px; }
+.home-week-planner h2,.recent-drafts h2 { margin:3px 0 0; font:700 23px/1.1 var(--serif); }
+.autosave-note,.recent-drafts header > span { color:var(--muted); font-size:11px; }
+.week-plan-fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.week-plan-fields label,.backup-controls { display:grid; gap:6px; }
+.week-plan-fields label > span { font-weight:700; font-size:12px; }
+.week-plan-fields textarea { min-height:74px; resize:vertical; padding:10px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:rgba(255,255,255,.55); }
+.compact-workshop-tools { gap:10px; }
+.compact-workshop-tools .workshop-tool { min-height:0; padding:17px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.compact-workshop-tools .workshop-tool p { margin:3px 0 0; }
+.compact-workshop-tools .workshop-tool b { white-space:nowrap; color:var(--red); }
+.recent-drafts { margin-top:22px; padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+.recent-drafts article { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:12px 0; border-top:1px solid var(--line); }
+.recent-drafts article div span { display:block; color:var(--muted); font-size:11px; }
+.recent-drafts article button { border:0; cursor:pointer; color:var(--red); background:transparent; font-weight:700; }
+.empty-drafts { margin:0; color:var(--muted); font-size:13px; }
+.workshop-help { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+.task-progress-note { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:20px; padding:16px 20px; border:1px solid var(--line); border-radius:14px; background:var(--paper); }
+.task-progress-note strong,.task-progress-note span { display:block; }
+.task-progress-note span { color:var(--muted); font-size:12px; }
+.compact-task-summary { margin-bottom:14px; }
+.compact-task-summary small { display:block; margin-top:3px; color:#d0ded7; font-size:11px; }
+.task-card-compact { padding:15px 18px; }
+.task-card-compact .task-card-result { margin-top:8px; }
+.task-compact-meta { display:flex; justify-content:space-between; gap:12px; margin-top:9px; color:var(--muted); font-size:11px; }
+.task-locked { opacity:.62; }
+.route-map { display:grid; gap:10px; margin-bottom:28px; }
+.route-stage { border:1px solid var(--line); border-radius:15px; overflow:hidden; background:var(--paper); }
+.route-stage summary { display:grid; grid-template-columns:44px 1fr auto; align-items:center; gap:14px; padding:15px 18px; cursor:pointer; list-style:none; }
+.route-stage summary::-webkit-details-marker { display:none; }
+.route-stage-index { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; color:#fff; background:var(--green); font:700 16px var(--serif); }
+.route-stage summary b,.route-stage summary small { display:block; }
+.route-stage summary small { margin-top:3px; color:var(--muted); font-size:11px; }
+.route-stage summary strong { color:var(--green); font-size:12px; }
+.route-stage-body { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 18px 17px 76px; color:var(--muted); font-size:12px; }
+.route-stage-body p { margin:0; }
+.compact-manifesto { margin-bottom:22px; }
+.values-heading { margin-top:20px; }
+.route-values-compact { display:grid; gap:9px; }
+.route-values-compact .value-card { padding:0; }
+.route-values-compact .value-card summary { padding:14px 18px; }
+.backup-controls { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+.backup-controls > div { display:flex; flex-wrap:wrap; gap:8px; }
+.backup-controls label { cursor:pointer; }
+.welcome-skip { display:block; margin:12px auto 0; }
+
+@media (max-width: 760px) {
+  .home-header,.next-step-card,.week-focus-card,.home-week-planner header,.recent-drafts header,.task-progress-note,.home-knowledge-link,.home-week-help,.workshop-help { display:block; }
+  .home-mode-toggle { margin-top:15px; width:max-content; }
+  .next-step-progress { margin-top:22px; padding:18px 0 0; border-top:1px solid rgba(255,255,255,.2); border-left:0; }
+  .task-status-chip { margin-left:5px; }
+  .week-focus-card > div:last-child { margin-top:14px; text-align:left; }
+  .week-plan-fields { grid-template-columns:1fr; }
+  .route-stage-body { display:block; padding-left:18px; }
+  .route-stage-body .primary-button { margin-top:12px; }
+  .home-knowledge-link button,.home-week-help button { margin-top:8px; }
+  .task-progress-note .primary-button { margin-top:12px; }
+  .workshop-help { padding-top:14px; }
+}
+
 * { box-sizing: border-box; }
 html { background: var(--cream); }
 body { margin: 0; color: var(--ink); background-color: var(--cream); background-image: linear-gradient(rgba(18,55,46,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(18,55,46,.035) 1px, transparent 1px); background-size: 28px 28px; font: 15px/1.55 var(--sans); }

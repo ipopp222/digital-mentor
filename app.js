@@ -1140,6 +1140,7 @@ let game = null;
 let tasksTab = 'route';
 let tasksStage = 'days-1-30';
 let myDayTab = 'task';
+let homeMode = 'day';
 let workCalendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let workWeekCursor = new Date();
 
@@ -1196,6 +1197,37 @@ function saveState() {
   localStorage.setItem('digitalMentorState', JSON.stringify(state));
   recordUser();
   updateProfile();
+}
+
+function exportBackup() {
+  const payload = { format: 'digital-mentor-backup', version: 1, exportedAt: new Date().toISOString(), state: { ...state, isAdmin: false } };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `цифровой-наставник-резервная-копия-${localDateKey()}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  showToast('Резервная копия скачана');
+}
+
+function importBackup(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const payload = JSON.parse(reader.result);
+      const imported = payload?.format === 'digital-mentor-backup' ? payload.state : null;
+      if (!imported || typeof imported !== 'object' || !Array.isArray(imported.completed) || typeof imported.taskReviews !== 'object') throw new Error('format');
+      if (!window.confirm('Импорт заменит текущий локальный прогресс и черновики. Продолжить?')) return;
+      state = { ...defaultState, ...imported, userId: state.userId || imported.userId || crypto.randomUUID(), isAdmin: false, taskRouteVersion: TASK_ROUTE_VERSION, missionTestVersion: MISSION_TEST_VERSION };
+      saveState();
+      modal.close();
+      updateProfile();
+      setView(currentView);
+      showToast('Резервная копия восстановлена');
+    } catch { showToast('Не удалось импортировать файл: проверьте формат JSON'); }
+  };
+  reader.readAsText(file);
 }
 
 function loadAnalytics() {
@@ -1281,9 +1313,10 @@ function isTaskComplete(id) {
 }
 
 function isTaskUnlocked(id) {
-  const index = tasks.findIndex(task => task.id === id);
-  if (index < 0) return false;
-  return index === 0 || tasks.slice(0, index).every(task => isTaskComplete(task.id));
+  const task = tasks.find(item => item.id === id);
+  if (!task) return false;
+  const dependencies = Array.isArray(task.dependsOn) ? task.dependsOn : [];
+  return dependencies.every(dependency => isTaskComplete(dependency));
 }
 
 function taskReviewLabel(id) {
@@ -1299,7 +1332,10 @@ function taskFileSectionKey(id) {
 }
 
 function completedCount() { return tasks.filter(task => isTaskComplete(task.id)).length; }
+function submittedCount() { return tasks.filter(task => ['submitted', 'accepted'].includes(state.taskReviews?.[task.id]?.status)).length; }
+function acceptedCount() { return tasks.filter(task => state.taskReviews?.[task.id]?.status === 'accepted').length; }
 function progress() { return Math.round((completedCount() / TOTAL_PLANNED_TASKS) * 100); }
+function taskEstimatedTime(task) { return task.estimatedTime || 'Ориентировочно: зависит от объёма задачи'; }
 
 function isWeekComplete(index) {
   return taskWeeks[index].tasks.every(task => isTaskComplete(task.id));
@@ -1325,8 +1361,6 @@ function updateProfile() {
   document.getElementById('profileRole').textContent = state.workplace || 'Начало маршрута';
   document.getElementById('progressValue').textContent = `${progress()}%`;
   document.getElementById('progressBar').style.width = `${progress()}%`;
-  document.getElementById('taskCount').textContent = activeWeekRemaining();
-  document.getElementById('savedCount').textContent = state.savedItems?.length || 0;
   document.getElementById('adminLinkText').textContent = state.isAdmin ? 'Выйти из режима администратора' : 'Вход администратора';
   document.querySelector('.admin-link')?.classList.toggle('device-locked', !isAdminDevice());
   document.getElementById('adminBadge').classList.toggle('visible', state.isAdmin);
@@ -1371,7 +1405,7 @@ function setView(view) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderHome() {
+function renderHomeLegacy() {
   const greeting = state.name ? `, ${escapeHtml(state.name.split(' ')[0])}` : '';
   const dayIndex = mentorDayIndex();
   const dayNumber = dayIndex + 1;
@@ -1437,6 +1471,40 @@ function renderHome() {
       <div class="section-head opportunity-head"><div><span class="eyebrow">Навигатор возможностей</span><h2>Выберите трек. Запустите действие.</h2><p>Официальные направления и возможности Росмолодёжи для специалистов и молодёжи.</p></div><span class="opportunity-stamp">8 треков<br>возможностей</span></div>
       <div class="track-deck">${youthTracks.map((track, index) => `<a class="track-card track-${index + 1}" href="${track.url}" target="_blank" rel="noopener noreferrer"><span class="track-index">${String(index + 1).padStart(2, '0')}</span><span class="track-mark">${track.mark}</span><small>${track.official}</small><strong>${track.title}</strong><p>${track.text}</p><span class="track-open">Перейти на сайт ↗</span></a>`).join('')}</div>
     </section>`;
+}
+
+function renderHome() {
+  const greeting = state.name ? `, ${escapeHtml(state.name.split(' ')[0])}` : '';
+  const dayIndex = mentorDayIndex();
+  const dayNumber = dayIndex + 1;
+  const activeWeek = taskWeeks[currentRouteWeekIndex(dayIndex)];
+  const dailyTask = dailyTaskForDay(dayIndex);
+  const isCalendarTask = Boolean(dailyTask.virtual);
+  if (state.dailyTaskAssignments?.[dayNumber] !== dailyTask.id) {
+    state.dailyTaskAssignments = { ...(state.dailyTaskAssignments || {}), [dayNumber]: dailyTask.id };
+    localStorage.setItem('digitalMentorState', JSON.stringify(state));
+  }
+  const dailyTaskDone = isCalendarTask ? Boolean(state.dailyCalendarTasks?.[dayNumber]) : isTaskComplete(dailyTask.id);
+  const reflection = state.dailyReflections?.[dayNumber] || '';
+  const missionDone = Boolean(state.dailyMissions?.[dayNumber]);
+  const optionalDone = Number(missionDone) + Number(Boolean(reflection.trim()));
+  const challengeIndex = dayIndex % workChallenges.length;
+  const challenge = workChallenges[challengeIndex];
+  if (!['principle', 'mission', 'reflection'].includes(myDayTab)) myDayTab = 'principle';
+  if (homeMode === 'week') return renderHomeWeek({ dayNumber, calendarDate: formatRouteDate(dayIndex, true), activeWeek });
+  content.innerHTML = `
+    <div class="home-header"><div><span class="eyebrow">День ${dayNumber} из 90 · ${formatRouteDate(dayIndex, true)}</span><h1>Добрый день${greeting}.</h1><p class="home-subtitle">Ваш следующий шаг уже выбран. Выполните его, сохраните результат и переходите дальше.</p></div><div class="home-mode-toggle" role="tablist" aria-label="Режим главного экрана"><button class="active" data-home-mode="day">День</button><button data-home-mode="week">Неделя</button></div></div>
+    <section class="next-step-card"><div class="next-step-main"><div class="next-step-meta"><span class="status-dot"></span><span>Следующее действие · ${activeWeek.title}</span><span class="task-status-chip">${dailyTaskDone ? 'Отправлено' : 'В работе'}</span></div><h2>${dailyTask.title}</h2><p>${dailyTask.text}</p><div class="next-step-result"><span>Результат</span><b>${dailyTask.deliverable || 'Зафиксированный рабочий результат'}</b><span>Время</span><b>${taskEstimatedTime(dailyTask)}</b></div><div class="hero-actions"><button class="primary-button" ${isCalendarTask ? `data-action="complete-calendar-task" data-day="${dayNumber}"` : `data-task-open="${dailyTask.id}"`}>${dailyTaskDone ? 'Открыть результат' : 'Продолжить задание'}</button><button class="secondary-button" data-action="expert" data-topic="${dailyTask.title}">Нужна помощь</button></div></div><aside class="next-step-progress"><strong>${progress()}%</strong><span>общая адаптация</span><i><b style="width:${progress()}%"></b></i><small>${submittedCount()} из ${TOTAL_PLANNED_TASKS} заданий отправлено</small><button data-view="route">Открыть маршрут →</button></aside></section>
+    <section class="home-priority-note"><span class="eyebrow">Фокус недели · ${activeWeek.value}</span><p>${activeWeek.motto}. <button data-view="route">Подробнее о маршруте</button></p></section>
+    <section class="daily-desk compact-daily"><header class="daily-desk-head"><div><span class="eyebrow">Дополнительные активности</span><h2>Если есть время</h2><p>Они не заменяют обязательное задание и не влияют на его отправку.</p></div><div class="daily-desk-progress"><b>${optionalDone} / 2</b><span>активности дня</span><i><span style="width:${optionalDone * 50}%"></span></i></div></header><nav class="daily-tabs" aria-label="Дополнительные активности"><button class="${myDayTab === 'principle' ? 'active' : ''}" data-my-day-tab="principle"><span>01</span><b>Принцип дня</b><small>Короткая мысль</small></button><button class="${myDayTab === 'mission' ? 'active' : ''} ${missionDone ? 'done' : ''}" data-my-day-tab="mission" data-day-status="mission"><span>02</span><b>Кейс</b><small>${missionDone ? 'Выполнено' : 'По желанию'}</small></button><button class="${myDayTab === 'reflection' ? 'active' : ''} ${reflection.trim() ? 'done' : ''}" data-my-day-tab="reflection" data-day-status="reflection"><span>03</span><b>Итог дня</b><small>${reflection.trim() ? 'Сохранён' : 'По желанию'}</small></button></nav><div class="daily-panels"><article class="daily-panel principle-panel ${myDayTab === 'principle' ? 'active' : ''}" data-my-day-panel="principle"><span class="daily-panel-mark">Принцип дня</span><blockquote>${mentorPrinciples[dayIndex]}</blockquote><button class="daily-panel-link" data-view="workshop">Открыть рабочую мастерскую →</button></article><article class="daily-panel daily-mission ${myDayTab === 'mission' ? 'active' : ''}" data-my-day-panel="mission"><div class="daily-panel-top"><span class="daily-panel-mark">Кейс для тренировки</span><button data-action="new-challenge">Другая миссия ↻</button></div><div class="daily-challenge" id="challengeCard" data-index="${challengeIndex}"><span>${challenge.tag}</span><h2>${challenge.title}</h2><p>${challenge.text}</p><i>${String(challengeIndex + 1).padStart(2, '0')} / ${String(workChallenges.length).padStart(2, '0')}</i></div><button class="mission-complete-button ${missionDone ? 'done' : ''}" data-action="complete-daily-mission" data-day="${dayNumber}">${missionDone ? '✓ Миссия выполнена' : 'Отметить как выполненную'}</button></article><article class="daily-panel daily-reflection ${myDayTab === 'reflection' ? 'active' : ''}" data-my-day-panel="reflection"><span class="daily-panel-mark">Короткий вывод</span><small>${activeWeek.reflection}</small><label><span>Что сегодня стало понятнее?</span><textarea data-daily-reflection="${dayNumber}" rows="4" placeholder="Один результат, наблюдение или вопрос на завтра">${escapeHtml(reflection)}</textarea></label><div class="reflection-save-status" data-reflection-status>${reflection.trim() ? '✓ Сохранено' : 'Сохраняется автоматически'}</div></article></div></section>
+    <div class="home-knowledge-link"><span>Нужны другие возможности?</span><button data-view="knowledge">Открыть базу знаний →</button></div>`;
+}
+
+function renderHomeWeek({ dayNumber, calendarDate, activeWeek }) {
+  const key = workWeekKey(new Date());
+  const week = state.workWeeks?.[key] || {};
+  const fields = [['focus', 'Главный результат недели', 'Какой результат должен быть готов к пятнице?'], ['priorities', 'Три приоритета', 'Что важно сделать в первую очередь?'], ['meetings', 'Встречи и договорённости', 'С кем нужно синхронизироваться?'], ['requests', 'Запросы к коллегам', 'Какая помощь нужна и от кого?']];
+  content.innerHTML = `<div class="home-header"><div><span class="eyebrow">Неделя адаптации · День ${dayNumber}</span><h1>План на неделю</h1><p class="home-subtitle">Соберите только то, что поможет выполнить главное задание недели.</p></div><div class="home-mode-toggle" role="tablist" aria-label="Режим главного экрана"><button data-home-mode="day">День</button><button class="active" data-home-mode="week">Неделя</button></div></div><section class="week-focus-card"><div><span class="eyebrow">${activeWeek.value}</span><h2>${activeWeek.title}</h2><p>${activeWeek.motto}</p></div><div><strong>${submittedCount()} / ${TOTAL_PLANNED_TASKS}</strong><span>заданий отправлено</span></div></section><section class="home-week-planner"><header><div><span class="eyebrow">Рабочий план</span><h2>Договорённости и фокус</h2></div><span class="autosave-note" data-home-week-status>Сохраняется автоматически</span></header><div class="week-plan-fields">${fields.map(([keyName, label, placeholder]) => `<label><span>${label}</span><textarea rows="2" data-work-week="${keyName}" placeholder="${placeholder}">${escapeHtml(week[keyName] || '')}</textarea></label>`).join('')}</div></section>${renderWorkCalendar()}<div class="home-week-help"><span>Нужна помощь с планом?</span><button class="secondary-button dark" data-action="expert" data-topic="План на неделю">Подготовить вопрос специалисту</button></div>`;
 }
 
 function openYouthTrack(id) {
@@ -1604,7 +1672,7 @@ function renderWorkCalendar() {
   return `<section class="work-calendar"><header class="work-calendar-head"><div><span class="eyebrow">Рабочий календарь</span><h2>Календарь</h2></div><div class="calendar-switch"><button data-calendar-prev aria-label="Предыдущий месяц">‹</button><strong>${new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(first)}</strong><button data-calendar-next aria-label="Следующий месяц">›</button></div></header><div class="work-calendar-layout"><div><div class="work-calendar-weekdays">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(day => `<span>${day}</span>`).join('')}</div><div class="work-calendar-grid">${cells.join('')}</div></div><aside class="calendar-note-panel"><span class="eyebrow">${workshopDateLabel(selected)}</span><h3>Заметка на день</h3><label><span>Подпись даты</span><input data-calendar-field="title" value="${escapeHtml(note.title || '')}" placeholder="Например: встреча с партнёрами"></label><label><span>Рабочая заметка</span><textarea data-calendar-field="note" rows="5" placeholder="Что важно не забыть в этот день?">${escapeHtml(note.note || '')}</textarea></label><label class="calendar-important"><input type="checkbox" data-calendar-field="important" ${note.important ? 'checked' : ''}><span>Выделить дату как важную</span></label><small class="calendar-save-status" data-calendar-status>${note.title || note.note || note.important ? '✓ Сохранено на этом устройстве' : 'Заполните заметку — она сохранится автоматически'}</small></aside></div></section>`;
 }
 
-function renderWorkshop() {
+function renderWorkshopLegacy() {
   workWeekCursor = startOfWorkWeek(workWeekCursor);
   const weekKey = workWeekKey(workWeekCursor);
   const week = state.workWeeks?.[weekKey] || {};
@@ -1612,6 +1680,11 @@ function renderWorkshop() {
   const today = localDateKey();
   if (!state.calendarSelected) state.calendarSelected = today;
   content.innerHTML = `<div class="page-title workshop-title"><div><span class="eyebrow">Практика вместо теории</span><h1>Рабочая мастерская</h1><p>Соберите рабочий результат: мероприятие, проект, сопровождение инициативы или понятный итог.</p></div><div class="route-summary"><b>4</b><span>рабочих инструмента</span></div></div><section class="workshop-tools"><button class="workshop-tool event-tool" data-action="event-hub"><span>01</span><div><small>Оставляем знакомым</small><h2>Мероприятие</h2><p>Текущий конструктор «Организовать мероприятие»: от потребности и аудитории до сценария и результата.</p></div><b>↗</b></button><button class="workshop-tool" data-workshop-tool="project"><span>02</span><div><small>Собрать паспорт</small><h2>Проект</h2><p>Проблема, цель, команда, ресурсы, план и показатели — в одном рабочем черновике.</p></div><b>↗</b></button><button class="workshop-tool" data-workshop-tool="initiative"><span>03</span><div><small>Не потерять идею</small><h2>Инициатива</h2><p>Зафиксируйте запрос молодого человека и договоритесь о следующем шаге сопровождения.</p></div><b>↗</b></button><button class="workshop-tool" data-workshop-tool="result"><span>04</span><div><small>Показать эффект</small><h2>Результат</h2><p>Соберите факты, обратную связь и решение, что сохранить или изменить в следующий раз.</p></div><b>↗</b></button></section><section class="work-week"><header><div><span class="eyebrow">Отдельный конструктор</span><h2>Моя рабочая неделя</h2><p>Три приоритета и договорённости, которые действительно должны случиться.</p></div><div class="work-week-controls"><button data-week-prev aria-label="Предыдущая неделя">‹</button><strong>${workWeekLabel(workWeekCursor)}</strong><button data-week-next aria-label="Следующая неделя">›</button></div></header><div class="work-week-status"><span class="week-saved" data-week-status>${isCurrentWeek ? 'Текущая неделя' : 'Архивная неделя'}</span></div><div class="work-week-grid"><label><span>Главный результат недели</span><input data-work-week="focus" value="${escapeHtml(week.focus || '')}" placeholder="Например: запустить набор волонтёров"></label><label><span>Три главные задачи</span><textarea data-work-week="priorities" rows="5" placeholder="1. ...\n2. ...\n3. ...">${escapeHtml(week.priorities || '')}</textarea></label><label><span>Встречи и договорённости</span><textarea data-work-week="meetings" rows="5" placeholder="С кем, о чём и к какому сроку">${escapeHtml(week.meetings || '')}</textarea></label><label><span>Что передать или попросить</span><textarea data-work-week="handoff" rows="5" placeholder="Коллеги, партнёры, руководитель">${escapeHtml(week.handoff || '')}</textarea></label></div></section>${renderWorkCalendar()}`;
+}
+
+function renderWorkshop() {
+  const drafts = Object.entries(state.workshopDrafts || {}).filter(([, draft]) => Object.values(draft || {}).some(Boolean));
+  content.innerHTML = `<div class="page-title workshop-title"><div><span class="eyebrow">Инструменты для рабочего результата</span><h1>Рабочая мастерская</h1><p>Выберите один инструмент и вернитесь к черновику, когда будет удобно.</p></div><div class="route-summary"><b>4</b><span>инструмента</span></div></div><section class="workshop-tools compact-workshop-tools"><button class="workshop-tool event-tool" data-action="event-hub"><div><h2>Спланировать мероприятие</h2><p>От результата для молодёжи до сценария и организации.</p></div><b>Открыть →</b></button><button class="workshop-tool" data-workshop-tool="project"><div><h2>Составить паспорт проекта</h2><p>Проблема, цель, команда, ресурсы и показатели в одном черновике.</p></div><b>Открыть →</b></button><button class="workshop-tool" data-workshop-tool="initiative"><div><h2>Проработать инициативу</h2><p>Уточнить запрос молодого человека и договориться о следующем шаге.</p></div><b>Открыть →</b></button><button class="workshop-tool" data-workshop-tool="result"><div><h2>Подвести итоги и оценить результат</h2><p>Зафиксировать факты, обратную связь и решение на следующий цикл.</p></div><b>Открыть →</b></button></section><section class="recent-drafts"><header><div><span class="eyebrow">Ваши черновики</span><h2>Продолжить работу</h2></div><span>Сохраняются в браузере</span></header>${drafts.length ? `<div>${drafts.map(([kind, draft]) => { const tool = workshopToolData[kind]; return tool ? `<article><div><b>${tool.title}</b><span>${Object.values(draft).filter(Boolean).length} заполненных полей</span></div><button data-workshop-tool="${kind}">Продолжить →</button></article>` : ''; }).join('')}</div>` : '<p class="empty-drafts">Черновиков пока нет. Откройте любой инструмент — введённые данные сохранятся автоматически.</p>'}<div class="workshop-help"><span>Нужна помощь с выбором инструмента?</span><button class="secondary-button dark" data-action="expert" data-topic="Рабочая мастерская">Подготовить вопрос специалисту</button></div></section>`;
 }
 
 const workshopToolData = {
@@ -1651,7 +1724,7 @@ function showNextQuote() {
   stage.classList.add('quote-flip');
 }
 
-function renderRoute() {
+function renderRouteLegacy() {
   const currentDayIndex = mentorDayIndex();
   const currentDay = currentDayIndex + 1;
   let activeIndex = 0;
@@ -1666,6 +1739,15 @@ function renderRoute() {
     <div class="section-head values-heading"><div><span class="eyebrow">13 ценностей маршрута</span><h2>Как растёт роль специалиста</h2><p>Каждая неделя добавляет не только навык, но и новый профессиональный смысл.</p></div></div>
     <div class="values-route">${taskWeeks.map((week, index) => `<article class="value-card ${index === currentRouteWeekIndex(currentDayIndex) ? 'active' : ''} ${index < currentRouteWeekIndex(currentDayIndex) ? 'done' : ''}"><span>${String(index + 1).padStart(2, '0')}</span><small>Неделя ${index + 1}</small><h3>${week.value}</h3><b>${week.motto}</b><p>${week.youthResult}</p></article>`).join('')}</div>
     <section class="personal-mission"><span>Финальный вопрос маршрута</span><h2>Какую возможность для молодёжи создаёт моя работа?</h2><p>Ответ на него станет вашей личной профессиональной миссией.</p><button class="primary-button" data-view="tasks">Перейти к заданиям</button></section>`;
+}
+
+function renderRoute() {
+  const currentDayIndex = mentorDayIndex();
+  const currentDay = currentDayIndex + 1;
+  let activeIndex = 0;
+  stages.forEach((stage, index) => { if (Number(stage.day) <= currentDay) activeIndex = index; });
+  const stageTaskMap = ['days-1-30', 'days-1-30', 'days-1-30', 'days-31-60', 'days-61-90'];
+  content.innerHTML = `<div class="page-title route-page-title"><div><span class="eyebrow">Маршрут адаптации · 90 дней</span><h1>Мои 90 дней</h1><p>Вы на дне ${currentDay}. Сначала — следующий результат, затем следующий этап.</p></div><div class="route-summary"><b>${submittedCount()} / ${TOTAL_PLANNED_TASKS}</b><span>заданий отправлено</span></div></div><section class="mission-manifesto compact-manifesto"><span>Миссия молодёжной политики</span><blockquote>Создавать среду, где молодой человек может быть услышан, получить поддержку и превратить инициативу в действие.</blockquote><p>Полный маршрут помогает увидеть, как рабочие действия складываются в профессиональную самостоятельность.</p></section><section class="route-map" aria-label="Карта этапов адаптации">${stages.map((stage, index) => { const stageTasks = tasks.filter(task => task.stageId === stageTaskMap[index]); const done = stageTasks.filter(task => isTaskComplete(task.id)).length; const expanded = index === activeIndex; return `<details class="route-stage ${index < activeIndex ? 'done' : ''} ${expanded ? 'active' : ''}" ${expanded ? 'open' : ''}><summary><span class="route-stage-index">${String(index + 1).padStart(2, '0')}</span><span><b>${stage.title}</b><small>День ${stage.day} · ${stage.text}</small></span><strong>${done} / ${stageTasks.length || 0}</strong></summary><div class="route-stage-body"><p><b>Ожидаемый результат:</b> ${stage.text}</p><button class="primary-button" data-view="tasks" data-task-stage="${stageTaskMap[index]}">Открыть задания этапа →</button></div></details>`; }).join('')}</section><div class="section-head values-heading"><div><span class="eyebrow">Развитие по неделям</span><h2>13 недель развития</h2><p>Каждая неделя добавляет новый рабочий фокус. Повторяющиеся ценности не превращаем в отдельные обязательства.</p></div></div><div class="values-route route-values-compact">${taskWeeks.map((week, index) => `<details class="value-card ${index === currentRouteWeekIndex(currentDayIndex) ? 'active' : ''}" ${index === currentRouteWeekIndex(currentDayIndex) ? 'open' : ''}><summary><span>${String(index + 1).padStart(2, '0')}</span><div><small>Неделя ${index + 1}</small><h3>${week.title}</h3></div><b>${week.value}</b></summary><p>${week.mission}</p><button class="text-link" data-view="tasks" data-task-stage="${week.stageId}">Открыть задания недели →</button></details>`).join('')}</div><section class="personal-mission"><span>Финальный вопрос маршрута</span><h2>Какую возможность для молодёжи создаёт моя работа?</h2><p>Ответ сохраните в итоговом задании после 90 дней.</p><button class="primary-button" data-view="tasks">Перейти к заданиям</button></section>`;
 }
 
 function renderSituations(filter = 'Все') {
@@ -2070,7 +2152,7 @@ function closePhotoLightbox() {
   modal.classList.remove('photo-viewing');
 }
 
-function renderTaskStage(stage) {
+function renderTaskStageLegacy(stage) {
   const published = tasks.filter(task => task.stageId === stage.id);
   const completed = published.filter(task => isTaskComplete(task.id)).length;
   if (!stage.weeks.length) return `<section class="task-stage-empty"><span>${stage.number}</span><div><small>${stage.title} · запланировано ${stage.planned} заданий</small><h2>Содержание этапа готовится</h2><p>Карточки этого периода будут добавлены после согласования заданий. Структура этапа уже предусмотрена.</p></div></section>`;
@@ -2103,7 +2185,15 @@ function renderTaskStage(stage) {
     ${published.length < stage.planned ? `<section class="task-stage-coming"><span>В разработке</span><div><b>Следующие задания этапа</b><p>Опубликовано ${published.length} из ${stage.planned}. Ещё ${stage.planned - published.length} карточек будут добавлены после согласования содержания.</p></div></section>` : ''}`;
 }
 
-function renderTasks() {
+function renderTaskStage(stage) {
+  const published = tasks.filter(task => task.stageId === stage.id);
+  const completed = published.filter(task => isTaskComplete(task.id)).length;
+  if (!stage.weeks.length) return `<section class="task-stage-empty"><span>${stage.number}</span><div><small>${stage.title} · запланировано ${stage.planned} заданий</small><h2>Содержание этапа наполняется</h2><p>Следующие материалы появятся после согласования содержания.</p></div></section>`;
+  const currentWeek = stage.weeks.findIndex(week => week.tasks.some(source => !isTaskComplete(source.id)));
+  return `<section class="task-stage-summary compact-task-summary"><div><span>Текущий этап</span><h2>${stage.title}</h2><p>${stage.subtitle}. В списке сначала показано задание, которое можно выполнить следующим.</p></div><div><b>${completed} / ${published.length}</b><span>отправлено</span><small>${acceptedCount()} принято по маршруту</small></div></section><div class="task-weeks compact-task-weeks">${stage.weeks.map((stageWeek, stageWeekIndex) => { const weekTasks = stageWeek.tasks.map(source => tasks.find(task => task.id === source.id)).filter(Boolean); const weekDone = weekTasks.filter(task => isTaskComplete(task.id)).length; const expanded = stageWeekIndex === (currentWeek < 0 ? 0 : currentWeek); return `<details class="task-week ${weekDone === weekTasks.length ? 'complete' : ''}" ${expanded ? 'open' : ''}><summary class="task-week-head"><span class="week-number">${String(stageWeekIndex + 1).padStart(2, '0')}</span><div><small>${stageWeek.level}</small><h2>${stageWeek.title}</h2><p>${stageWeek.text}</p></div><strong>${weekDone} / ${weekTasks.length}</strong></summary><div class="week-purpose"><div><span>Зачем эта неделя</span><b>${stageWeek.mission}</b></div><div><span>Результат для молодёжи</span><b>${stageWeek.youthResult}</b></div><div><span>Вопрос к себе</span><b>${stageWeek.reflection}</b></div></div><div class="tasks-list">${weekTasks.map(task => { const status = taskReviewLabel(task.id); const unlocked = isTaskUnlocked(task.id); return `<article class="task-card task-card-compact ${isTaskComplete(task.id) ? 'done' : ''} ${unlocked ? '' : 'task-locked'}" data-task-open="${task.id}"><span class="task-check">${isTaskComplete(task.id) ? '✓' : task.number || '•'}</span><div class="task-main"><div class="task-title-row"><div><small>${task.tag}</small><h3>${task.title}</h3></div><span class="task-review-status ${status}">${status}</span></div><p>${task.text}</p><div class="task-card-result"><span>Результат</span><b>${task.deliverable || 'Рабочий результат'}</b></div><div class="task-compact-meta"><span>${taskEstimatedTime(task)}</span><span>${unlocked ? 'Открыть задание →' : 'Зависит от результата другого задания'}</span></div></div></article>`; }).join('')}</div></details>`; }).join('')}</div>`;
+}
+
+function renderTasksLegacy() {
   const blockNumber = getGameBlock();
   const bestResult = state.gameResults?.[blockNumber] || 0;
   const activeStage = taskStages.find(stage => stage.id === tasksStage) || taskStages[0];
@@ -2111,6 +2201,15 @@ function renderTasks() {
     <div class="page-title"><div><span class="eyebrow">Маршрут профессиональной адаптации · 90 дней</span><h1>Мои задания</h1><p>${completedCount()} из ${TOTAL_PLANNED_TASKS} заданий выполнено. Следующее открывается после отправки предыдущего.</p></div><div class="route-summary"><b>${progress()}%</b><span>общий прогресс</span></div></div>
     <div class="task-view-tabs"><button class="${tasksTab === 'route' ? 'active' : ''}" data-tasks-tab="route"><span>01</span><b>Практические задания</b><small>32 задания в трёх этапах</small></button><button class="${tasksTab === 'mission' ? 'active' : ''}" data-tasks-tab="mission"><span>02</span><b>На своём ли ты месте?</b><small>Открой свою профессиональную миссию</small></button></div>
     ${tasksTab === 'mission' ? renderMissionTest() : `<div class="task-stage-tabs">${taskStages.map(stage => { const published = tasks.filter(task => task.stageId === stage.id).length; const completed = tasks.filter(task => task.stageId === stage.id && isTaskComplete(task.id)).length; return `<button class="${stage.id === activeStage.id ? 'active' : ''}" data-task-stage="${stage.id}"><span>${stage.number}</span><b>${stage.title}</b><small>${published ? `${completed} выполнено · ${published} опубликовано` : `${stage.planned} заданий · скоро`}</small></button>`; }).join('')}</div>${renderTaskStage(activeStage)}<article class="game-banner"><div><span class="eyebrow">Интерактивная игра · Блок ${blockNumber + 1}</span><h2>«Маршрут решения»</h2><p>Рабочие ситуации помогают отличать самостоятельное решение от вопроса, который нужно передать ответственному специалисту.</p><span class="game-score">Лучший результат: ${bestResult} / 25</span></div><button class="primary-button" data-action="start-game">Начать игру</button></article>`}`;
+}
+
+function renderTasks() {
+  const blockNumber = getGameBlock();
+  const bestResult = state.gameResults?.[blockNumber] || 0;
+  const nextTask = tasks.find(task => !isTaskComplete(task.id));
+  const currentStage = taskStages.find(stage => stage.weeks.some(week => week.tasks.some(source => source.id === nextTask?.id))) || taskStages[0];
+  const activeStage = tasksStage === 'days-1-30' && currentStage.id !== 'days-1-30' ? currentStage : (taskStages.find(stage => stage.id === tasksStage) || currentStage);
+  content.innerHTML = `<div class="page-title tasks-page-title"><div><span class="eyebrow">Следующий рабочий результат</span><h1>Мои задания</h1><p>${submittedCount()} из ${TOTAL_PLANNED_TASKS} заданий отправлено · ${acceptedCount()} принято проверяющим. Остальные задания не перегружают экран.</p></div><div class="route-summary"><b>${progress()}%</b><span>отправлено по маршруту</span></div></div><section class="task-progress-note"><div><strong>${nextTask ? escapeHtml(nextTask.title) : 'Маршрут завершён'}</strong><span>${nextTask ? `Следующее доступное задание · ${nextTask.tag}` : 'Можно перейти к рефлексии развития'}</span></div><button class="primary-button" ${nextTask ? `data-task-open="${nextTask.id}"` : `data-tasks-tab="mission"`}>${nextTask ? 'Открыть следующее' : 'Открыть развитие'}</button></section><div class="task-view-tabs"><button class="${tasksTab === 'route' ? 'active' : ''}" data-tasks-tab="route"><span>01</span><b>Практические задания</b><small>Текущее задание и свёрнутые недели</small></button><button class="${tasksTab === 'mission' ? 'active' : ''}" data-tasks-tab="mission"><span>02</span><b>Мои сильные стороны и дальнейшее развитие</b><small>Рефлексия по итогам маршрута</small></button></div>${tasksTab === 'mission' ? renderMissionTest() : `<div class="task-stage-tabs">${taskStages.map(stage => { const published = tasks.filter(task => task.stageId === stage.id).length; const completed = tasks.filter(task => task.stageId === stage.id && isTaskComplete(task.id)).length; return `<button class="${stage.id === activeStage.id ? 'active' : ''}" data-task-stage="${stage.id}"><span>${stage.number}</span><b>${stage.title}</b><small>${published ? `${completed} отправлено · ${published} заданий` : `${stage.planned} заданий · наполняется`}</small></button>`; }).join('')}</div>${renderTaskStage(activeStage)}<article class="game-banner compact-game-banner"><div><span class="eyebrow">Дополнительная практика</span><h2>«Маршрут решения»</h2><p>Игра помогает потренироваться отличать самостоятельное решение от вопроса для специалиста. Она не входит в обязательный прогресс.</p><span class="game-score">Лучший результат: ${bestResult} / 25</span></div><button class="secondary-button dark" data-action="start-game">Запустить игру</button></article>`}`;
 }
 
 function renderMissionTest() {
@@ -2800,6 +2899,11 @@ function openMinisterWelcome() {
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
   modalContent.querySelector('.minister-welcome').focus({ preventScroll: true });
+  const skip = document.createElement('button');
+  skip.className = 'text-link welcome-skip';
+  skip.dataset.action = 'skip-welcome';
+  skip.textContent = 'Пропустить приветствие';
+  modalContent.querySelector('.minister-welcome-content')?.append(skip);
 }
 
 function acceptMinisterWelcome() {
@@ -2814,6 +2918,10 @@ function openOnboarding() {
   modalContent.innerHTML = `<div class="onboarding"><div class="onboarding-art"><span>Первые 90 дней.<br>Вместе и по шагам.</span></div><div class="onboarding-content"><span class="eyebrow">Настройка маршрута</span><h2>${state.onboarded ? 'Профиль пользователя' : 'Давайте познакомимся'}</h2><p class="modal-lead">Данные сохраняются только в вашем браузере и используются в локальной аналитике администратора.</p><div class="profile-photo-editor"><span class="profile-photo-preview ${state.profilePhoto ? 'has-photo' : ''}" id="profilePhotoPreview">${state.profilePhoto ? '' : initial}</span><div><b>Фотография профиля</b><p>Будет отображаться рядом с вашим именем.</p><div class="profile-photo-actions"><label><input type="file" accept="image/jpeg,image/png,image/webp" data-profile-photo>Выбрать фото</label>${state.profilePhoto ? '<button data-action="remove-profile-photo">Удалить</button>' : ''}</div></div></div><div class="form-grid"><label>Как к вам обращаться<input id="onboardingName" value="${escapeHtml(state.name)}" placeholder="Имя" required></label><label>Город или район<input id="onboardingLocation" value="${escapeHtml(state.location)}" placeholder="Например: Луганск" required></label><label>Организация или подразделение<input id="onboardingOrganization" value="${escapeHtml(state.organization)}" placeholder="Полное или краткое название" required></label></div><b>Тип учреждения</b><div class="choice-grid" id="workplaceChoices">${['Министерство', 'Орган местного самоуправления', 'Молодежный центр', 'Другое учреждение'].map(choice => `<button class="choice ${state.workplace === choice ? 'selected' : ''}" data-choice="${choice}">${choice}</button>`).join('')}</div><div class="safety-note"><b>Локальный режим</b><span>Профиль, фотография и статистика хранятся только в этом браузере и не передаются на другие устройства.</span></div><br><button class="primary-button" data-action="finish-onboarding">${state.onboarded ? 'Сохранить профиль' : 'Начать маршрут'}</button></div></div>`;
   const preview = document.getElementById('profilePhotoPreview');
   if (preview && state.profilePhoto) preview.style.backgroundImage = `url("${state.profilePhoto}")`;
+  const backup = document.createElement('div');
+  backup.className = 'backup-controls';
+  backup.innerHTML = '<span>Прогресс и черновики хранятся только на этом устройстве.</span><div><button class="secondary-button dark" data-action="export-backup">Скачать копию</button><label class="secondary-button dark">Восстановить копию<input type="file" accept="application/json" data-import-backup hidden></label></div>';
+  modalContent.querySelector('.onboarding-content')?.append(backup);
   if (!modal.open) modal.showModal();
 }
 
@@ -3271,7 +3379,12 @@ document.addEventListener('click', async event => {
   const mascotAgentAction = event.target.closest('[data-mascot-agent-action]');
   if (mascotAgentAction) return runMascotAgentAction(mascotAgentAction.dataset.mascotAgentAction, mascotAgentAction.dataset.mascotAgentValue);
   const viewButton = event.target.closest('[data-view]');
-  if (viewButton) return setView(viewButton.dataset.view);
+  if (viewButton) {
+    if (viewButton.dataset.taskStage) tasksStage = viewButton.dataset.taskStage;
+    return setView(viewButton.dataset.view);
+  }
+  const homeModeButton = event.target.closest('[data-home-mode]');
+  if (homeModeButton) { homeMode = homeModeButton.dataset.homeMode; return renderHome(); }
   const saveItemButton = event.target.closest('[data-save-id]');
   if (saveItemButton) return toggleSaved(saveItemButton);
   const savedFilter = event.target.closest('[data-saved-filter]');
@@ -3303,12 +3416,12 @@ document.addEventListener('click', async event => {
   if (scenarioButton) return openScenario(scenarioButton.dataset.scenario);
   const workshopTool = event.target.closest('[data-workshop-tool]');
   if (workshopTool) return openWorkshopTool(workshopTool.dataset.workshopTool);
-  if (event.target.closest('[data-calendar-prev]')) { workCalendarCursor = new Date(workCalendarCursor.getFullYear(), workCalendarCursor.getMonth() - 1, 1); return renderWorkshop(); }
-  if (event.target.closest('[data-calendar-next]')) { workCalendarCursor = new Date(workCalendarCursor.getFullYear(), workCalendarCursor.getMonth() + 1, 1); return renderWorkshop(); }
+   if (event.target.closest('[data-calendar-prev]')) { workCalendarCursor = new Date(workCalendarCursor.getFullYear(), workCalendarCursor.getMonth() - 1, 1); return currentView === 'home' ? renderHome() : renderWorkshop(); }
+   if (event.target.closest('[data-calendar-next]')) { workCalendarCursor = new Date(workCalendarCursor.getFullYear(), workCalendarCursor.getMonth() + 1, 1); return currentView === 'home' ? renderHome() : renderWorkshop(); }
   if (event.target.closest('[data-week-prev]')) { workWeekCursor = new Date(workWeekCursor.getFullYear(), workWeekCursor.getMonth(), workWeekCursor.getDate() - 7); return renderWorkshop(); }
   if (event.target.closest('[data-week-next]')) { workWeekCursor = new Date(workWeekCursor.getFullYear(), workWeekCursor.getMonth(), workWeekCursor.getDate() + 7); return renderWorkshop(); }
   const calendarDate = event.target.closest('[data-calendar-date]');
-  if (calendarDate) { state.calendarSelected = calendarDate.dataset.calendarDate; saveState(); return renderWorkshop(); }
+   if (calendarDate) { state.calendarSelected = calendarDate.dataset.calendarDate; saveState(); return currentView === 'home' ? renderHome() : renderWorkshop(); }
   const eventDirection = event.target.closest('[data-event-direction]');
   if (eventDirection) return openEventDirection(eventDirection.dataset.eventDirection);
   const eventBuilderTab = event.target.closest('[data-event-builder-tab]');
@@ -3406,8 +3519,15 @@ document.addEventListener('click', async event => {
   if (action.dataset.action === 'mascot-close') closeMascotChat();
   if (action.dataset.action === 'mascot-sound') toggleMascotSound();
   if (action.dataset.action === 'remove-profile-photo') removeProfilePhoto();
-  if (action.dataset.action === 'close-modal') modal.close();
-  if (action.dataset.action === 'accept-welcome') acceptMinisterWelcome();
+   if (action.dataset.action === 'close-modal') modal.close();
+   if (action.dataset.action === 'accept-welcome') acceptMinisterWelcome();
+   if (action.dataset.action === 'skip-welcome') {
+     state.welcomeSeen = true;
+     saveState();
+     modal.close();
+     setView('home');
+   }
+   if (action.dataset.action === 'export-backup') exportBackup();
   if (action.dataset.action === 'finish-onboarding') finishOnboarding();
   if (action.dataset.action === 'glossary-materials') openGlossaryMaterials();
   if (action.dataset.action === 'partner-add') openPartnerEditor();
@@ -3431,6 +3551,8 @@ document.getElementById('mascotForm')?.addEventListener('submit', event => {
 });
 
 document.addEventListener('change', event => {
+  const backupInput = event.target.closest('[data-import-backup]');
+  if (backupInput) return importBackup(backupInput.files?.[0]);
   const profilePhoto = event.target.closest('[data-profile-photo]');
   if (profilePhoto) return setProfilePhoto(profilePhoto.files?.[0]);
   const input = event.target.closest('[data-file-upload]');
@@ -3468,10 +3590,10 @@ document.addEventListener('input', event => {
   }
   const weekInput = event.target.closest('[data-work-week]');
   if (weekInput) {
-    const key = workWeekKey(workWeekCursor);
+     const key = currentView === 'home' ? workWeekKey(new Date()) : workWeekKey(workWeekCursor);
     state.workWeeks = { ...(state.workWeeks || {}), [key]: { ...(state.workWeeks?.[key] || {}), [weekInput.dataset.workWeek]: weekInput.value } };
     localStorage.setItem('digitalMentorState', JSON.stringify(state));
-    const status = document.querySelector('[data-week-status]');
+     const status = document.querySelector('[data-week-status], [data-home-week-status]');
     if (status) status.textContent = '✓ Сохранено';
     return;
   }
