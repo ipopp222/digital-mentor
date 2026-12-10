@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171715">
+  <meta name="theme-color" content="#241044">
   <meta name="description" content="Цифровой наставник для адаптации сотрудников системы молодежной политики ЛНР">
   <title>Цифровой наставник</title>
-  <link rel="stylesheet" href="styles.css?v=projects-27">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=mentor-15">
+  <link rel="stylesheet" href="theme-mentor.css?v=mentor-70">
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="dm-lines" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.6 -1.18 -0.22 0 1.6" result="mask"/><feMorphology in="mask" operator="erode" radius="1.7" result="eroded"/><feComposite in="mask" in2="eroded" operator="out" result="lines"/><feMorphology in="lines" operator="dilate" radius="1.1" result="halo"/><feFlood flood-color="#3a1570" result="haloColor"/><feComposite in="haloColor" in2="halo" operator="in" result="haloPainted"/><feFlood flood-color="#ffffff" result="white"/><feComposite in="white" in2="lines" operator="in" result="linePainted"/><feMerge><feMergeNode in="haloPainted"/><feMergeNode in="linePainted"/></feMerge></filter></defs></svg>
   <div class="regional-landscape" aria-hidden="true">
     <svg viewBox="0 0 1600 430" preserveAspectRatio="none">
+      <circle class="landscape-sun" cx="1252" cy="108" r="148"/>
       <path class="landscape-haze" d="M0 322C170 286 286 308 421 291c172-22 264-67 424-45 129 18 211 72 340 45 153-32 259-26 415 13v126H0Z"/>
       <path class="terrikon far" d="M0 357h95l112-142 86 142h149l86-106 69 106h137l120-174 133 174h120l73-90 76 90h144v73H0Z"/>
       <path class="terrikon near" d="M0 388h150l102-111 91 111h217l69-73 62 73h262l136-126 111 126h400v42H0Z"/>
@@ -27,30 +33,33 @@
   <div class="app-shell">
     <aside class="sidebar" aria-label="Навигация">
       <a class="brand" href="#" data-action="home" aria-label="Цифровой наставник, на главную">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 2 30 16 46 24 30 32 24 46 18 32 2 24 18 16Z"/><path class="brand-core" d="m24 15 9 9-9 9-9-9Z"/></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="brandGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="0.45" stop-color="#22d3ee"/><stop offset="0.78" stop-color="#a5f3fc"/><stop offset="1" stop-color="#ffffff"/><animate attributeName="x1" values="0;0.7;0" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y1" values="1;0.1;1" dur="4.5s" repeatCount="indefinite"/><animate attributeName="x2" values="1;0.3;1" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y2" values="0;0.9;0" dur="4.5s" repeatCount="indefinite"/></linearGradient></defs><path fill="url(#brandGrad)" d="M8 9h29a4 4 0 0 1 4 4v29h-8V22L11 44l-7-7 22-21H8Z"/></svg></span>
         <span><strong>Цифровой</strong><small>наставник</small></span>
       </a>
 
       <div class="profile-card">
         <div class="profile-top">
-          <button class="avatar" id="profileAvatar" data-action="profile" aria-label="Открыть профиль и изменить фотографию" title="Изменить фотографию">Н</button>
+          <button class="avatar" id="profileAvatar" data-view="profile" aria-label="Открыть профиль">Н</button>
           <div><strong id="profileName">Новый сотрудник</strong><span id="profileRole">Начало маршрута</span></div>
         </div>
         <div class="progress-label"><span>Адаптация</span><b id="progressValue">0%</b></div>
         <div class="progress-track"><span id="progressBar"></span></div>
-        <button class="profile-edit" data-action="profile">Изменить профиль</button>
+        <button class="profile-edit" data-view="profile">Открыть профиль</button>
       </div>
 
       <button class="sidebar-scroll" data-action="sidebar-scroll" aria-label="Прокрутить меню вниз" title="Прокрутить меню вниз"><span>↓</span>Ниже</button>
 
       <nav class="main-nav">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Мой день</button>
-        <button class="nav-item" data-view="route"><span class="nav-icon">↗</span>Мои 90 дней</button>
-        <button class="nav-item" data-view="workshop"><span class="nav-icon">✦</span>Рабочая мастерская</button>
-        <button class="nav-item" data-view="knowledge"><span class="nav-icon">≡</span>База знаний</button>
-        <button class="nav-item" data-view="tasks"><span class="nav-icon">✓</span>Мои задания <span class="nav-count" id="taskCount">5</span></button>
-        <button class="nav-item" data-view="saved"><span class="nav-icon">☆</span>Сохранённое <span class="nav-count" id="savedCount">0</span></button>
-        <button class="nav-item admin-nav" id="adminNav" data-view="admin"><span class="nav-icon">⌘</span>Аналитика</button>
+        <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.5h4.4V20"/></svg></span>Главная</button>
+        <button class="nav-item" data-view="route"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>Мой маршрут <span class="nav-count" id="taskCount">5</span></button>
+        <button class="nav-item" data-view="knowledge"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10 4.6 7.4 4 4 4v14.5c3.4 0 6 .6 8 2.2 2-1.6 4.6-2.2 8-2.2V4c-3.4 0-6 .6-8 2.2z"/><path d="M12 6.2v14.5"/></svg></span>База знаний</button>
+        <button class="nav-item" data-view="workshop"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17.5 7H20M4 17h2M10.5 17H20"/><circle cx="15" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg></span>Мастерская</button>
+        <button class="nav-item" data-view="iskorik"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.9 8l4.9 1.9-4.9 1.9L12 16.6l-1.9-4.8-4.9-1.9L10.1 8z"/><path d="M18.8 15.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>Искорик</button>
+        <button class="nav-item" data-view="community"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.6 19.2c.6-3.1 2.8-4.7 5.4-4.7s4.8 1.6 5.4 4.7"/><circle cx="16.8" cy="9" r="2.5"/><path d="M15.9 14.6c2.3.4 3.9 1.8 4.4 4.2"/></svg></span>Сообщество</button>
+        <button class="nav-item" data-view="mentor"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 19.8c.8-3.5 3.4-5.3 6.8-5.3s6 1.8 6.8 5.3"/><path d="m15.6 4.4 2.4 1-2.4 1"/></svg></span>Мой наставник</button>
+        <button class="nav-item" data-view="profile"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 19.8c.8-3.5 3.4-5.3 6.8-5.3s6 1.8 6.8 5.3"/></svg></span>Профиль</button>
+        <button class="nav-item" data-view="saved"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 4h10.4a1 1 0 0 1 1 1v15l-6.2-4-6.2 4V5a1 1 0 0 1 1-1z"/></svg></span>Сохранённое <span class="nav-count" id="savedCount">0</span></button>
+        <button class="nav-item admin-nav" id="adminNav" data-view="admin"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg></span>Аналитика</button>
       </nav>
 
       <div class="sidebar-bottom">
@@ -58,28 +67,36 @@
         <button class="support-link" data-action="expert"><span>?</span>Спросить специалиста</button>
         <button class="support-link" data-action="rules"><span>i</span>О боте и правила</button>
       </div>
+      <div class="lugansk-silhouette" aria-hidden="true"><img class="sidebar-art" src="assets/youth-house/dm-youth.png" alt="" width="336" height="168" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-width:100%;"></div>
     </aside>
 
     <main class="workspace">
       <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 2 30 16 46 24 30 32 24 46 18 32 2 24 18 16Z"/><path class="brand-core" d="m24 15 9 9-9 9-9-9Z"/></svg></span><strong>Цифровой наставник</strong></div>
-        <div class="status"><i></i><span>Материалы прототипа</span></div>
+        <button class="menu-toggle" data-action="menu-toggle" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="brandGradM" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="0.45" stop-color="#22d3ee"/><stop offset="0.78" stop-color="#a5f3fc"/><stop offset="1" stop-color="#ffffff"/><animate attributeName="x1" values="0;0.7;0" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y1" values="1;0.1;1" dur="4.5s" repeatCount="indefinite"/><animate attributeName="x2" values="1;0.3;1" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y2" values="0;0.9;0" dur="4.5s" repeatCount="indefinite"/></linearGradient></defs><path fill="url(#brandGradM)" d="M8 9h29a4 4 0 0 1 4 4v29h-8V22L11 44l-7-7 22-21H8Z"/></svg></span><strong>Цифровой наставник</strong></div>
+        <h1 class="topbar-title" id="topbarTitle">Главная</h1>
+        <label class="global-search"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><input id="globalSearch" type="search" placeholder="Найти материалы, задания, инструкции..." aria-label="Поиск по платформе"></label>
         <button class="admin-badge" id="adminBadge" data-action="admin">Администратор</button>
-        <button class="search-button" data-view="knowledge" aria-label="Открыть поиск"><span>⌕</span><kbd>Поиск</kbd></button>
-        <button class="theme-toggle" id="themeToggle" data-action="toggle-theme" aria-label="Включить светлую тему" aria-pressed="false"><span>☀</span><b>Светлая</b></button>
-        <button class="more-button" data-action="rules" aria-label="Правила">•••</button>
+        <button class="notification-button" data-action="toggle-notifications" aria-label="Уведомления"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 9.8a5.8 5.8 0 0 1 11.6 0c0 3.9 1.4 5.3 1.4 5.3H4.8s1.4-1.4 1.4-5.3"/><path d="M10.2 18.6a1.9 1.9 0 0 0 3.6 0"/></svg><i></i></button>
+        <button class="top-profile" data-action="toggle-profile-menu"><span class="top-profile-avatar" id="topProfileAvatar">Н</span><span><b id="topProfileName">Новый сотрудник</b><small id="topProfileRole">Специалист МП</small></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></em></button>
+        <div class="topbar-menu" id="notificationsMenu" hidden></div>
+        <div class="topbar-menu" id="profileMenu" hidden>
+          <button data-view="profile">Профиль</button>
+          <button data-action="expert">Спросить специалиста</button>
+          <button data-action="rules">О боте и правила</button>
+          <button data-action="admin" id="profileMenuAdmin">Вход администратора</button>
+        </div>
       </header>
 
       <section class="content" id="appContent" aria-live="polite"></section>
     </main>
 
     <nav class="mobile-nav" aria-label="Мобильная навигация">
-      <button class="active" data-view="home"><span>⌂</span>Мой день</button>
-      <button data-view="route"><span>↗</span>Маршрут</button>
-      <button data-view="workshop"><span>✦</span>Мастерская</button>
-      <button data-view="knowledge"><span>≡</span>База знаний</button>
-      <button data-view="tasks"><span>✓</span>Мои задания</button>
-      <button data-view="saved"><span>☆</span>Сохранённое</button>
+      <button class="active" data-view="home"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.5h4.4V20"/></svg></span>Главная</button>
+      <button data-view="route"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>Маршрут</button>
+      <button data-view="iskorik"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.9 8l4.9 1.9-4.9 1.9L12 16.6l-1.9-4.8-4.9-1.9L10.1 8z"/><path d="M18.8 15.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>Искорик</button>
+      <button data-view="knowledge"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10 4.6 7.4 4 4 4v14.5c3.4 0 6 .6 8 2.2 2-1.6 4.6-2.2 8-2.2V4c-3.4 0-6 .6-8 2.2z"/><path d="M12 6.2v14.5"/></svg></span>Знания</button>
+      <button data-action="menu-toggle"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Ещё</button>
     </nav>
   </div>
 
@@ -111,8 +128,22 @@
   </dialog>
 
   <div class="toast" id="toast" role="status"></div>
-  <script src="glossary-data.js"></script>
-  <script src="normative-data.js"></script>
-  <script src="app.js?v=route-32-27"></script>
+  <script src="glossary-data.js?v=mentor-2"></script>
+  <script src="normative-data.js?v=mentor-3"></script>
+  <script src="app.js?v=mentor-67"></script>
+  <script src="ministry-page.js?v=mentor-33"></script>
+  <script src="youth-house-page.js?v=mentor-3"></script>
+  <script src="local-government-page.js?v=mentor-2"></script>
+  <script src="municipal-page.js?v=mentor-5"></script>
+  <script src="ngo-page.js?v=mentor-5"></script>
+  <script src="pro-movement-page.js?v=mentor-3"></script>
+  <script src="gravity-page.js?v=mentor-2"></script>
+  <script src="project-studio.js?v=mentor-17"></script>
+  <script src="event-studio.js?v=mentor-15"></script>
+  <script src="idea-studio.js?v=mentor-16"></script>
+  <script src="knowledge-base.js?v=mentor-40"></script>
+  <script src="week-page.js?v=mentor-67"></script>
+  <script src="task-modal.js?v=mentor-69"></script>
+  <script src="final-test.js?v=mentor-70"></script>
 </body>
 </html>

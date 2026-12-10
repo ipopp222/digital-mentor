@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 620" role="img" aria-labelledby="title desc">
+  <title id="title">Искорик</title><desc id="desc">Дружелюбный цифровой помощник в фиолетовом худи с планшетом</desc>
+  <defs>
+    <linearGradient id="flame" x1=".25" y1="1" x2=".65" y2="0"><stop stop-color="#ffd83d"/><stop offset=".48" stop-color="#ff9b13"/><stop offset="1" stop-color="#f35b18"/></linearGradient>
+    <linearGradient id="flameLight" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#fff079"/><stop offset="1" stop-color="#ffad19"/></linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a153e8"/><stop offset=".52" stop-color="#6d27ae"/><stop offset="1" stop-color="#43187c"/></linearGradient>
+    <linearGradient id="tablet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4d4265"/><stop offset="1" stop-color="#211a31"/></linearGradient>
+    <radialGradient id="skin"><stop stop-color="#fffbd0"/><stop offset=".72" stop-color="#ffdf78"/><stop offset="1" stop-color="#ffc340"/></radialGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="18" stdDeviation="17" flood-color="#35105c" flood-opacity=".28"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <ellipse cx="275" cy="580" rx="175" ry="27" fill="#6e3ca2" opacity=".16" filter="url(#soft)"/>
+  <g filter="url(#shadow)">
+    <path fill="url(#flame)" d="M259 42c38 44 33 84 28 104 42-26 69-69 66-119 72 59 101 139 72 223-24 68-82 109-161 108-94-1-160-54-166-139-5-68 31-121 87-174-4 48 10 71 27 88 8-42 21-69 47-91Z"/>
+    <path fill="url(#flameLight)" opacity=".72" d="M177 88c-4 53 14 83 43 106 0-55 18-101 39-137 13 48-3 89-9 113-7 31 7 52 28 64-64 13-108-38-101-146Z"/>
+    <ellipse cx="267" cy="237" rx="123" ry="101" fill="url(#skin)"/>
+    <ellipse cx="195" cy="270" rx="22" ry="13" fill="#f38b61" opacity=".35"/><ellipse cx="340" cy="270" rx="22" ry="13" fill="#f38b61" opacity=".35"/>
+    <g fill="#40221d"><ellipse cx="218" cy="226" rx="25" ry="31"/><ellipse cx="318" cy="226" rx="25" ry="31"/></g>
+    <g fill="#fff"><ellipse cx="209" cy="215" rx="9" ry="11"/><ellipse cx="309" cy="215" rx="9" ry="11"/><circle cx="226" cy="238" r="4"/><circle cx="326" cy="238" r="4"/></g>
+    <path d="M188 185c18-15 38-14 53-3M293 182c17-12 37-10 51 4" fill="none" stroke="#7b3c20" stroke-width="9" stroke-linecap="round"/>
+    <path d="M235 272c19 20 46 21 66 0 4 30-11 48-33 48-23 0-38-19-33-48Z" fill="#8f1e27"/><path d="M244 293c15-8 34-8 48 1-6 12-14 17-25 17-10 0-18-6-23-18Z" fill="#ff6e76"/>
+    <path d="M179 342c34-35 139-41 177 0 24 26 32 69 31 145l-13 78H159l-13-78c-2-72 8-119 33-145Z" fill="url(#hoodie)"/>
+    <path d="M190 337c21 35 132 36 153 0-10-30-39-47-77-47-37 0-66 17-76 47Z" fill="#54208b"/>
+    <path d="M250 384h34v57h31l-48 51-48-51h31Z" fill="#fff"/>
+    <path d="M160 374c-45 2-79 24-95 55-12 25 18 48 40 32l69-48Z" fill="#ffbe31"/>
+    <path d="M91 428c-8-23-7-47 2-64 5-9 20-5 18 6-3 11-2 19 2 28 12-12 27-14 36-3 9 11 4 27-10 39-17 15-40 19-48-6Z" fill="#ffc947"/>
+    <path d="M149 368c-27 5-52 24-63 48l41 33 54-39Z" fill="#7930bb"/>
+    <path d="M365 371c29 4 56 26 69 55l-42 32-54-47Z" fill="#6824a8"/>
+    <g transform="rotate(7 397 448)"><rect x="330" y="357" width="137" height="190" rx="17" fill="#17131f"/><rect x="340" y="369" width="117" height="161" rx="10" fill="url(#tablet)"/><path d="M382 415h28v46h25l-39 42-39-42h25Z" fill="#fff" opacity=".9"/><circle cx="399" cy="538" r="4" fill="#8d829c"/></g>
+    <path d="M164 550c-7 18-4 33 10 42h68l8-42Z" fill="#3f176e"/><path d="M282 550l9 42h68c15-10 18-24 10-42Z" fill="#351260"/>
+  </g>
+</svg>

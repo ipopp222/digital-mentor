@@ -216,12 +216,20 @@ const eventDirections = [
     result: 'Участник создаёт собственный результат и понимает, где применит новый навык.'
   },
   {
-    id: 'creative', code: '06', mark: 'ТМ', title: 'Творческие мероприятия', type: 'Направление мероприятий',
+    id: 'creative', code: '06', mark: 'ТМ', title: 'Творческое мероприятие', type: 'Направление мероприятий',
     pitch: 'Свободный эксперимент и идеи, которыми хочется делиться.',
     mission: 'Создать безопасную среду для эксперимента, самовыражения и совместного творческого результата.',
     formats: ['Творческая мастерская', 'Арт-челлендж', 'Совместная выставка', 'Творческая резиденция', 'Медиаэксперимент', 'Открытая сцена'],
     steps: ['Задайте вдохновляющую тему без жёсткого шаблона.', 'Подготовьте материалы и несколько способов участия.', 'Покажите пример, но не ограничивайте им идеи.', 'Организуйте бережную обратную связь.', 'Дайте каждой работе пространство для презентации.'],
     result: 'Каждый участник создаёт или дорабатывает собственную работу и получает бережную обратную связь.'
+  },
+  {
+    id: 'preventive', code: '07', mark: 'ПР', title: 'Профилактическое мероприятие', type: 'Направление мероприятий',
+    pitch: 'Безопасный выбор, бережная поддержка и забота о здоровье молодёжи.',
+    mission: 'Помочь молодым людям делать безопасный и осознанный выбор через понятную информацию, поддержку и живой диалог.',
+    formats: ['Разговор о важном', 'Профориентационная игра', 'Дискуссия с экспертом', 'Интерактивная выставка', 'Группа равных', 'Кейс-тренинг'],
+    steps: ['Определите тему через реальные запросы молодёжи.', 'Привлеките профильного эксперта или института.', 'Постройте формат на диалоге, а не на запугивании.', 'Подготовьте материалы поддержки и маршрут обращения.', 'Завершите личным планом безопасного выбора.'],
+    result: 'Участник знает, где искать поддержку, и может сделать осознанный безопасный выбор.'
   }
 ];
 
@@ -595,7 +603,7 @@ const taskStages = [
           },
           {
             id: 'evaluation-data-test', number: 11, title: 'Чего не хватает для оценки?', type: 'quiz',
-            text: 'Определите, каких данных недостаточно для содержательной оценки проведённых мероприятий.', tag: 'Задание 11', evidence: 'quiz',
+            text: 'Организаторы провели 5 мероприятий и посчитали участников, но не собрали обратную связь от молодых людей. Определите, каких данных недостаточно для содержательной оценки.', tag: 'Задание 11', evidence: 'quiz',
             deliverable: 'Выбранный вариант ответа', question: 'Организаторы провели 5 мероприятий, но не собрали обратную связь. Чего не хватает для оценки?',
             options: ['Данных о качестве и результате', 'Ещё одного мероприятия', 'Более длинного отчёта'], correctIndex: 0,
             steps: ['Прочитайте ситуацию.', 'Определите, что позволит оценить не только количество действий, но и их качество.', 'Выберите один ответ и нажмите «Отправить».'],
@@ -1051,15 +1059,15 @@ const municipalDepartments = [
 ];
 
 const municipalInstitutions = [
-  'МБУ «Алчевский молодежный центр»',
+  'МБУ МП МЦ «ПРОдвижение»',
   'МБУ «Стахановский многофункциональный молодежный центр «РЕКОРД»',
-  'МБУ «Луганский городской молодежный центр «Юность»',
+  'МБУ МП МЦ «Юность»',
   'МБУ «Центр молодежных инициатив «Гравитация»'
 ];
 const municipalInstitutionData = [
-  { title: 'МБУ «Алчевский молодежный центр»', city: 'городской округ город Алчевск', lead: 'Молодёжное пространство для общения, развития инициатив и реализации проектов.', special: 'alchevsk' },
+  { title: 'МБУ МП МЦ «ПРОдвижение»', city: 'городской округ город Алчевск', lead: 'Молодёжное пространство для общения, развития инициатив и реализации проектов.', special: 'alchevsk' },
   { title: 'МБУ «Стахановский многофункциональный молодежный центр «РЕКОРД»', city: 'городской округ город Стаханов', lead: 'Многофункциональная площадка для молодёжных команд, событий и полезных инициатив.' },
-  { title: 'МБУ «Луганский городской молодежный центр «Юность»', city: 'городской округ город Луганск', lead: 'Городская площадка для образования, добровольчества, творчества и встреч молодёжи.' },
+  { title: 'МБУ МП МЦ «Юность»', city: 'городской округ город Луганск', lead: 'Городская площадка для образования, добровольчества, творчества и встреч молодёжи.' },
   { title: 'МБУ «Центр молодежных инициатив «Гравитация»', city: 'муниципальное образование Краснодонский муниципальный округ', lead: 'Центр, где молодёжные идеи превращаются в проекты и реальные дела.', special: 'gravity' }
 ];
 const sverdlovskInstitution = { title: 'Многофункциональный молодежный центр в городе Свердловске', city: 'городской округ город Свердловск', lead: 'Многофункциональная площадка для развития, общения и молодёжных инициатив.', special: 'sverdlovsk' };
@@ -1105,7 +1113,7 @@ const alchevskSpaces = [
   { title: 'Фудкорт', note: 'Уютная зона для перерыва и общения.', file: 'food-court.jpg' }
 ];
 const alchevskPhotoStart = youthHouseAllPhotos.length;
-const alchevskPhotos = alchevskSpaces.map(space => ({ src: `assets/municipal/alchevsk/${space.file}`, title: `Алчевский молодежный центр · ${space.title}` }));
+const alchevskPhotos = alchevskSpaces.map(space => ({ src: `assets/municipal/alchevsk/${space.file}`, title: `МБУ МП МЦ «ПРОдвижение» · ${space.title}` }));
 alchevskSpaces.forEach((space, index) => { space.photoIndex = alchevskPhotoStart + index; });
 const gravitySpaces = [
   { title: 'Пространство 1', note: 'Фотография пространства центра.', file: 'lecture.jpg' },
@@ -1131,14 +1139,73 @@ const rsoDirections = ['Строительные отряды', 'Педагог�
 const vsksDirections = ['Подготовка добровольцев к действиям при ЧС', 'Первая помощь', 'Пожарная безопасность', 'Аварийно-спасательные работы', 'Гуманитарные миссии', 'Занятия по безопасности для детей и молодёжи', 'Школьные спасательные отряды'];
 const mgerDirections = ['Гуманитарная миссия', 'Волонтёрская помощь', 'Патриотические и памятные мероприятия', 'Политпросвещение молодёжи'];
 
+const ngoOrganizations = [
+  {
+    id: 'rso',
+    shortName: 'РСО',
+    name: 'Луганское региональное отделение МООО «Российские студенческие отряды»',
+    logo: 'assets/rso/trud-krut-oval.png',
+    color: '#124f35',
+    summary: 'Первый трудовой опыт, профессиональные навыки, лидерство и работа в команде.',
+    about: ['Организация помогает молодёжи получить первый трудовой опыт, освоить профессиональные навыки, найти работу, развить лидерские качества и научиться работать в команде.', 'РСО также реализует образовательные, патриотические, добровольческие и социальные проекты, проводит мероприятия и создаёт условия для личностного и профессионального развития.'],
+    directions: rsoDirections,
+    leader: { name: 'Петрова София', role: 'Руководитель Луганского регионального отделения РСО', photo: 'assets/rso/sofia-petrova.jpg' },
+    links: [
+      { label: 'MAX', note: 'Канал отделения', url: 'https://max.ru/channel_lugregrso' },
+      { label: 'ВКонтакте', note: 'Луганское отделение', url: 'https://vk.ru/rso_lnr' },
+      { label: 'Официальный сайт', note: 'Всероссийская организация', url: 'https://трудкрут.рф/' },
+      { label: 'Заявка бойца', note: 'Вступить в РСО', url: 'https://vk.ru/app5619682_-175512651' }
+    ],
+    status: 'published'
+  },
+  {
+    id: 'vsks',
+    shortName: 'ВСКС',
+    name: 'Луганское региональное отделение ВОО «Всероссийский студенческий корпус спасателей»',
+    logo: 'assets/vsks/logo-official.jpg',
+    color: '#063f83',
+    summary: 'Подготовка добровольцев, участие в аварийно-спасательных работах и развитие культуры безопасности.',
+    about: ['Луганское региональное отделение Всероссийского студенческого корпуса спасателей — добровольческая организация, объединяющая молодёжь, готовую помогать людям и развивать культуру личной и общественной безопасности.', 'Основные направления деятельности: подготовка добровольцев к действиям в чрезвычайных ситуациях, освоение навыков оказания первой помощи и пожарной безопасности, участие в аварийно-спасательных работах, гуманитарных миссиях и социально значимых мероприятиях.', 'Отдельное внимание уделяется работе с детьми и молодёжью: занятиям по основам безопасности, развитию школьных спасательных отрядов и популяризации добровольческой деятельности.'],
+    directions: vsksDirections,
+    leader: { name: 'Малкин Владимир', role: 'Руководитель Луганского регионального отделения ВСКС', photo: 'assets/vsks/vladimir-malkin.jpg' },
+    links: [
+      { label: 'MAX', note: 'Канал отделения', url: 'https://max.ru/channel_LRO_VSKS' },
+      { label: 'Telegram', note: 'Канал отделения', url: 'https://t.me/LRO_VSKS' },
+      { label: 'ВКонтакте', note: 'Сообщество отделения', url: 'https://vk.ru/lro_vsks' },
+      { label: 'Официальный сайт', note: 'ВСКС', url: 'https://vsks.su/' }
+    ],
+    status: 'published'
+  },
+  {
+    id: 'mger',
+    shortName: 'МГЕР',
+    name: 'Луганское региональное отделение ВОО «Молодая Гвардия Единой России»',
+    logo: 'assets/mger/logo-official.svg',
+    color: '#0967bd',
+    summary: 'Подготовка политических кадров, волонтёрская помощь и патриотические проекты.',
+    about: ['В ЛНР открыты отделения во всех федеральных университетах, в 8 муниципалитетах — при продолжающемся развитии сети местных отделений — и в колледжах Республики.', 'Флагманский проект отделения — федеральный образовательный проект «ПолитЗавод».'],
+    directions: mgerDirections,
+    leader: { name: 'Самойлов Андрей', role: 'Руководитель Луганского регионального отделения МГЕР', photo: 'assets/mger/samoylov.jpg' },
+    links: [
+      { label: 'ВКонтакте', note: 'Луганское отделение', url: 'https://vk.ru/mger_lnr' },
+      { label: 'Telegram', note: 'Канал отделения', url: 'https://t.me/mg_lnr' },
+      { label: 'MAX', note: 'Канал отделения', url: 'https://max.ru/channel_mgerlnr' },
+      { label: 'Официальный сайт', note: 'МГЕР', url: 'https://mger.ru/' }
+    ],
+    status: 'published'
+  }
+];
+
 const ADMIN_NAME = 'Инесса Артющенко';
-const defaultState = { welcomeSeen: false, onboarded: false, startedAt: 0, userId: '', name: '', location: '', organization: '', workplace: '', profilePhoto: '', stage: 'Первый день', taskRouteVersion: TASK_ROUTE_VERSION, missionTestVersion: MISSION_TEST_VERSION, completed: [], taskNotes: {}, taskAnswers: {}, taskEvidence: {}, taskReviews: {}, savedItems: [], dailyTaskAssignments: {}, dailyCalendarTasks: {}, dailyMissions: {}, dailyReflections: {}, eventDrafts: {}, eventPlans: {}, workshopDrafts: {}, workWeek: {}, workWeeks: {}, workCalendar: {}, calendarSelected: '', partners: [], missionTestAnswers: {}, developmentProfile: null, isAdmin: false, gameBest: 0, gameBlock: null, gameResults: {} };
+const defaultState = { welcomeSeen: false, onboarded: false, startedAt: 0, adaptationStartDate: '', adaptationPauseDays: 0, userId: '', name: '', location: '', organization: '', workplace: '', profilePhoto: '', stage: 'Первый день', taskRouteVersion: TASK_ROUTE_VERSION, missionTestVersion: MISSION_TEST_VERSION, completed: [], taskNotes: {}, taskAnswers: {}, taskEvidence: {}, taskReviews: {}, savedItems: [], dailyTaskAssignments: {}, dailyCalendarTasks: {}, dailyMissions: {}, dailyReflections: {}, eventDrafts: {}, eventPlans: {}, workshopDrafts: {}, workWeek: {}, workWeeks: {}, workCalendar: {}, calendarSelected: '', partners: [], missionTestAnswers: {}, developmentProfile: null, isAdmin: false, gameBest: 0, gameBlock: null, gameResults: {} };
 let state = loadState();
 let analytics = loadAnalytics();
 let currentView = 'home';
 let game = null;
 let tasksTab = 'route';
 let tasksStage = 'days-1-30';
+let routeSelectedWeek = null;
+let routeTasksFocusWeek = null;
 let myDayTab = 'task';
 let knowledgeTab = 'library';
 let workCalendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -1174,7 +1241,7 @@ function loadState() {
     Object.entries(loaded.taskReviews).forEach(([id, review]) => {
       if (review?.status === 'accepted' && !review.reviewer) delete loaded.taskReviews[id];
     });
-    loaded.completed = Object.entries(loaded.taskReviews).filter(([id, review]) => tasks.some(task => task.id === id) && ['submitted', 'accepted'].includes(review?.status)).map(([id]) => id);
+    loaded.completed = Object.entries(loaded.taskReviews).filter(([id, review]) => tasks.some(task => task.id === id) && review?.status === 'accepted').map(([id]) => id);
     loaded.savedItems = Array.isArray(loaded.savedItems) ? loaded.savedItems : [];
     loaded.partners = Array.isArray(loaded.partners) ? loaded.partners : [];
     loaded.workWeeks = { ...(loaded.workWeeks || {}) };
@@ -1185,9 +1252,10 @@ function loadState() {
     if (loaded.onboarded && !loaded.startedAt) {
       try {
         const savedAnalytics = JSON.parse(localStorage.getItem('digitalMentorAnalytics'));
-        loaded.startedAt = savedAnalytics?.users?.[loaded.userId]?.firstSeen || Date.now();
-      } catch { loaded.startedAt = Date.now(); }
+        loaded.startedAt = savedAnalytics?.users?.[loaded.userId]?.firstSeen || 0;
+      } catch { loaded.startedAt = 0; }
     }
+    if (!loaded.adaptationStartDate && loaded.startedAt) loaded.adaptationStartDate = moscowDateKey(new Date(loaded.startedAt));
     localStorage.setItem('digitalMentorState', JSON.stringify(loaded));
     return loaded;
   } catch { return { ...defaultState, userId: crypto.randomUUID() }; }
@@ -1217,7 +1285,7 @@ function loadAnalytics() {
       Object.entries(user.taskReviews).forEach(([id, review]) => {
         if (review?.status === 'accepted' && !review.reviewer) delete user.taskReviews[id];
       });
-      user.completed = Object.entries(user.taskReviews).filter(([id, review]) => tasks.some(task => task.id === id) && ['submitted', 'accepted'].includes(review?.status)).map(([id]) => id);
+      user.completed = Object.entries(user.taskReviews).filter(([id, review]) => tasks.some(task => task.id === id) && review?.status === 'accepted').map(([id]) => id);
       user.progress = Math.round(user.completed.length / TOTAL_PLANNED_TASKS * 100);
       user.taskNotes = { ...(user.taskNotes || {}) };
       user.taskEvidence = { ...(user.taskEvidence || {}) };
@@ -1252,7 +1320,8 @@ function recordUser() {
     taskAnswers: state.taskAnswers || {},
     taskEvidence: state.taskEvidence || {},
     progress: progress(),
-    activeWeek: unlockedWeekIndex() + 1,
+    activeWeek: adaptationTiming().currentWeek,
+    adaptationStartDate: state.adaptationStartDate || '',
     lastView: currentView
   };
   saveAnalytics();
@@ -1278,20 +1347,22 @@ function trackVisit() {
 }
 
 function isTaskComplete(id) {
+  return state.taskReviews?.[id]?.status === 'accepted';
+}
+
+function isTaskAccessComplete(id) {
   return ['submitted', 'accepted'].includes(state.taskReviews?.[id]?.status);
 }
 
 function isTaskUnlocked(id) {
-  const index = tasks.findIndex(task => task.id === id);
-  if (index < 0) return false;
-  return index === 0 || tasks.slice(0, index).every(task => isTaskComplete(task.id));
+  return tasks.some(task => task.id === id);
 }
 
 function taskReviewLabel(id) {
   const status = state.taskReviews?.[id]?.status;
-  if (status === 'submitted') return 'Отправлено';
-  if (status === 'accepted') return 'Принято';
-  if (status === 'rejected') return 'Требует доработки';
+  if (status === 'submitted') return 'На проверке';
+  if (status === 'accepted') return 'Выполнено';
+  if (status === 'rejected') return 'На доработке';
   return 'Черновик';
 }
 
@@ -1332,14 +1403,23 @@ function updateProfile() {
   document.querySelector('.admin-link')?.classList.toggle('device-locked', !isAdminDevice());
   document.getElementById('adminBadge').classList.toggle('visible', state.isAdmin);
   document.getElementById('adminNav').classList.toggle('visible', state.isAdmin);
+  const topName = document.getElementById('topProfileName');
+  const topRole = document.getElementById('topProfileRole');
+  const topAvatar = document.getElementById('topProfileAvatar');
+  if (topName) topName.textContent = name;
+  if (topRole) topRole.textContent = state.workplace || 'Специалист МП';
+  if (topAvatar) {
+    topAvatar.textContent = state.profilePhoto ? '' : name.trim().charAt(0).toUpperCase() || 'Н';
+    topAvatar.style.backgroundImage = state.profilePhoto ? `url("${state.profilePhoto}")` : '';
+  }
 }
 
 const THEME_KEY = 'digitalMentorTheme';
 
 function applyTheme(theme = localStorage.getItem(THEME_KEY) || 'graphite') {
-  const light = theme === 'light';
-  document.body.classList.toggle('light-theme', light);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#eee7db' : '#242421');
+  const light = true;
+  document.body.classList.remove('light-theme');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#30134F');
   const button = document.getElementById('themeToggle');
   if (button) {
     button.setAttribute('aria-pressed', String(light));
@@ -1358,15 +1438,28 @@ function toggleTheme() {
 
 function setView(view) {
   if (view === 'admin' && !state.isAdmin) return openAdmin();
+  if (view === 'route' && currentView !== 'route') routeSelectedWeek = null;
   currentView = view;
+  closeTopMenus();
+  document.body.dataset.pageview = view;
+  const viewTitles = { home:'Главная', route:'Мой маршрут', knowledge:'База знаний', workshop:'Мастерская', iskorik:'Искорик', community:'Сообщество', mentor:'Мой наставник', profile:'Профиль', saved:'Сохранённое', tasks:'Мои задания', admin:'Аналитика' };
+  const topbarTitle = document.getElementById('topbarTitle');
+  if (topbarTitle) topbarTitle.innerHTML = view === 'home' ? 'Главная' : `<button class="crumb-link" data-view="home">Главная</button><span class="crumb-sep">›</span><b class="crumb-current">${viewTitles[view] || 'Цифровой наставник'}</b>`;
+  const globalSearch = document.getElementById('globalSearch');
+  if (globalSearch) globalSearch.placeholder = view === 'knowledge' ? 'Найти в базе знаний...' : 'Найти материалы, задания, инструкции...';
+  document.body.classList.remove('menu-open');
   document.querySelectorAll('[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === view));
-  if (view === 'home') renderHome();
-  if (view === 'route') renderRoute();
+  if (view === 'home') renderHomeV2();
+  if (view === 'route') renderRouteV2();
   if (view === 'situations') renderSituations();
-  if (view === 'workshop') renderWorkshop();
+  if (view === 'workshop') renderWorkshopV2();
   if (view === 'knowledge') renderKnowledge();
   if (view === 'tasks') renderTasks();
-  if (view === 'saved') renderSaved();
+  if (view === 'iskorik') renderIskorik();
+  if (view === 'community') renderCommunity();
+  if (view === 'mentor') renderMentor();
+  if (view === 'profile') renderProfilePage();
+  if (view === 'saved') renderSavedV2();
   if (view === 'admin') renderAdminDashboard();
   trackActivity('view', view);
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1513,17 +1606,29 @@ function toggleCalendarTask(button) {
   showToast(done ? 'Практика дня выполнена' : 'Практика возвращена в работу');
 }
 
-function mentorDayIndex(now = new Date()) {
-  const started = new Date(state.startedAt || Date.now());
-  const today = new Date(now);
-  const startDate = Date.UTC(started.getFullYear(), started.getMonth(), started.getDate());
-  const currentDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-  const elapsedDays = Math.floor((currentDate - startDate) / 86400000);
-  return Math.min(mentorPrinciples.length - 1, Math.max(0, elapsedDays));
+function moscowDateKey(date = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date).filter(part => part.type !== 'literal').map(part => [part.type, part.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-function currentRouteWeekIndex(dayIndex = mentorDayIndex()) {
-  return Math.min(taskWeeks.length - 1, Math.max(0, Math.floor(dayIndex / 7)));
+function adaptationTiming(now = new Date()) {
+  const startKey = state.adaptationStartDate || (state.startedAt ? moscowDateKey(new Date(state.startedAt)) : '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(startKey)) return { startKey: '', elapsedDays: null, currentWeek: 0, currentIndex: 0, status: 'unassigned' };
+  const dayNumber = key => Date.UTC(...key.split('-').map((part, index) => index === 1 ? Number(part) - 1 : Number(part))) / 86400000;
+  const elapsedDays = Math.floor(dayNumber(moscowDateKey(now)) - dayNumber(startKey) - Math.max(0, Number(state.adaptationPauseDays) || 0));
+  if (elapsedDays < 0) return { startKey, elapsedDays, currentWeek: 0, currentIndex: 0, status: 'future' };
+  const currentWeek = Math.min(13, Math.floor(elapsedDays / 7) + 1);
+  return { startKey, elapsedDays, currentWeek, currentIndex: currentWeek - 1, status: elapsedDays > 90 ? 'period-ended' : 'active' };
+}
+
+function mentorDayIndex(now = new Date()) {
+  const elapsedDays = adaptationTiming(now).elapsedDays;
+  return Math.min(mentorPrinciples.length - 1, Math.max(0, elapsedDays ?? 0));
+}
+
+function currentRouteWeekIndex(dayIndex) {
+  if (Number.isFinite(dayIndex)) return Math.min(taskWeeks.length - 1, Math.max(0, Math.floor(dayIndex / 7)));
+  return adaptationTiming().currentIndex;
 }
 
 function dailyTaskForDay(dayIndex = mentorDayIndex()) {
@@ -1631,7 +1736,7 @@ function scheduleCalendarRefresh() {
   const nextDay = new Date();
   nextDay.setHours(24, 0, 0, 50);
   setTimeout(() => {
-    if (currentView === 'home') renderHome();
+    if (currentView === 'home') renderHomeV2();
     if (currentView === 'situations') renderSituations();
     scheduleCalendarRefresh();
   }, nextDay.getTime() - Date.now());
@@ -1710,7 +1815,7 @@ function renderKnowledge(query = '') {
     <nav class="knowledge-tabs" aria-label="Разделы базы знаний"><button class="${!isOpportunities ? 'active' : ''}" data-knowledge-tab="library">Материалы</button><button class="${isOpportunities ? 'active' : ''}" data-knowledge-tab="opportunities">Возможности для молодёжи</button></nav>
     <label class="search-box"><span>⌕</span><input id="knowledgeSearch" type="search" value="${escapeHtml(query)}" placeholder="${isOpportunities ? 'Найти направление или программу' : 'Например: отчет, письмо, мероприятие'}" autocomplete="off"></label>
     ${isOpportunities ? `<section class="opportunity-zone knowledge-opportunities"><div class="section-head opportunity-head"><div><span class="eyebrow">Навигатор возможностей</span><h2>Выберите трек. Запустите действие.</h2><p>Перейдите на официальный ресурс или откройте карточку направления.</p></div><span class="opportunity-stamp">${opportunityMatches.length}<br>направлений</span></div><div class="track-deck">${opportunityCards || '<div class="empty">Ничего не найдено. Измените запрос.</div>'}</div></section>` : normalized ? `<div class="result-list">${matches.length ? matches.map(item => `<button class="result-item" data-scenario="${item.id}"><span class="quick-icon">${item.number}</span><span><b>${item.title}</b><small>${item.description}</small></span></button>`).join('') : '<div class="empty">Ничего не найдено. Измените запрос или передайте вопрос специалисту.</div>'}</div>` : `<div class="knowledge-grid">${knowledge.map((item, index) => `<button class="knowledge-card" data-knowledge="${index}"><span class="quick-icon">${item.icon}</span><h3>${item.title}</h3><p>${item.text}</p><span class="card-arrow">↗</span></button>`).join('')}</div><div class="warning">В прототипе ссылки на региональные источники еще не утверждены. Материал без проверенного источника и даты не должен использоваться как основание для действия.</div>`}`;
-   const input = document.getElementById('knowledgeSearch');
+  const input = document.getElementById('knowledgeSearch');
   input?.addEventListener('input', event => renderKnowledge(event.target.value));
   if (normalized) { input?.focus(); input?.setSelectionRange(query.length, query.length); }
 }
@@ -1820,47 +1925,152 @@ function normalizeGlossaryText(value = '') {
 }
 
 function glossaryGroup(entry) {
-  const first = entry.abbreviation.trim().charAt(0).toUpperCase();
-  return /[A-ZА-ЯЁ]/.test(first) ? first.replace('Ё', 'Е') : '#';
+  const value = entry.abbreviation.trim();
+  const first = /^[«„“"']/.test(value) ? (value.match(/[A-ZА-ЯЁ]/iu)?.[0] || '#').toUpperCase() : value.charAt(0).toUpperCase();
+  return /[A-ZА-ЯЁ]/.test(first) ? first : '#';
 }
 
-function renderGlossary(query = '') {
+const glossarySections = [
+  { id: 'general', title: 'Общие понятия молодёжной политики', icon: 'users', words: ['молодёж', 'молодеж', 'адаптац', 'компетенц', 'наставнич', 'сообщество', 'семья', 'карьер', 'профориентац'] },
+  { id: 'governance', title: 'Система управления молодёжной политикой', icon: 'governance', words: ['управлен', 'орган власти', 'министер', 'ведомств', 'полномочи', 'самоуправлен', 'администрац', 'координац', 'руководител', 'регламент'] },
+  { id: 'national', title: 'Национальный проект «Молодёжь и дети»', icon: 'target', words: ['национальн', 'федеральн проект', 'молодёжь и дети', 'молодежь и дети', 'россия страна возможностей', 'педагоги и наставники', 'профессионалитет'] },
+  { id: 'region-young', title: 'Программа «Регион для молодых»', icon: 'star', words: ['регион для молодых', 'конкурсн', 'заявочн', 'заявка', 'концепция молодёжного пространства', 'модель деятельности центра'] },
+  { id: 'state-program', title: 'Государственная программа ЛНР «Молодёжная политика»', icon: 'document', words: ['госпрограмм', 'государственная программа', 'программа лнр', 'структурный элемент госпрограммы', 'соисполнитель'] },
+  { id: 'regional-projects', title: 'Региональные проекты и комплексы процессных мероприятий', icon: 'route', words: ['региональн проект', 'процессн', 'кпм', 'паспорт проекта', 'контрольная точка', 'декомпозиц', 'проектное управлен'] },
+  { id: 'infrastructure', title: 'Строительство, капитальный ремонт и инфраструктура', icon: 'building', words: ['строител', 'ремонт', 'реконструкц', 'инфраструктур', 'проектирован', 'сметн', 'оборудован', 'объект', 'подрядчик', 'экспертиз', 'доступная среда'] },
+  { id: 'finance', title: 'Бюджет, финансирование и государственные закупки', icon: 'coins', words: ['бюджет', 'финанс', 'закуп', 'контракт', 'субсиди', 'софинанс', 'кбк', 'квр', 'косгу', 'поставщик', 'денежн', 'ассигнован'] },
+  { id: 'projects', title: 'Проектная деятельность и грантовая поддержка', icon: 'rocket', words: ['социальн проект', 'грант', 'проектн', 'целев', 'календарный план', 'партнёр проекта', 'партнер проекта', 'социальный эффект'] },
+  { id: 'events', title: 'Молодёжные мероприятия, форумы и образовательные программы', icon: 'calendar', words: ['мероприят', 'форум', 'образовательн', 'мастер-класс', 'интенсив', 'регистрац', 'медиаплан', 'пострелиз', 'участник'] },
+  { id: 'civic', title: 'Добровольчество, патриотическое воспитание и НКО', icon: 'heart', words: ['доброволь', 'волонтёр', 'волонтер', 'патриот', 'нко', 'некоммерч', 'общественн', 'движение первых', 'объединение'] },
+  { id: 'monitoring', title: 'Мониторинг, показатели и отчётность', icon: 'chart', words: ['монитор', 'показател', 'отчёт', 'отчет', 'данн', 'реестр', 'верификац', 'аналит', 'дашборд', 'результат', 'план-факт'] }
+];
+
+const glossaryAlphabet = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ё', 'Ж', 'З', 'И', 'Й', 'К', 'Л', 'М', 'Н', 'О', 'П', 'Р', 'С', 'Т', 'У', 'Ф', 'Х', 'Ц', 'Ч', 'Ш', 'Щ', 'Ъ', 'Ы', 'Э', 'Ю', 'Я'];
+let glossaryCategory = 'all';
+let glossaryLetter = 'all';
+let glossarySavedOnly = false;
+let glossarySort = 'asc';
+let glossaryFiltersOpen = false;
+
+function glossaryEntryTitle(entry) {
+  if (!entry.expansion) return entry.abbreviation.replace(/[A-Za-zА-Яа-яЁё]/u, letter => letter.toUpperCase());
+  const abbreviation = normalizeGlossaryText(entry.abbreviation);
+  const expansion = normalizeGlossaryText(entry.expansion);
+  const title = expansion.includes(abbreviation) ? entry.expansion : `${entry.expansion} (${entry.abbreviation})`;
+  return title.replace(/[A-Za-zА-Яа-яЁё]/u, letter => letter.toUpperCase());
+}
+
+function glossaryEntrySections(entry) {
+  if (Array.isArray(entry.categories) && entry.categories.length) {
+    const explicit = entry.categories.filter(id => glossarySections.some(section => section.id === id));
+    if (explicit.length) return explicit;
+  }
+  const text = normalizeGlossaryText(`${entry.abbreviation} ${entry.expansion} ${entry.explanation}`);
+  const matched = glossarySections.filter(section => section.words.some(word => text.includes(normalizeGlossaryText(word)))).map(section => section.id);
+  return matched.length ? matched : ['general'];
+}
+
+function glossarySectionIcon(name) {
+  const paths = {
+    users: '<circle cx="9" cy="9" r="3"/><path d="M3.5 20c.5-3.5 2.5-5.3 5.5-5.3s5 1.8 5.5 5.3"/><circle cx="17" cy="10" r="2.3"/><path d="M15.5 15.3c2.7.2 4.3 1.7 4.8 4.3"/>',
+    governance: '<path d="M4 20h16M6 17h12M8 17V9m4 8V9m4 8V9M5 8h14L12 3Z"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m12 12 7-7"/>',
+    star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9Z"/>',
+    document: '<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h3a3 3 0 0 0 3-3v-6a3 3 0 0 1 3-3"/>',
+    building: '<path d="M4 21h16M6 21V8l6-4v17m0-12h6v12M8.5 10h1M8.5 14h1M14.5 12h1M14.5 16h1"/>',
+    coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+    rocket: '<path d="M14 4c3-1 5-1 6-1 0 1 0 3-1 6l-6 6-4-4Z"/><path d="m9 11-4 1-2 3 6 1 1 5 3-2 1-4M15 8h.01"/>',
+    calendar: '<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/>',
+    heart: '<path d="M20 8.5C20 14 12 19 12 19S4 14 4 8.5C4 5 8.5 3.5 12 7c3.5-3.5 8-2 8 1.5Z"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    filters: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.document}</svg>`;
+}
+
+function glossaryBookmarkIcon(saved) {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11a1 1 0 0 1 1 1v15L12 16l-6.5 4V5a1 1 0 0 1 1-1Z"/></svg><span class="sr-only">${saved ? 'Удалить из сохранённого' : 'Сохранить термин'}</span>`;
+}
+
+function renderGlossary(query = '', focusSearch = false) {
   const normalized = normalizeGlossaryText(query);
-  const matches = glossaryEntries.filter(entry => !normalized || [entry.abbreviation, entry.expansion, entry.explanation].some(value => normalizeGlossaryText(value).includes(normalized)));
-  const groups = matches.reduce((result, entry) => {
-    const key = glossaryGroup(entry);
+  const entries = glossaryEntries.map((entry, index) => ({ ...entry, glossaryId: entry.id || `term-${index + 1}`, title: glossaryEntryTitle(entry), sections: glossaryEntrySections(entry), searchText: normalizeGlossaryText(`${entry.abbreviation} ${entry.expansion} ${entry.explanation} ${Array.isArray(entry.keywords) ? entry.keywords.join(' ') : entry.keywords || ''}`) }));
+  const sectionCounts = Object.fromEntries(glossarySections.map(section => [section.id, entries.filter(entry => entry.sections.includes(section.id)).length]));
+  let scoped = entries.filter(entry => glossaryCategory === 'all' || entry.sections.includes(glossaryCategory));
+  if (glossarySavedOnly) scoped = scoped.filter(entry => isSaved(`glossary:${entry.abbreviation}`));
+  if (normalized) scoped = scoped.filter(entry => entry.searchText.includes(normalized) || normalizeGlossaryText(entry.title).includes(normalized));
+  const availableLetters = new Set(scoped.map(entry => glossaryGroup({ abbreviation: entry.title })));
+  if (glossaryLetter !== 'all' && !availableLetters.has(glossaryLetter)) glossaryLetter = 'all';
+  if (glossaryLetter !== 'all') scoped = scoped.filter(entry => glossaryGroup({ abbreviation: entry.title }) === glossaryLetter);
+  scoped.sort((a, b) => a.title.localeCompare(b.title, 'ru', { numeric: true }) * (glossarySort === 'desc' ? -1 : 1));
+  const groups = scoped.reduce((result, entry) => {
+    const key = glossaryGroup({ abbreviation: entry.title });
     (result[key] ||= []).push(entry);
     return result;
   }, {});
-  const groupMarkup = Object.entries(groups).map(([letter, entries]) => `<section class="glossary-group"><h2>${letter}</h2><div class="glossary-grid">${entries.map(entry => `<article class="glossary-card"><div class="glossary-abbreviation">${escapeHtml(entry.abbreviation)}</div><h3>${escapeHtml(entry.expansion)}</h3><p>${escapeHtml(entry.explanation)}</p>${saveButton({ id: `glossary:${entry.abbreviation}`, type: 'Термин', title: entry.abbreviation, text: entry.expansion, target: `glossary:${entry.abbreviation}` })}</article>`).join('')}</div></section>`).join('');
+  const orderedGroups = Object.entries(groups).sort(([a], [b]) => a.localeCompare(b, 'ru') * (glossarySort === 'desc' ? -1 : 1));
+  const groupMarkup = orderedGroups.map(([letter, groupEntries]) => `<section class="glossary-group"><h2>${letter}</h2><div class="glossary-grid">${groupEntries.map(entry => {
+    const saved = isSaved(`glossary:${entry.abbreviation}`);
+    const section = glossarySections.find(item => item.id === entry.sections[0]) || glossarySections[0];
+    const meta = [entry.source ? `Источник: ${entry.source}` : '', entry.updatedAt ? `Обновлено: ${entry.updatedAt}` : ''].filter(Boolean);
+    return `<article class="glossary-card"><span class="glossary-card-icon">${glossarySectionIcon(section.icon)}</span><div class="glossary-card-copy"><h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.explanation)}</p>${meta.length ? `<small class="glossary-card-meta">${meta.map(escapeHtml).join(' · ')}</small>` : ''}</div><button class="glossary-bookmark ${saved ? 'saved' : ''}" data-save-id="${escapeHtml(`glossary:${entry.abbreviation}`)}" data-save-type="Термин" data-save-title="${escapeHtml(entry.abbreviation)}" data-save-text="${escapeHtml(entry.expansion || entry.explanation)}" data-save-target="${escapeHtml(`glossary:${entry.abbreviation}`)}" aria-label="${saved ? 'Удалить из сохранённого' : 'Сохранить термин'}" aria-pressed="${saved}">${glossaryBookmarkIcon(saved)}</button></article>`;
+  }).join('')}</div></section>`).join('');
+  const filterPanel = `<div class="glossary-filter-panel" ${glossaryFiltersOpen ? '' : 'hidden'}>
+    <label><span>Тематический раздел</span><select data-glossary-filter-category><option value="all">Все разделы</option>${glossarySections.map(section => `<option value="${section.id}" ${glossaryCategory === section.id ? 'selected' : ''}>${escapeHtml(section.title)}</option>`).join('')}</select></label>
+    <fieldset><legend>Сортировка</legend><label><input type="radio" name="glossary-sort" value="asc" ${glossarySort === 'asc' ? 'checked' : ''}> А–Я</label><label><input type="radio" name="glossary-sort" value="desc" ${glossarySort === 'desc' ? 'checked' : ''}> Я–А</label></fieldset>
+    <label class="glossary-saved-filter"><input type="checkbox" data-glossary-saved ${glossarySavedOnly ? 'checked' : ''}><span>Только сохранённые</span></label>
+    <button type="button" data-glossary-reset>Сбросить фильтры</button>
+  </div>`;
   content.innerHTML = `
-    <div class="page-title glossary-title"><div><button class="back-link" data-view="knowledge">← База знаний</button><span class="eyebrow">Справочник отрасли</span><h1>Глоссарий молодежной политики</h1><p>185 сокращений, расшифровок и пояснений из документа-источника.</p></div><button class="secondary-button dark" data-action="glossary-materials">Материалы раздела</button></div>
-    <div class="glossary-toolbar"><label class="search-box"><span>⌕</span><input id="glossarySearch" type="search" value="${escapeHtml(query)}" placeholder="Например: ГМП, молодежный центр, НКО" autocomplete="off"></label><strong>${matches.length} ${matches.length === 1 ? 'результат' : matches.length < 5 ? 'результата' : 'результатов'}</strong></div>
-    ${matches.length ? groupMarkup : '<div class="empty glossary-empty"><b>Ничего не найдено</b><span>Попробуйте изменить запрос или проверить написание слова.</span></div>'}`;
+    <main class="glossary-page-v2">
+      <nav class="glossary-breadcrumb" aria-label="Навигационная цепочка"><button data-view="home">Главная</button><span>›</span><button data-view="knowledge">База знаний</button><span>›</span><b>Глоссарий</b></nav>
+      <header class="glossary-hero"><div><h1>Глоссарий молодёжной политики</h1><p>Ключевые термины, сокращения и понятия для работы в сфере молодёжной политики</p></div><div class="glossary-book-art" aria-hidden="true"><svg viewBox="0 0 180 120"><path d="M90 99c-21-17-43-20-68-16V23c27-3 49 2 68 19Z"/><path d="M90 99c21-17 43-20 68-16V23c-27-3-49 2-68 19Z"/><path d="M90 42v57M38 39c15-1 27 2 39 9M38 55c15-1 27 2 39 9M102 48c12-7 24-10 39-9M102 64c12-7 24-10 39-9"/><path class="bookmark" d="M112 28v38l13-9 13 9V25"/></svg></div><div class="glossary-stat"><span>${glossarySectionIcon('document')}</span><div><b>${glossaryEntries.length} терминов</b><small>${glossarySections.length} тематических разделов</small></div></div></header>
+      <div class="glossary-toolbar"><label class="glossary-search"><span aria-hidden="true">⌕</span><input id="glossarySearch" type="search" value="${escapeHtml(query)}" placeholder="Найти термин или сокращение..." autocomplete="off"><button type="button" data-glossary-clear aria-label="Очистить поиск" ${query ? '' : 'hidden'}>×</button></label><div class="glossary-filter-wrap"><button class="glossary-filter-button ${glossaryFiltersOpen ? 'active' : ''}" type="button" data-glossary-filters aria-expanded="${glossaryFiltersOpen}">${glossarySectionIcon('filters')}<span>Фильтры</span></button>${filterPanel}</div></div>
+      <div class="glossary-layout">
+        <aside class="glossary-sections"><h2>${glossarySectionIcon('document')}<span>Разделы глоссария</span></h2><button class="${glossaryCategory === 'all' ? 'active' : ''}" data-glossary-category="all"><span class="glossary-section-icon">${glossarySectionIcon('document')}</span><b>Все термины</b><em>${glossaryEntries.length}</em></button>${glossarySections.map(section => `<button class="${glossaryCategory === section.id ? 'active' : ''}" data-glossary-category="${section.id}"><span class="glossary-section-icon">${glossarySectionIcon(section.icon)}</span><b>${escapeHtml(section.title)}</b><em>${sectionCounts[section.id]}</em></button>`).join('')}</aside>
+        <section class="glossary-content"><div class="glossary-alphabet" aria-label="Алфавитный фильтр"><button class="${glossaryLetter === 'all' ? 'active' : ''}" data-glossary-letter="all">Все</button>${glossaryAlphabet.map(letter => `<button class="${glossaryLetter === letter ? 'active' : ''}" data-glossary-letter="${letter}" ${availableLetters.has(letter) ? '' : 'disabled'}>${letter}</button>`).join('')}</div><div class="glossary-result-meta"><b>${scoped.length} ${scoped.length === 1 ? 'термин' : scoped.length < 5 ? 'термина' : 'терминов'}</b>${glossaryCategory !== 'all' ? `<span>${escapeHtml(glossarySections.find(section => section.id === glossaryCategory)?.title || '')}</span>` : ''}</div>${scoped.length ? groupMarkup : '<div class="glossary-empty"><b>По вашему запросу ничего не найдено</b><span>Попробуйте изменить формулировку или сбросить фильтры.</span><button type="button" data-glossary-reset>Сбросить фильтры</button></div>'}</section>
+      </div>
+    </main>`;
   const input = document.getElementById('glossarySearch');
-  input?.addEventListener('input', event => renderGlossary(event.target.value));
-  if (document.activeElement !== input && query) input?.focus();
-  if (query && input) input.setSelectionRange(query.length, query.length);
+  input?.addEventListener('input', event => renderGlossary(event.target.value, true));
+  document.querySelector('[data-glossary-clear]')?.addEventListener('click', () => renderGlossary('', true));
+  document.querySelector('[data-glossary-filters]')?.addEventListener('click', () => { glossaryFiltersOpen = !glossaryFiltersOpen; renderGlossary(query); });
+  document.querySelectorAll('[data-glossary-category]').forEach(button => button.addEventListener('click', () => { glossaryCategory = button.dataset.glossaryCategory; glossaryLetter = 'all'; renderGlossary(query); }));
+  document.querySelectorAll('[data-glossary-letter]').forEach(button => button.addEventListener('click', () => { if (!button.disabled) { glossaryLetter = button.dataset.glossaryLetter; renderGlossary(query); } }));
+  document.querySelector('[data-glossary-filter-category]')?.addEventListener('change', event => { glossaryCategory = event.target.value; glossaryLetter = 'all'; renderGlossary(query); });
+  document.querySelectorAll('input[name="glossary-sort"]').forEach(radio => radio.addEventListener('change', () => { glossarySort = radio.value; renderGlossary(query); }));
+  document.querySelector('[data-glossary-saved]')?.addEventListener('change', event => { glossarySavedOnly = event.target.checked; glossaryLetter = 'all'; renderGlossary(query); });
+  document.querySelectorAll('[data-glossary-reset]').forEach(button => button.addEventListener('click', () => { glossaryCategory = 'all'; glossaryLetter = 'all'; glossarySavedOnly = false; glossarySort = 'asc'; renderGlossary(''); }));
+  if (focusSearch && input) {
+    input.focus();
+    input.setSelectionRange(query.length, query.length);
+  }
 }
 
-function renderIndustryStructure() {
-  content.innerHTML = `
-    <div class="page-title industry-title"><div><button class="back-link" data-view="knowledge">← База знаний</button><span class="eyebrow">Интерактивная карта</span><h1>Структура отрасли</h1><p>Нажмите на любой элемент схемы, чтобы открыть состав и подробную информацию.</p></div><div class="industry-legend"><span><i class="legend-dot federal"></i>Федеральный уровень</span><span><i class="legend-dot regional"></i>Региональный уровень</span><span><i class="legend-dot municipal"></i>Муниципальный уровень</span></div></div>
-    <section class="industry-map" aria-label="Схема отрасли молодежной политики ЛНР">
-        <div class="map-caption">Федеральный и региональный уровни молодёжной политики</div>
-        <button class="industry-node federal-node" data-industry="federal-agency"><span class="node-icon">РМ</span><span class="node-copy"><small>Федеральный уровень</small><b>Федеральное агентство по делам молодёжи</b><em>Росмолодёжь · федеральная политика и поддержка молодёжных инициатив</em></span><span class="node-arrow">↗</span></button>
-        <div class="map-connector federal-connector" aria-hidden="true"></div>
-        <button class="industry-node ministry-node" data-industry="ministry"><span class="node-icon">МП</span><span class="node-copy"><small>Региональный уровень</small><b>Министерство молодежной политики ЛНР</b><em>Руководство и 8 отделов</em></span><span class="node-arrow">↗</span></button>
-      <div class="map-connector main-connector" aria-hidden="true"></div>
-      <button class="industry-node house-node" data-industry="youth-house"><span class="node-icon">ДМ</span><span class="node-copy"><small>Подведомственное учреждение</small><b>ГБУ МП ЛНР МЦ «Дом молодежи»</b><em>Руководство, контакты и фотогалерея</em></span><span class="node-arrow">↗</span></button>
-      <div class="ecosystem-divider"><span>Муниципальный и общественный уровни</span></div>
-      <div class="industry-branches">
-        <div class="municipal-chain"><button class="industry-node municipal-node" data-industry="municipal"><span class="node-icon">28</span><span class="node-copy"><small>Органы местного самоуправления</small><b>Структурные подразделения ОМСУ</b><em>28 городских и муниципальных округов</em></span><span class="node-arrow">↗</span></button><div class="map-connector local-connector" aria-hidden="true"></div><button class="industry-node centers-node" data-industry="institutions"><span class="node-icon">МЦ</span><span class="node-copy"><small>Подведомственны администрациям</small><b>Муниципальные учреждения молодежной политики</b><em>4 учреждения, новые центры и пространства</em></span><span class="node-arrow">↗</span></button></div>
-        <button class="industry-node ngo-node" data-industry="ngo"><span class="node-icon">НКО</span><span class="node-copy"><small>Общественный сектор</small><b>Детские и молодежные НКО</b><em>РСО, ВСКС и другие организации</em></span><span class="node-arrow">↗</span></button>
+function renderIndustryStructure(embedded = false) {
+  const openMark = `<span class="node-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M10 8h6v6"/></svg></span>`;
+  const mapMarkup = `<section class="industry-map industry-map-v2" aria-label="Схема отрасли молодёжной политики ЛНР">
+      <div class="map-caption"><span></span>Государственная система молодёжной политики<span></span></div>
+      <div class="industry-primary-chain">
+        <article class="industry-node russia-node"><span class="node-icon official-logo rf-emblem"><img src="assets/industry/coat-of-arms-rf.svg" alt="Герб Российской Федерации"></span><span class="node-copy"><small>Государственный уровень</small><b>Российская Федерация</b><em>Единая государственная молодёжная политика</em></span></article>
+        <div class="map-connector hierarchy-connector" aria-hidden="true"><i></i></div>
+        <a class="industry-node federal-node" href="https://fadm.gov.ru/" target="_blank" rel="noopener"><span class="node-icon official-logo rosmol-logo"><img src="assets/industry/logo-rosmolodezh.webp" alt="Логотип Росмолодёжи"></span><span class="node-copy"><small>Федеральный уровень</small><b>Федеральное агентство по делам молодёжи</b><em>Открыть официальный сайт fadm.gov.ru</em></span>${openMark}</a>
+        <div class="map-connector hierarchy-connector" aria-hidden="true"><i></i></div>
+        <button class="industry-node ministry-node" data-industry="ministry"><span class="node-icon official-logo ministry-logo"><img src="assets/industry/logo-mmp-lnr.png" alt="Логотип Министерства молодёжной политики ЛНР"></span><span class="node-copy"><small>Региональный уровень</small><b>Министерство молодёжной политики ЛНР</b><em>Руководство и 8 структурных подразделений</em></span>${openMark}</button>
       </div>
-      <div class="map-note"><b>Как читать схему</b><span>Вертикальные линии показывают прямую подведомственность. НКО представлены как самостоятельный общественный сектор отрасли.</span></div>
-    </section>
-    <div class="industry-stats"><div><b>1</b><span>федеральное агентство</span></div><div><b>1</b><span>региональное министерство</span></div><div><b>28</b><span>подразделений ОМСУ</span></div><div><b>4</b><span>действующих МБУ</span></div></div>`;
+      <div class="industry-branches">
+        <div class="house-chain"><div class="map-connector hierarchy-connector ministry-house-connector" aria-hidden="true"><i></i></div><button class="industry-node house-node" data-industry="youth-house"><span class="node-icon">ДМ</span><span class="node-copy"><small>Дом молодёжи</small><b>ГБУ МП ЛНР МЦ «Дом молодёжи»</b><em>Руководство, контакты и фотогалерея</em></span>${openMark}</button></div>
+        <div class="municipal-chain">
+          <button class="industry-node municipal-node" data-industry="municipal"><span class="node-icon">28</span><span class="node-copy"><small>Муниципальный уровень</small><b>Органы местного самоуправления ЛНР</b><em>Структурные подразделения 28 городских и муниципальных округов</em></span>${openMark}</button>
+          <div class="map-connector local-connector" aria-hidden="true"><i></i></div>
+          <button class="industry-node centers-node" data-industry="institutions"><span class="node-icon">МЦ</span><span class="node-copy"><small>Муниципальная инфраструктура</small><b>Муниципальные учреждения молодёжной политики</b><em>Действующие учреждения, новые центры и пространства</em></span>${openMark}</button>
+        </div>
+        <div class="independent-sector"><button class="industry-node ngo-node" data-industry="ngo"><span class="node-icon">НКО</span><span class="node-copy"><small>Общественный сектор</small><b>НКО в сфере молодёжной политики</b><em>Детские и молодёжные организации ЛНР</em></span>${openMark}</button></div>
+      </div>
+    </section>`;
+  if (embedded) return `<section class="kb-structure-section"><header><div><span class="kb-structure-kicker">Интерактивная схема</span><h2>Структура молодёжной политики ЛНР</h2><p>Карточки открывают подробные сведения, контакты, структуру и фотоматериалы.</p></div><div class="kb-map-tools"><button data-kb-map-zoom="out" aria-label="Уменьшить">−</button><b data-kb-map-scale>100%</b><button data-kb-map-zoom="in" aria-label="Увеличить">＋</button><button data-kb-map-zoom="reset">По размеру</button></div></header><div class="kb-structure-viewport" data-kb-map-viewport><div class="kb-structure-scale" data-kb-map-scale-target>${mapMarkup}</div></div></section>`;
+  content.innerHTML = `<div class="page-title industry-title"><div><button class="back-link" data-view="knowledge">← База знаний</button><span class="eyebrow">Интерактивная карта</span><h1>Структура отрасли</h1><p>Откройте нужный уровень схемы, чтобы посмотреть подробную информацию.</p></div></div>${mapMarkup}`;
 }
 
 const partnerCategories = ['Образование', 'НКО и объединения', 'Эксперты', 'Волонтёры', 'СМИ', 'Бизнес и спонсоры', 'Органы власти', 'Другое'];
@@ -1910,8 +2120,16 @@ function toggleSaved(button) {
     showToast('Добавлено в сохранённое');
   }
   saveState();
-  if (currentView === 'saved') renderSaved();
-  else document.querySelectorAll(`[data-save-id="${CSS.escape(id)}"]`).forEach(item => { item.classList.toggle('saved', !existing); item.textContent = existing ? '☆ Сохранить себе' : '★ Сохранено'; });
+  if (currentView === 'saved') renderSavedV2();
+  else document.querySelectorAll(`[data-save-id="${CSS.escape(id)}"]`).forEach(item => {
+    const saved = !existing;
+    item.classList.toggle('saved', saved);
+    if (item.classList.contains('glossary-bookmark')) {
+      item.setAttribute('aria-pressed', String(saved));
+      item.setAttribute('aria-label', saved ? 'Удалить из сохранённого' : 'Сохранить термин');
+      item.innerHTML = glossaryBookmarkIcon(saved);
+    } else item.textContent = saved ? '★ Сохранено' : '☆ Сохранить себе';
+  });
 }
 
 function renderSaved() {
@@ -1997,7 +2215,21 @@ function renderMunicipalInstitutionBody(institution) {
 }
 
 function openIndustrySection(section) {
+  if (section === 'ministry' && typeof window.renderMinistryPage === 'function') return window.renderMinistryPage('overview');
+  if (section === 'youth-house' && typeof window.renderYouthHousePage === 'function') return window.renderYouthHousePage();
+  if (section === 'municipal' && typeof window.renderLocalGovernmentPage === 'function') return window.renderLocalGovernmentPage();
+  if (section === 'ngo' && typeof window.renderNgoRegistryPage === 'function') return window.renderNgoRegistryPage();
+  if (section === 'institutions' && typeof window.renderMunicipalInfrastructurePage === 'function') return window.renderMunicipalInfrastructurePage();
+  if (section === 'institution-0' && typeof window.renderProMovementPage === 'function') return window.renderProMovementPage();
+  if (section === 'institution-3' && typeof window.renderGravityPage === 'function') return window.renderGravityPage();
   const sections = {
+    russia: {
+      eyebrow: 'Государственный уровень',
+      title: 'Российская Федерация',
+      lead: 'Государственная молодёжная политика Российской Федерации формирует единые цели, принципы и меры поддержки молодёжи, которые реализуются на федеральном, региональном и муниципальном уровнях.',
+      body: `<section class="federal-directions"><h3 class="structure-heading">Уровни реализации</h3><div class="federal-direction-grid"><article><b>01</b><span>Федеральные органы формируют государственную политику и общую систему возможностей для молодёжи.</span></article><article><b>02</b><span>Субъекты Российской Федерации реализуют региональные программы и меры поддержки.</span></article><article><b>03</b><span>Органы местного самоуправления работают с молодёжью на территории городских и муниципальных округов.</span></article><article><b>04</b><span>Учреждения и общественные организации создают проекты, пространства и практические возможности для участия.</span></article></div></section>`,
+      fileKey: 'industry:russia'
+    },
     'federal-agency': {
       eyebrow: 'Федеральный уровень',
       title: 'Федеральное агентство по делам молодёжи',
@@ -2032,13 +2264,6 @@ function openIndustrySection(section) {
       lead: sverdlovskInstitution.lead,
       body: renderMunicipalInstitutionBody(sverdlovskInstitution),
       fileKey: 'industry:space-sverdlovsk'
-    },
-    municipal: {
-      eyebrow: 'Органы местного самоуправления',
-      title: 'Структурные подразделения ОМСУ',
-      lead: 'Подразделения администраций городских и муниципальных округов, ответственные за реализацию молодежной политики.',
-      body: `<div class="municipal-list">${municipalDepartments.map(([area, department], index) => `<article><span>${String(index + 1).padStart(2, '0')}</span><div><b>${area}</b><p>${department}</p></div></article>`).join('')}</div>`,
-      fileKey: 'industry:municipal'
     },
     institutions: {
       eyebrow: 'Муниципальная инфраструктура',
@@ -2091,9 +2316,10 @@ function renderTaskStage(stage) {
   return `<section class="task-stage-summary"><div><span>Текущий этап</span><h2>${stage.title}</h2><p>${stage.subtitle}. Задания можно выполнять в удобном темпе, но открываются они последовательно.</p></div><div><b>${completed} / ${stage.planned}</b><span>выполнено</span><small>${published.length} опубликовано</small></div></section>
     <div class="task-weeks">${stage.weeks.map((stageWeek, stageWeekIndex) => {
       const weekTasks = stageWeek.tasks.map(source => tasks.find(task => task.id === source.id)).filter(Boolean);
+      const globalWeekIndex = weekTasks[0]?.week;
       const weekDone = weekTasks.filter(task => isTaskComplete(task.id)).length;
       const complete = weekTasks.length > 0 && weekDone === weekTasks.length;
-       return `<details class="task-week ${complete ? 'complete' : ''}">
+       return `<details class="task-week ${complete ? 'complete' : ''} ${globalWeekIndex === routeTasksFocusWeek ? 'route-focused-week' : ''}" data-task-week-index="${globalWeekIndex}" ${globalWeekIndex === routeTasksFocusWeek ? 'open' : ''}>
          <summary class="task-week-head"><span class="week-number">${String(stageWeekIndex + 1).padStart(2, '0')}</span><div><small>${stageWeek.level} · ${stage.title}</small><h2>${stageWeek.title}</h2></div><strong>${weekDone} / ${weekTasks.length}</strong><span class="week-expand-mark" aria-hidden="true">⌄</span></summary>
          <div class="week-purpose"><div><span>Смысл недели</span><b>${stageWeek.mission}</b></div><div><span>Результат для молодёжи</span><b>${stageWeek.youthResult}</b></div><div><span>Вопрос к себе</span><b>${stageWeek.reflection}</b></div></div>
         <div class="tasks-list">${weekTasks.map(task => {
@@ -2125,13 +2351,14 @@ function renderTasks() {
     <div class="page-title"><div><span class="eyebrow">Маршрут профессиональной адаптации · 90 дней</span><h1>Мои задания</h1><p>${completedCount()} из ${TOTAL_PLANNED_TASKS} заданий выполнено. Следующее открывается после отправки предыдущего.</p></div><div class="route-summary"><b>${progress()}%</b><span>общий прогресс</span></div></div>
     <div class="task-view-tabs"><button class="${tasksTab === 'route' ? 'active' : ''}" data-tasks-tab="route"><span>01</span><b>Практические задания</b><small>32 задания в трёх этапах</small></button><button class="${tasksTab === 'mission' ? 'active' : ''}" data-tasks-tab="mission"><span>02</span><b>На своём ли ты месте?</b><small>Открой свою профессиональную миссию</small></button></div>
     ${tasksTab === 'mission' ? renderMissionTest() : `<div class="task-stage-tabs">${taskStages.map(stage => { const published = tasks.filter(task => task.stageId === stage.id).length; const completed = tasks.filter(task => task.stageId === stage.id && isTaskComplete(task.id)).length; return `<button class="${stage.id === activeStage.id ? 'active' : ''}" data-task-stage="${stage.id}"><span>${stage.number}</span><b>${stage.title}</b><small>${published ? `${completed} выполнено · ${published} опубликовано` : `${stage.planned} заданий · скоро`}</small></button>`; }).join('')}</div>${renderTaskStage(activeStage)}<article class="game-banner"><div><span class="eyebrow">Интерактивная игра · Блок ${blockNumber + 1}</span><h2>«Маршрут решения»</h2><p>Рабочие ситуации помогают отличать самостоятельное решение от вопроса, который нужно передать ответственному специалисту.</p><span class="game-score">Лучший результат: ${bestResult} / 25</span></div><button class="primary-button" data-action="start-game">Начать игру</button></article>`}`;
+  if (routeTasksFocusWeek !== null) requestAnimationFrame(() => document.querySelector(`[data-task-week-index="${routeTasksFocusWeek}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 
 function renderMissionTest() {
   const routeComplete = tasks.length === TOTAL_PLANNED_TASKS && completedCount() === TOTAL_PLANNED_TASKS;
   const answers = state.missionTestAnswers || {};
   const answered = missionQuestions.filter((_, index) => Object.hasOwn(missionProfiles, answers[index])).length;
-  if (!routeComplete) return `<section class="mission-test-locked"><span>Финальный этап</span><h2>Сначала завершите практический маршрут</h2><p>Самодиагностика откроется после отправки всех ${TOTAL_PLANNED_TASKS} заданий трёх этапов.</p><div><b>${completedCount()} / ${TOTAL_PLANNED_TASKS}</b><i><span style="width:${progress()}%"></span></i></div><button class="secondary-button dark" data-tasks-tab="route">Вернуться к заданиям</button></section>`;
+  if (!routeComplete) return `<section class="mission-test-locked"><span>Финальный этап</span><h2>Сначала завершите практический маршрут</h2><p>Самодиагностика откроется после принятия наставником всех ${TOTAL_PLANNED_TASKS} заданий трёх этапов.</p><div><b>${completedCount()} / ${TOTAL_PLANNED_TASKS}</b><i><span style="width:${progress()}%"></span></i></div><button class="secondary-button dark" data-tasks-tab="route">Вернуться к заданиям</button></section>`;
   return `<section class="mission-test"><div class="mission-test-hero"><span class="eyebrow">Финальная самодиагностика</span><h2>На своём ли ты месте?</h2><p>Ответь честно и узнай, в какой профессиональной миссии ты создаёшь наибольшую ценность. Это не оценка пригодности и не психологический диагноз, а ориентир для развития.</p><div class="mission-test-progress"><b data-mission-progress>${answered} / ${missionQuestions.length}</b><i><span data-mission-progress-bar style="width:${Math.round(answered / missionQuestions.length * 100)}%"></span></i></div></div>
     <div class="mission-questions">${missionQuestions.map((question, index) => `<fieldset><legend><span>${String(index + 1).padStart(2, '0')}</span>${question.text}</legend>${question.options.map(([text, profile]) => `<label><input type="radio" name="mission-${index}" value="${profile}" data-mission-answer="${index}" ${answers[index] === profile ? 'checked' : ''}><span>${text}</span></label>`).join('')}</fieldset>`).join('')}</div>
     <section class="mission-generate"><div><span>Все ответы будут связаны с результатами 90-дневного маршрута</span><h3>Сформировать мой профиль развития</h3><p>Вы получите профессиональную миссию, рабочий стиль, сильные стороны, зоны роста и темы для обучения.</p></div><button class="primary-button" data-action="generate-development-profile" ${answered < missionQuestions.length ? 'disabled' : ''}>Сформировать профиль</button></section>
@@ -2194,7 +2421,7 @@ function printDevelopmentProfile() {
   if (!profile) return;
   const report = window.open('', '_blank', 'width=900,height=800');
   if (!report) return showToast('Разрешите всплывающие окна для формирования PDF');
-  report.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Профиль развития — ${escapeHtml(state.name || 'Сотрудник')}</title><style>@page{size:A4;margin:18mm}body{font:14px/1.55 Arial,sans-serif;color:#18342d}h1,h2{font-family:Georgia,serif}header{padding:28px;color:white;background:#12372e}header span{color:#d8f56b;text-transform:uppercase;font-size:11px}main{padding:22px 0}blockquote{margin:20px 0;padding:18px;border-left:5px solid #c82f32;background:#f4f6ef;font:700 20px/1.35 Georgia,serif}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{padding:16px;border:1px solid #d8ded9;border-radius:12px}.card:last-child{grid-column:1/-1}.card h2{font-size:17px}.meta{margin-top:20px;padding-top:14px;border-top:1px solid #ccd5cf;color:#5f706a;font-size:12px}.notice{margin-top:24px;font-size:10px;color:#6d7773}@media print{button{display:none}}</style></head><body><header><span>Цифровой наставник · Итог 90-дневного маршрута</span><h1>${escapeHtml(profile.title)}</h1><p>${escapeHtml(state.name || 'Сотрудник')} · ${escapeHtml(state.organization || state.workplace || '')}</p></header><main><h2>Профессиональная миссия</h2><blockquote>${escapeHtml(profile.mission)}</blockquote><p>${escapeHtml(profile.style)}</p><div class="grid"><section class="card"><h2>Сильные стороны</h2><ul>${profile.strengths.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section class="card"><h2>Зоны роста</h2><ul>${profile.growth.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section class="card"><h2>Что изучить</h2><ul>${profile.learn.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section></div><div class="meta"><b>Основание:</b> ${escapeHtml(profile.evidence)}<br><b>Дополнительный вектор:</b> ${escapeHtml(profile.secondary)}<br><b>Дата:</b> ${new Date(profile.createdAt).toLocaleDateString('ru-RU')}</div><p class="notice">Профиль предназначен для профессиональной рефлексии и планирования развития. Он не является психологическим заключением или оценкой пригодности сотрудника.</p><button onclick="window.print()">Печать / Сохранить в PDF</button></main></body></html>`);
+  report.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Профиль развития — ${escapeHtml(state.name || 'Сотрудник')}</title><style>@page{size:A4;margin:18mm}body{font:14px/1.55 Arial,sans-serif;color:#1a1a18}h1,h2{font-family:Georgia,serif}header{padding:28px;color:white;background:#101010}header span{color:#d9ff4b;text-transform:uppercase;font-size:11px}main{padding:22px 0}blockquote{margin:20px 0;padding:18px;border-left:5px solid #93a800;background:#f4f6ef;font:700 20px/1.35 Georgia,serif}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{padding:16px;border:1px solid #d8ded9;border-radius:12px}.card:last-child{grid-column:1/-1}.card h2{font-size:17px}.meta{margin-top:20px;padding-top:14px;border-top:1px solid #ccd5cf;color:#5f706a;font-size:12px}.notice{margin-top:24px;font-size:10px;color:#6d7773}@media print{button{display:none}}</style></head><body><header><span>Цифровой наставник · Итог 90-дневного маршрута</span><h1>${escapeHtml(profile.title)}</h1><p>${escapeHtml(state.name || 'Сотрудник')} · ${escapeHtml(state.organization || state.workplace || '')}</p></header><main><h2>Профессиональная миссия</h2><blockquote>${escapeHtml(profile.mission)}</blockquote><p>${escapeHtml(profile.style)}</p><div class="grid"><section class="card"><h2>Сильные стороны</h2><ul>${profile.strengths.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section class="card"><h2>Зоны роста</h2><ul>${profile.growth.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section class="card"><h2>Что изучить</h2><ul>${profile.learn.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section></div><div class="meta"><b>Основание:</b> ${escapeHtml(profile.evidence)}<br><b>Дополнительный вектор:</b> ${escapeHtml(profile.secondary)}<br><b>Дата:</b> ${new Date(profile.createdAt).toLocaleDateString('ru-RU')}</div><p class="notice">Профиль предназначен для профессиональной рефлексии и планирования развития. Он не является психологическим заключением или оценкой пригодности сотрудника.</p><button onclick="window.print()">Печать / Сохранить в PDF</button></main></body></html>`);
   report.document.close();
   report.focus();
   setTimeout(() => report.print(), 300);
@@ -2216,12 +2443,12 @@ function openScenario(id) {
 }
 
 function renderEventHub() {
-  modalContent.innerHTML = `<div class="modal-body event-hub"><span class="eyebrow">Ситуация 04 · Конструктор события</span><h2>Какое событие запускаем?</h2><p class="modal-lead">Выберите направление. Внутри — идеи форматов, маршрут запуска и ориентир результата.</p>
-    <div class="event-direction-grid">${eventDirections.map((item, index) => `<button class="event-direction-card tone-${index + 1}" data-event-direction="${item.id}"><span class="event-card-top"><i>${item.code}</i><b>${item.mark}</b></span><small>${item.type}</small><strong>${item.title}</strong><p>${item.pitch}</p><span class="event-card-action">Собрать событие <i>↗</i></span></button>`).join('')}</div>
-    <div class="event-hub-note"><b>Не знаете, что выбрать?</b><span>Начните с результата для молодёжи: что участник должен почувствовать, узнать или сделать после события.</span></div><div id="filesArea"></div></div>`;
+  modalContent.innerHTML = `<div class="modal-body event-hub"><h2>Конструктор событий</h2>
+    <div class="event-direction-grid">${eventDirections.map((item, index) => `<button class="event-direction-card tone-${index + 1}" data-event-direction="${item.id}"><b class="event-card-badge">${item.mark}</b><strong>${item.title}</strong><span class="event-card-action">Собрать событие <i>→</i></span></button>`).join('')}</div>
+    </div>`;
   modal.classList.add('event-modal');
   if (!modal.open) modal.showModal();
-  renderFilesArea('scenario:event', state.isAdmin, 'Общие материалы организатора');
+
 }
 
 function eventUsefulness(draft = {}) {
@@ -2403,19 +2630,20 @@ function openTask(id) {
   const task = tasks.find(item => item.id === id);
   if (!task) return;
   const previousTask = tasks[tasks.findIndex(item => item.id === task.id) - 1];
-  if (!isTaskUnlocked(task.id)) return showToast(`Сначала отправьте «${previousTask?.title || 'предыдущее задание'}»`);
+  const taskUnlocked = isTaskUnlocked(task.id);
   const reviewStatus = state.taskReviews?.[task.id]?.status || 'draft';
   const note = escapeHtml(state.taskNotes?.[task.id] || '');
   const week = taskWeeks[task.week];
-  const editable = reviewStatus === 'draft';
+  const editable = reviewStatus === 'draft' && taskUnlocked;
   const hasNote = Boolean(state.taskNotes?.[task.id]?.trim());
   const hasFile = Boolean(state.taskEvidence?.[task.id]);
   const selectedAnswer = state.taskAnswers?.[task.id];
-  const statusText = reviewStatus === 'submitted' ? 'Задание выполнено и передано администратору и будущему ИИ-агенту для проверки.' : reviewStatus === 'accepted' ? 'Администратор принял результат.' : reviewStatus === 'rejected' ? 'Администратор вернул результат. Нажмите «Доработать», внесите изменения и отправьте новую версию.' : 'Подготовьте обязательный результат и нажмите «Отправить».';
+  const statusText = reviewStatus === 'submitted' ? 'Задание передано наставнику на проверку и пока не входит в выполненные.' : reviewStatus === 'accepted' ? 'Наставник принял результат. Задание входит в общий прогресс.' : reviewStatus === 'rejected' ? 'Наставник вернул результат. Нажмите «Доработать», внесите изменения и отправьте новую версию.' : 'Подготовьте обязательный результат и нажмите «Отправить».';
+  const viewOnlyText = taskUnlocked ? statusText : `Задание откроется для выполнения после отправки «${previousTask?.title || 'предыдущего задания'}». Сейчас доступен просмотр.`;
   const requiredText = task.evidence === 'note' ? `Для этого задания обязательна заметка «${task.noteLabel || 'Результат'}». Файл можно добавить по желанию.` : task.evidence === 'file-or-link' ? 'Выберите один способ подтверждения: прикрепите файл с анкетой или вставьте рабочую ссылку на Яндекс Форму.' : 'Для этого задания обязателен файл с готовым результатом. Заметку можно добавить как пояснение.';
   const quizHtml = task.type === 'quiz' ? `<section class="task-quiz"><span>Выберите один вариант</span><h3>${task.question}</h3><div>${task.options.map((option, index) => `<label><input type="radio" name="task-answer-${task.id}" value="${index}" data-task-answer="${task.id}" ${Number(selectedAnswer) === index ? 'checked' : ''} ${editable ? '' : 'disabled'}><span><i>${index + 1}</i>${option}</span></label>`).join('')}</div><small>После выбора обязательно нажмите кнопку «Отправить».</small></section>` : '';
   const evidenceHtml = task.type === 'quiz' ? quizHtml : `<section class="task-evidence-rule ${task.evidence === 'note' ? 'note-required' : 'file-required'}"><div><span class="${hasNote ? 'ready' : ''}" data-evidence-note>${hasNote ? '✓' : '1'}</span><b>${task.evidence === 'file-or-link' ? 'Ссылка на Яндекс Форму · один из вариантов' : `Заметка ${task.evidence === 'note' ? '· обязательна' : '· по желанию'}`}</b></div><div><span class="${hasFile ? 'ready' : ''}" data-evidence-file>${hasFile ? '✓' : '2'}</span><b>Документ ${task.evidence === 'file' ? '· обязателен' : task.evidence === 'file-or-link' ? '· один из вариантов' : '· по желанию'}</b></div><p>${requiredText}</p></section><label class="task-note modal-task-note"><span>${task.noteLabel || 'Пояснение к результату'}</span><textarea data-task-note="${task.id}" rows="4" placeholder="${task.notePlaceholder || 'Кратко поясните результат или добавьте комментарий для проверяющего'}" ${editable ? '' : 'disabled'}>${note}</textarea><small>${editable ? 'Черновик сохраняется автоматически на этом устройстве' : 'Редактирование заблокировано до решения администратора'}</small></label><div id="filesArea"></div>`;
-  modalContent.innerHTML = `<div class="modal-body task-detail-modal"><span class="eyebrow">${week.level} · ${week.stageTitle} · ${task.tag}</span><h2>${task.title}</h2><div class="task-modal-status ${reviewStatus}"><b>${taskReviewLabel(task.id)}</b><span>${statusText}</span></div>${saveButton({ id: `task:${task.id}`, type: 'Задание', title: task.title, text: task.text, target: `task:${task.id}` })}<p class="modal-lead">${task.text}</p>${task.url ? `<a class="task-resource-link" href="${task.url}" target="_blank" rel="noopener"><span>Полезный источник</span><b>${task.urlLabel || 'Открыть официальный ресурс'} ↗</b></a>` : ''}${task.knowledgeAction === 'industry' ? '<button class="task-resource-link" data-task-knowledge="industry"><span>Материал в Базе знаний</span><b>Открыть «Структуру отрасли» →</b></button>' : ''}${task.workshopAction ? `<button class="task-resource-link" data-task-workshop="${task.workshopAction}"><span>Рабочая мастерская</span><b>${task.workshopAction === 'project' ? 'Открыть конструктор проекта' : 'Открыть конструктор мероприятий'} →</b></button>` : ''}<div class="task-meaning"><div><span>Для кого</span><b>${week.forWhom}</b></div><div><span>Почему это важно</span><b>${week.youthResult}</b></div></div><div class="task-brief"><span>Что должно получиться</span><b>${task.deliverable}</b></div><h3>Как выполнить</h3><ol class="steps">${task.steps.map(step => `<li>${step}</li>`).join('')}</ol>${task.questions?.length ? `<section class="task-situations"><span>${task.questionsLabel || 'Обязательно включите в файл ответы'}</span><ol>${task.questions.map(question => `<li>${question}</li>`).join('')}</ol></section>` : ''}<section class="task-criteria"><span>Критерии проверки</span><ul>${task.criteria.map(criterion => `<li>${criterion}</li>`).join('')}</ul></section><div class="reflection-prompt"><span>Вопрос недели к себе</span><b>${week.reflection}</b></div>${evidenceHtml}<div class="task-submit-note"><b>После отправки</b><span>Задание сразу считается выполненным и открывает следующее. Результат также появляется у администратора и в очереди будущего ИИ-агента.</span></div><div class="button-row">${reviewStatus === 'accepted' ? '<span class="accepted-note">✓ Задание принято</span>' : reviewStatus === 'rejected' ? `<button class="primary-button" data-revise-task="${task.id}">Доработать</button>` : `<button class="primary-button" data-submit-task="${task.id}" ${reviewStatus === 'submitted' ? 'disabled' : ''}>${reviewStatus === 'submitted' ? 'Отправлено' : 'Отправить'}</button>`}</div></div>`;
+  modalContent.innerHTML = `<div class="modal-body task-detail-modal"><span class="eyebrow">${week.level} · ${week.stageTitle} · ${task.tag}</span><h2>${task.title}</h2><div class="task-modal-status ${reviewStatus}"><b>${taskReviewLabel(task.id)}</b><span>${viewOnlyText}</span></div>${saveButton({ id: `task:${task.id}`, type: 'Задание', title: task.title, text: task.text, target: `task:${task.id}` })}<p class="modal-lead">${task.text}</p>${task.url ? `<a class="task-resource-link" href="${task.url}" target="_blank" rel="noopener"><span>Полезный источник</span><b>${task.urlLabel || 'Открыть официальный ресурс'} ↗</b></a>` : ''}${task.knowledgeAction === 'industry' ? '<button class="task-resource-link" data-task-knowledge="industry"><span>Материал в Базе знаний</span><b>Открыть «Структуру отрасли» →</b></button>' : ''}${task.workshopAction ? `<button class="task-resource-link" data-task-workshop="${task.workshopAction}"><span>Рабочая мастерская</span><b>${task.workshopAction === 'project' ? 'Открыть конструктор проекта' : 'Открыть конструктор мероприятий'} →</b></button>` : ''}<div class="task-meaning"><div><span>Для кого</span><b>${week.forWhom}</b></div><div><span>Почему это важно</span><b>${week.youthResult}</b></div></div><div class="task-brief"><span>Что должно получиться</span><b>${task.deliverable}</b></div><h3>Как выполнить</h3><ol class="steps">${task.steps.map(step => `<li>${step}</li>`).join('')}</ol>${task.questions?.length ? `<section class="task-situations"><span>${task.questionsLabel || 'Обязательно включите в файл ответы'}</span><ol>${task.questions.map(question => `<li>${question}</li>`).join('')}</ol></section>` : ''}<section class="task-criteria"><span>Критерии проверки</span><ul>${task.criteria.map(criterion => `<li>${criterion}</li>`).join('')}</ul></section><div class="reflection-prompt"><span>Вопрос недели к себе</span><b>${week.reflection}</b></div>${evidenceHtml}<div class="task-submit-note"><b>После отправки</b><span>Следующее задание открывается, а результат получает статус «На проверке». В общий прогресс он войдёт только после принятия наставником.</span></div><div class="button-row">${reviewStatus === 'accepted' ? '<span class="accepted-note">✓ Задание принято</span>' : reviewStatus === 'rejected' ? `<button class="primary-button" data-revise-task="${task.id}" ${taskUnlocked ? '' : 'disabled'}>Доработать</button>` : !taskUnlocked ? `<button class="primary-button" disabled>Откроется после предыдущего задания</button>` : `<button class="primary-button" data-submit-task="${task.id}" ${reviewStatus === 'submitted' ? 'disabled' : ''}>${reviewStatus === 'submitted' ? 'Отправлено' : 'Отправить'}</button>`}</div></div>`;
   modal.showModal();
   if (task.type !== 'quiz') renderFilesArea(taskFileSectionKey(task.id), editable, ['file', 'file-or-link'].includes(task.evidence) ? 'Файл с выполненным заданием' : 'Дополнительный документ', task.evidence === 'file' ? 'Прикрепить обязательный файл' : task.evidence === 'file-or-link' ? 'Прикрепить файл вместо ссылки' : 'Добавить файл по желанию', 'Материалы заблокированы до решения администратора.');
 }
@@ -2483,8 +2711,9 @@ function renderAdminDashboard() {
   const recent = [...analytics.events].sort((a, b) => b.createdAt - a.createdAt).slice(0, 12);
   const reviews = users.flatMap(user => Object.entries(user.taskReviews || {}).map(([taskId, review]) => ({ user, task: tasks.find(item => item.id === taskId), review, note: user.taskNotes?.[taskId] || '', answer: user.taskAnswers?.[taskId], hasDocument: Boolean(user.taskEvidence?.[taskId]) }))).filter(item => item.task && item.review.status !== 'draft').sort((a, b) => (b.review.submittedAt || b.review.reviewedAt || 0) - (a.review.submittedAt || a.review.reviewedAt || 0));
   const pendingReviews = reviews.filter(item => item.review.status === 'submitted').length;
+  const adaptationDateEditor = `<section class="admin-panel admin-adaptation-dates"><div class="admin-panel-head"><div><span class="eyebrow">Календарь адаптации</span><h2>Дата начала маршрута</h2></div><span>Часовой пояс: Москва</span></div>${users.length ? `<div class="admin-date-list">${users.map(user => `<label><span><b>${escapeHtml(user.name)}</b><small>${escapeHtml(user.organization || user.workplace || 'Организация не указана')}</small></span><input type="date" value="${escapeHtml(user.adaptationStartDate || '')}" data-admin-start-date="${escapeHtml(user.id)}" aria-label="Дата начала адаптации: ${escapeHtml(user.name)}"></label>`).join('')}</div>` : '<div class="admin-empty">Пользователи появятся после заполнения профиля.</div>'}</section>`;
   content.innerHTML = `<div class="page-title admin-page-title"><div><span class="eyebrow">Панель администратора</span><h1>Аналитика маршрута</h1><p>Локальная статистика пользователей, посещений и выполнения заданий.</p></div><button class="primary-button" data-action="export-xlsx">Скачать XLSX</button></div>
-    <div class="admin-local-warning"><b>Локальный прототип</b><span>Здесь видны только профили и действия, сохранённые в этом браузере. Данные пользователей с других устройств сюда не поступают.</span></div>
+    <div class="admin-local-warning"><b>Локальный прототип</b><span>Здесь видны только профили и действия, сохранённые в этом браузере. Данные пользователей с других устройств сюда не поступают.</span></div>${adaptationDateEditor}
     <div class="admin-metrics"><article><span>Пользователи</span><b>${users.length}</b><small>на этом устройстве</small></article><article><span>Ожидают проверки</span><b>${pendingReviews}</b><small>отправленных заданий</small></article><article><span>Средний прогресс</span><b>${average}%</b><small>по всем профилям</small></article><article><span>Заданий выполнено</span><b>${users.reduce((sum, user) => sum + (user.completed?.length || 0), 0)}</b><small>из ${users.length * TOTAL_PLANNED_TASKS}</small></article></div>
     <section class="admin-panel review-panel"><div class="admin-panel-head"><div><span class="eyebrow">Проверка заданий</span><h2>Результаты пользователей</h2></div><span>${pendingReviews} ожидают решения</span></div>${reviews.length ? `<div class="admin-review-list">${reviews.map(item => `<article class="admin-review-card status-${item.review.status}"><header><div><span>${escapeHtml(item.task.tag)} · ${escapeHtml(taskWeeks[item.task.week]?.stageTitle || 'Маршрут')}</span><h3>${escapeHtml(item.task.title)}</h3></div><b>${item.review.status === 'submitted' ? 'Ожидает решения' : item.review.status === 'accepted' ? 'Принято' : 'На доработке'}</b></header><div class="admin-review-user"><strong>${escapeHtml(item.user.name)}</strong><span>${escapeHtml(item.user.organization || item.user.workplace || 'Организация не указана')}</span></div><div class="admin-ai-queue"><b>ИИ-предпроверка</b><span>${item.review.aiStatus === 'queued' ? 'Поставлено в очередь будущего ИИ-агента' : 'Будет доступна после подключения ИИ-контура'}</span></div><div class="admin-review-proof">${item.task.type === 'quiz' ? `<div><span>Ответ на тест</span><p>${item.answer !== undefined ? `${Number(item.answer) + 1}) ${escapeHtml(item.task.options[Number(item.answer)] || '')}` : 'Не выбран'}</p></div><div><span>Проверка</span><p>${Number(item.answer) === item.task.correctIndex ? 'Ответ соответствует ключу' : 'Требуется разбор ответа'}</p></div>` : `<div><span>Личная заметка</span><p>${item.note ? escapeHtml(item.note) : 'Не добавлена'}</p></div><div><span>Документ</span><p>${item.hasDocument ? 'Прикреплён' : 'Не прикреплён'}</p></div>`}</div>${item.review.status === 'submitted' ? `<div class="admin-review-actions"><button data-admin-review="accepted" data-review-user="${item.user.id}" data-review-task="${item.task.id}">Принять</button><button class="reject" data-admin-review="rejected" data-review-user="${item.user.id}" data-review-task="${item.task.id}">На доработку</button></div>` : `<small>Решение: ${formatAdminDate(item.review.reviewedAt)}</small>`}</article>`).join('')}</div>` : '<div class="admin-empty">Отправленные на проверку задания появятся здесь.</div>'}</section>
     <section class="admin-panel"><div class="admin-panel-head"><div><span class="eyebrow">Пользователи</span><h2>Прохождение маршрута</h2></div><span>${users.length} записей</span></div>${users.length ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Пользователь</th><th>Откуда</th><th>Где работает</th><th>Посещения</th><th>Прогресс</th><th>Опубликованные недели</th><th>Последняя активность</th></tr></thead><tbody>${users.map(user => `<tr><td><b>${escapeHtml(user.name)}</b><small>${escapeHtml(user.workplace || 'Тип не указан')}</small></td><td>${escapeHtml(user.location || 'Не указано')}</td><td>${escapeHtml(user.organization || 'Не указано')}</td><td>${user.visits || 0}</td><td><div class="admin-progress"><span style="width:${user.progress || 0}%"></span></div><small>${user.completed?.length || 0} / ${TOTAL_PLANNED_TASKS} · ${user.progress || 0}%</small></td><td>${taskWeeks.length}</td><td>${formatAdminDate(user.lastSeen)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="admin-empty">Пользователи появятся после заполнения профиля на этом устройстве.</div>'}</section>
@@ -2497,7 +2726,7 @@ function reviewTask(userId, taskId, status) {
   const task = tasks.find(item => item.id === taskId);
   if (!user || !task) return;
   user.taskReviews = { ...(user.taskReviews || {}), [taskId]: { ...(user.taskReviews?.[taskId] || {}), status, reviewedAt: Date.now(), reviewer: ADMIN_NAME } };
-  user.completed = Object.entries(user.taskReviews).filter(([id, review]) => tasks.some(task => task.id === id) && ['submitted', 'accepted'].includes(review?.status)).map(([id]) => id);
+  user.completed = Object.entries(user.taskReviews).filter(([id, review]) => tasks.some(task => task.id === id) && review?.status === 'accepted').map(([id]) => id);
   user.progress = Math.round(user.completed.length / TOTAL_PLANNED_TASKS * 100);
   if (userId === state.userId) {
     state.taskReviews = { ...(state.taskReviews || {}), [taskId]: user.taskReviews[taskId] };
@@ -2623,7 +2852,7 @@ async function getFiles(sectionKey) {
 async function storeFiles(sectionKey, fileList) {
   const files = Array.from(fileList);
   if (!files.length) return;
-  if (files.some(file => file.size > 25 * 1024 * 1024)) return showToast('Один файл не должен превышать 25 МБ');
+  if (files.some(file => file.size > 50 * 1024 * 1024)) return showToast('Один файл не должен превышать 50 МБ');
   const db = await openDatabase();
   const transaction = db.transaction('files', 'readwrite');
   files.forEach(file => transaction.objectStore('files').put({ id: `${Date.now()}-${crypto.randomUUID()}`, sectionKey, name: file.name, type: file.type || 'application/octet-stream', size: file.size, createdAt: Date.now(), uploader: state.isAdmin ? ADMIN_NAME : (state.name || 'Специалист'), blob: file }));
@@ -2665,7 +2894,7 @@ async function renderFilesArea(sectionKey, canUpload, title = 'Материал�
   try {
     const files = await getFiles(sectionKey);
     if (sectionKey.startsWith('task:')) updateTaskEvidenceState(sectionKey, files.length > 0);
-    area.innerHTML = `<section class="files-section"><div class="files-head"><h3>${escapeHtml(title)}</h3><span>${files.length} файл(ов)</span></div>${canUpload ? `<label class="upload-zone"><input type="file" data-file-upload="${sectionKey}" multiple><span><b>＋ ${uploadText}</b><small>Любые форматы · несколько файлов · до 25 МБ каждый</small></span></label>` : `<div class="admin-note">${escapeHtml(readOnlyText)}</div>`}<div class="file-list">${files.length ? files.map(file => `<div class="file-item"><span class="file-type">${fileExtension(file.name)}</span><span><b title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</b><small>${formatBytes(file.size)} · ${escapeHtml(file.uploader)} · ${new Date(file.createdAt).toLocaleDateString('ru-RU')}</small></span><span class="file-actions">${saveButton({ id: `file:${file.id}`, type: 'Документ', title: file.name, text: title, target: `file:${file.id}` })}<button class="file-action" data-file-download="${file.id}" title="Скачать">↓</button>${canUpload ? `<button class="file-action delete" data-file-delete="${file.id}" data-section-key="${sectionKey}" title="Удалить">×</button>` : ''}</span></div>`).join('') : '<div class="no-files">В этом подразделе пока нет добавленных файлов</div>'}</div></section>`;
+    area.innerHTML = `<section class="files-section"><div class="files-head"><h3>${escapeHtml(title)}</h3><span>${files.length} файл(ов)</span></div>${canUpload ? `<label class="upload-zone"><input type="file" data-file-upload="${sectionKey}" multiple><span><b>＋ ${uploadText}</b><small>Любые форматы · несколько файлов · до 50 МБ каждый</small></span></label>` : `<div class="admin-note">${escapeHtml(readOnlyText)}</div>`}<div class="file-list">${files.length ? files.map(file => `<div class="file-item"><span class="file-type">${fileExtension(file.name)}</span><span><b title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</b><small>${formatBytes(file.size)} · ${escapeHtml(file.uploader)} · ${new Date(file.createdAt).toLocaleDateString('ru-RU')}</small></span><span class="file-actions">${saveButton({ id: `file:${file.id}`, type: 'Документ', title: file.name, text: title, target: `file:${file.id}` })}<button class="file-action" data-file-download="${file.id}" title="Скачать">↓</button>${canUpload ? `<button class="file-action delete" data-file-delete="${file.id}" data-section-key="${sectionKey}" title="Удалить">×</button>` : ''}</span></div>`).join('') : '<div class="no-files">В этом подразделе пока нет добавленных файлов</div>'}</div></section>`;
   } catch {
     area.innerHTML = '<div class="warning">Локальное хранилище файлов недоступно в этом браузере.</div>';
   }
@@ -2890,6 +3119,7 @@ function finishOnboarding() {
   state.workplace = selected.dataset.choice;
   state.onboarded = true;
   if (!state.startedAt) state.startedAt = Date.now();
+  if (!state.adaptationStartDate) state.adaptationStartDate = moscowDateKey(new Date(state.startedAt));
   saveState();
   trackVisit();
   modal.close();
@@ -2935,11 +3165,11 @@ async function submitTask(id) {
     if (sentences.length > 5) return showToast('Сократите ответ до пяти предложений');
   }
   state.taskReviews = { ...(state.taskReviews || {}), [id]: { status: 'submitted', submittedAt: Date.now(), aiStatus: 'queued' } };
-  state.completed = [...new Set([...(state.completed || []), id])];
+  state.completed = (state.completed || []).filter(taskId => taskId !== id);
   saveState();
   trackActivity('task', `${task.title}: отправлено на проверку`);
   openTask(id);
-  showToast('Задание выполнено. Следующее задание открыто');
+  showToast('Задание отправлено на проверку. Следующее задание открыто');
 }
 
 function reviseTask(id) {
@@ -3208,7 +3438,7 @@ function mascotAnswer(message) {
   if (/погод|курс валют|новост|сегодня в мире/.test(normalized)) return { text: 'У меня нет подключения к данным в реальном времени, поэтому я не буду придумывать актуальный ответ. Можно открыть внешний поиск, а затем прислать мне найденный текст для разбора.', actions: [{ type: 'external', value: `https://yandex.ru/search/?text=${encodeURIComponent(message)}`, label: 'Искать в интернете' }] };
   if (/задан|делать|фокус|сегодня/.test(normalized)) return { text: `Сегодня, в день ${day}, главное действие — «${task.title}». ${task.text}`, actions: [{ type: 'my-day', value: 'task', label: 'Открыть задание дня' }] };
   if (/принцип|мысль дня/.test(normalized)) return { text: `Принцип дня № ${day}: «${mentorPrinciples[day - 1]}». Примените его хотя бы в одном рабочем разговоре или решении.`, actions: [{ type: 'my-day', value: 'principle', label: 'Открыть принцип' }] };
-  if (/прогресс|сколько выполн|результат маршрута/.test(normalized)) return { text: `Сейчас выполнено ${completedCount()} из ${TOTAL_PLANNED_TASKS} заданий, общий прогресс — ${progress()}%. Задание входит в прогресс после отправки обязательного результата.`, actions: [{ type: 'view', value: 'tasks', label: 'Посмотреть задания' }] };
+  if (/прогресс|сколько выполн|результат маршрута/.test(normalized)) return { text: `Сейчас принято ${completedCount()} из ${TOTAL_PLANNED_TASKS} заданий, общий прогресс — ${progress()}%. Задание входит в прогресс после принятия наставником.`, actions: [{ type: 'view', value: 'tasks', label: 'Посмотреть задания' }] };
   if (/маршрут|90 дней|какой день/.test(normalized)) return { text: `Вы на дне ${day} из 90. В маршруте видны этапы и даты, а в «Моём дне» — задание, принцип, кейс и рефлексия.`, actions: [{ type: 'view', value: 'route', label: 'Открыть маршрут' }] };
   if (/сохран/.test(normalized)) return { text: 'В разделе «Сохранённое» собраны отмеченные термины, НПА, документы, шаблоны, задания и полезные карточки.', actions: [{ type: 'view', value: 'saved', label: 'Открыть сохранённое' }] };
   if (/профил|фото|аватар/.test(normalized)) return { text: 'В профиле можно изменить имя, организацию, место работы и фотографию. Фото хранится только в этом браузере.', actions: [{ type: 'profile', value: '', label: 'Открыть профиль' }] };
@@ -3273,7 +3503,378 @@ function scheduleDailyMascotGreeting(delay = 900) {
   }, delay);
 }
 
+function iskorikCharacter() {
+  return `<div class="spark-character" role="img" aria-label="Искорик — дружелюбный огонёк в фиолетовом худи"><img src="assets/iskorik/iskorik-book.gif" alt="" onerror="this.parentElement.innerHTML='<span class=&quot;spark-placeholder&quot;><svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;><path d=&quot;M8 9h29a4 4 0 0 1 4 4v29h-8V22L11 44l-7-7 22-21H8Z&quot;/></svg></span>'"></div>`;
+}
+
+function iconSvg(name) {
+  const paths = {
+    flag: '<path d="M6 21V4"/><path d="M6 5c2-1.2 4-1.2 6 0s4 1.2 6 0v8c-2 1.2-4 1.2-6 0s-4-1.2-6 0"/>',
+    book: '<path d="M12 6.2C10 4.6 7.4 4 4 4v14.5c3.4 0 6 .6 8 2.2 2-1.6 4.6-2.2 8-2.2V4c-3.4 0-6 .6-8 2.2z"/><path d="M12 6.2v14.5"/>',
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3.6 19.2c.6-3.1 2.8-4.7 5.4-4.7s4.8 1.6 5.4 4.7"/><circle cx="16.8" cy="9" r="2.5"/><path d="M15.9 14.6c2.3.4 3.9 1.8 4.4 4.2"/>',
+    crown: '<path d="M4 17.5 3 8l5 3.5L12 5l4 6.5L21 8l-1 9.5z"/><path d="M4.5 20.5h15"/>',
+    target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+    calendar: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H4.5v2A3.5 3.5 0 0 0 8 10.5M16 5h3.5v2A3.5 3.5 0 0 1 16 10.5"/><path d="M12 13v4M8.5 20.5h7M10 17h4"/>',
+    clock: '<circle cx="12" cy="12" r="7.5"/><path d="M12 7.5V12l3 2"/>',
+    calendarCheck: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 15.5 2.2 2.2 4.3-4.7"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    lock: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
+    spark: '<path d="M12 3.2 13.9 8l4.9 1.9-4.9 1.9L12 16.6l-1.9-4.8-4.9-1.9L10.1 8z"/>',
+    tools: '<path d="M4 7h9M17.5 7H20M4 17h2M10.5 17H20"/><circle cx="15" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/>',
+    mentor: '<circle cx="12" cy="8" r="3.6"/><path d="M5.2 19.8c.8-3.5 3.4-5.3 6.8-5.3s6 1.8 6.8 5.3"/>'
+  };
+  const rich = {
+    book: '<defs><linearGradient id="iBook" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7dff"/><stop offset="1" stop-color="#5a3fd4"/></linearGradient></defs><path fill="url(#iBook)" d="M12 6.3C10.5 5 8.4 4.5 5.3 4.5c-.6 0-1.1.5-1.1 1.1v12.3c0 .6.5 1.1 1.1 1.1 3.1 0 5.2.6 6.7 1.9 1.5-1.3 3.6-1.9 6.7-1.9.6 0 1.1-.5 1.1-1.1V5.6c0-.6-.5-1.1-1.1-1.1-3.1 0-5.2.5-6.7 1.8Z"/><path fill="#f2eeff" d="M10.9 7.7c-1.2-.8-2.8-1.2-4.9-1.3v10.7c2.1.1 3.7.5 4.9 1.3zM13.1 7.7v10.7c1.2-.8 2.8-1.2 4.9-1.3V6.4c-2.1 0-3.7.4-4.9 1.3Z"/><path fill="rgba(48,19,79,.28)" d="M12 6.9v12.2l.5-.35V7.25z"/><path fill="rgba(255,255,255,.5)" d="M5.3 5.3c2.9.1 4.9.6 6.2 1.6l-.5.6c-1.3-.9-3.1-1.4-5.7-1.5z"/>',
+    tools: '<defs><linearGradient id="iTool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a7ff"/><stop offset="1" stop-color="#6a3fd0"/></linearGradient></defs><g transform="rotate(45 12 12)"><path fill="url(#iTool)" fill-rule="evenodd" d="M12 1.8a3.3 3.3 0 0 0-1.5 6.3L9.2 21h5.6l-1.3-12.9A3.3 3.3 0 0 0 12 1.8Zm0 1.9a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z"/></g><g transform="rotate(-45 12 12)"><path fill="url(#iTool)" fill-rule="evenodd" d="M12 1.8a3.3 3.3 0 0 0-1.5 6.3L9.2 21h5.6l-1.3-12.9A3.3 3.3 0 0 0 12 1.8Zm0 1.9a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z"/></g>',
+    sparkRich: '',
+    users: '<defs><linearGradient id="iUsers" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd3d9"/><stop offset="1" stop-color="#0d97a1"/></linearGradient></defs><g fill="url(#iUsers)"><circle cx="8.8" cy="8" r="3.2"/><path d="M3 19.6c.5-3.5 2.7-5.4 5.8-5.4s5.3 1.9 5.8 5.4c.1.9-.5 1.6-1.3 1.6H4.3c-.8 0-1.4-.7-1.3-1.6Z"/></g><g fill="#8adfe4"><circle cx="16.6" cy="9.2" r="2.5"/><path d="M15.9 14.3c1.9.4 3.1 1.8 3.5 4 .1.8-.4 1.5-1.2 1.5h-2.6c-.3-2.3-.9-3.9-1.7-5 .6-.4 1.2-.6 2-.5Z"/></g>',
+    mentorRich: '',
+    eventSolid: '<defs><linearGradient id="iCal2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd3d9"/><stop offset="1" stop-color="#0d97a1"/></linearGradient></defs><rect x="3.5" y="5" width="17" height="16" rx="3.5" fill="url(#iCal2)"/><path d="M3.5 9.5h17" stroke="#fff" stroke-width="1.6" opacity=".55"/><rect x="7.4" y="2.6" width="2.4" height="4.6" rx="1.2" fill="#0b7f88"/><rect x="14.2" y="2.6" width="2.4" height="4.6" rx="1.2" fill="#0b7f88"/><path d="m8.4 14.6 2.3 2.3 4.9-5.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    rocket: '<defs><linearGradient id="iRocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7dff"/><stop offset="1" stop-color="#5a3fd4"/></linearGradient></defs><path d="M12 2.5c2.8 3.8 3.8 7.2 3.8 10.2 0 2.3-.7 4.1-1.6 5.3H9.8C9 17 8.2 15.2 8.2 12.7c0-3 1-6.4 3.8-10.2Z" fill="url(#iRocket)"/><circle cx="12" cy="10" r="2.1" fill="#fff"/><path d="M9.6 18.3 8 22l4-1.8L16 22l-1.6-3.7Z" fill="#ff9f1c"/>',
+    bulb: '<defs><linearGradient id="iBulb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient></defs><path d="M12 2.5a7 7 0 0 1 5.2 11.6c-.8.8-1.2 1.6-1.2 2.4H8c0-.8-.4-1.6-1.2-2.4A7 7 0 0 1 12 2.5Z" fill="url(#iBulb)"/><path d="M9 18.5h6M9.8 21.4h4.4" stroke="#8a94a6" stroke-width="1.8" stroke-linecap="round"/><path d="M12 7v3M10.5 8.5h3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>',
+    crown: '<path d="M4 17.5 3 8l5 3.5L12 5l4 6.5L21 8l-1 9.5z"/><path d="M4.5 20.5h15"/>'
+  };
+  if (name === 'spark') return richSpark();
+  if (name === 'mentor') return richMentor();
+  if (rich[name]) return `<svg viewBox="0 0 24 24" aria-hidden="true">${rich[name]}</svg>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
+}
+
+function richSpark() {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="iSpark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="0.55" stop-color="#ff9f1c"/><stop offset="1" stop-color="#f4622a"/></linearGradient></defs><path fill="url(#iSpark)" d="M12 1.6c.6 4.2 2.1 5.7 6.4 6.4-4.3.7-5.8 2.2-6.4 6.4-.6-4.2-2.1-5.7-6.4-6.4 4.3-.7 5.8-2.2 6.4-6.4Z"/><path fill="#fff" opacity=".6" d="M12 3.6c.4 2.6 1.3 3.7 3.4 4.4-2.1.7-3 1.8-3.4 4.4-.4-2.6-1.3-3.7-3.4-4.4 2.1-.7 3-1.8 3.4-4.4Z"/><circle cx="18.7" cy="5.2" r="1.2" fill="#ffce54"/><circle cx="5.2" cy="18.4" r="1" fill="#ff9f1c"/></svg>`;
+}
+
+function richMentor() {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="iMentor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a578ff"/><stop offset="1" stop-color="#6a34c9"/></linearGradient></defs><circle cx="12" cy="8.2" r="3.5" fill="url(#iMentor)"/><path d="M5.2 20c.5-3.9 3-6 6.8-6s6.3 2.1 6.8 6c.1.9-.5 1.7-1.4 1.7H6.6c-.9 0-1.5-.8-1.4-1.7Z" fill="url(#iMentor)"/><circle cx="17.9" cy="15.4" r="2.7" fill="#ffce54"/><path d="m17.9 13.9.6 1.2 1.3.2-.95.92.23 1.3-1.18-.63-1.18.63.23-1.3-.95-.92 1.3-.2z" fill="#fff"/><path fill="rgba(255,255,255,.45)" d="M9.6 5.9a3 3 0 0 1 2.4-1.2c.5 0 .9.4.9.9s-.4.9-.9.9a1.6 1.6 0 0 0-1.6 1.6c0 .5-.4.9-.9.9s-.9-.4-.9-.9c0-.9.4-1.7 1-2.2Z"/></svg>`;
+}
+
+function renderHomeV2() {
+  const firstName = state.name ? escapeHtml(state.name.trim().split(' ')[0]) : 'коллега';
+  const timing = adaptationTiming();
+  const dayIndex = mentorDayIndex();
+  const weekIndex = currentRouteWeekIndex(dayIndex);
+  const dailyTask = dailyTaskForDay(dayIndex);
+  const task = tasks.find(item => !isTaskComplete(item.id)) || dailyTask;
+  const taskDone = task.virtual ? Boolean(state.dailyCalendarTasks?.[dayIndex + 1]) : isTaskComplete(task.id);
+  const taskWeek = task.virtual ? weekIndex : task.week;
+  const realWeek = timing.currentWeek;
+  const weekLabel = timing.status === 'future' ? 'Адаптация ещё не началась' : timing.status === 'unassigned' ? 'Дата начала не назначена' : timing.status === 'period-ended' ? 'Срок адаптации завершён' : `Сейчас <b>${realWeek}-я неделя</b> из 13`;
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
+  const done = completedCount();
+  content.innerHTML = `<div class="mentor-home">
+    <div class="home-top-grid"><section class="welcome-banner"><div class="welcome-copy"><h1>${greeting}, ${firstName}! <span>👋</span></h1><p>Продолжаем твой профессиональный маршрут в сфере молодёжной политики!</p><button class="primary-button" data-view="route"><i>▶</i> Продолжить маршрут <b>→</b></button></div>${iskorikCharacter()}</section>
+    <article class="adaptation-card"><h2>Твоя адаптация</h2><p class="adaptation-week">${weekLabel}</p><div class="adaptation-progress"><i><span style="width:${progress()}%"></span></i><b>${progress()}%</b></div><div class="adaptation-stats"><div><span>${iconSvg('target')}</span><b>${done}</b><small>заданий<br>принято</small></div><div><span>${iconSvg('calendarCheck')}</span><b>${realWeek || '—'}</b><small>неделя<br>по календарю</small></div><div><span>${iconSvg('trophy')}</span><b>13</b><small>недель<br>в маршруте</small></div></div></article></div>
+    <section class="reference-quick-grid">
+      <button data-view="knowledge"><span>${iconSvg('book')}</span><b>База знаний</b><small>Инструкции, документы, шаблоны</small></button>
+      <button data-view="workshop"><span>${iconSvg('tools')}</span><b>Мастерская</b><small>Конструкторы, полезные инструменты</small></button>
+      <button data-view="iskorik"><span>${iconSvg('spark')}</span><b>Искорик</b><small>Твой ИИ-помощник в работе</small></button>
+      <button data-view="community"><span>${iconSvg('users')}</span><b>Сообщество</b><small>Опыт коллег, кейсы, обсуждения</small></button>
+      <button data-view="mentor"><span>${iconSvg('mentor')}</span><b>Мой наставник</b><small>Поддержка, обратная связь</small></button>
+    </section>
+    <div class="home-bottom-grid"><article class="day-task-card"><header><h2>${iconSvg('calendar')} Задание дня</h2>${taskDone ? '<b class="done-badge">Выполнено</b>' : '<b class="new-badge">Новое</b>'}</header><button class="day-task-content" data-task-open="${task.virtual ? (firstTaskForRouteWeek(weekIndex)?.id || '') : task.id}"><span class="task-illustration"><img src="assets/youth-house/photo-01.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span><span><b>${escapeHtml(task.title)}</b><small class="day-task-meta">${iconSvg('clock')} ~ 20 минут ${iconSvg('calendar')} Неделя ${taskWeek + 1}</small></span><i>→</i></button></article>
+    <article class="achievements-panel"><header><h2>${iconSvg('trophy')} Твои достижения</h2><button data-view="profile">Смотреть все →</button></header><div class="medal-row">${ACHIEVEMENTS.map(item => { const open = item.earned(); return `<button class="medal ${open ? 'earned' : 'locked'}" data-achievement="${item.id}" aria-label="${item.title}${open ? ' (получено)' : ' (не получено)'}"><i>${iconSvg(item.icon)}</i><b>${item.title}</b><small>${iconSvg(open ? 'check' : 'lock')}</small></button>`; }).join('')}</div></article></div>
+  </div>`;
+}
+
+const routeWeekIcons = ['flag', 'book', 'users', 'target', 'calendarCheck', 'mentor', 'users', 'crown', 'target', 'tools', 'spark', 'calendar', 'trophy'];
+
+function routeTaskState(task) {
+  const status = state.taskReviews?.[task.id]?.status || 'draft';
+  if (status === 'accepted') return { id: 'done', label: 'Выполнено', mark: '✓' };
+  if (status === 'submitted') return { id: 'review', label: 'На проверке', mark: '◷' };
+  if (status === 'rejected') return { id: 'revision', label: 'На доработке', mark: '!' };
+  if (!isTaskUnlocked(task.id)) return { id: 'locked', label: 'Недоступно', mark: '⌁' };
+  const started = Boolean(state.taskNotes?.[task.id]?.trim() || state.taskEvidence?.[task.id] || state.taskAnswers?.[task.id] !== undefined);
+  return started ? { id: 'progress', label: 'В процессе', mark: '•' } : { id: 'new', label: 'Не начато', mark: '' };
+}
+
+function routeWeekState(index, timing) {
+  const done = isWeekComplete(index);
+  const current = timing.status === 'active' && index === timing.currentIndex;
+  const past = timing.currentWeek > 0 && (index < timing.currentIndex || timing.status === 'period-ended');
+  if (done) return { id: 'done', label: 'Неделя завершена', current };
+  if (current) return { id: 'current', label: 'Текущая неделя', current: true };
+  if (past) return { id: 'debt', label: 'Есть невыполненные задания', current: false };
+  return { id: 'future', label: 'Будущая неделя', current: false };
+}
+
+function renderRouteV2() {
+  const timing = adaptationTiming();
+  const currentIndex = timing.currentWeek ? timing.currentIndex : 0;
+  if (!Number.isInteger(routeSelectedWeek) || routeSelectedWeek < 0 || routeSelectedWeek >= taskWeeks.length) routeSelectedWeek = currentIndex;
+  const selectedIndex = routeSelectedWeek;
+  const selectedWeek = taskWeeks[selectedIndex];
+  const selectedTasks = selectedWeek.tasks.map(source => tasks.find(task => task.id === source.id)).filter(Boolean);
+  const selectedDone = selectedTasks.filter(task => isTaskComplete(task.id)).length;
+  const selectedProgress = selectedTasks.length ? Math.round(selectedDone / selectedTasks.length * 100) : 0;
+  const earnedAchievements = ACHIEVEMENTS.filter(item => item.earned()).length;
+  const calendarText = timing.status === 'future' ? 'Адаптация ещё не началась' : timing.status === 'unassigned' ? 'Дата начала не назначена' : timing.status === 'period-ended' ? 'Срок адаптации завершён' : `${timing.currentWeek}-я неделя из 13`;
+  const periodNote = timing.status === 'future' ? `Начало: ${timing.startKey.split('-').reverse().join('.')}` : timing.status === 'unassigned' ? 'Укажите дату начала в профиле или через администратора' : `${calendarText} · по календарю платформы`;
+  const completeRoute = completedCount() === TOTAL_PLANNED_TASKS;
+  const firstIncompleteWeek = taskWeeks.findIndex((_, index) => !isWeekComplete(index));
+  const completedRouteWeeks = firstIncompleteWeek === -1 ? taskWeeks.length : firstIncompleteWeek;
+  content.innerHTML = `<main class="route-page-v3">
+    <h1 class="route-page-title">Мой маршрут</h1>
+    <div class="route-top-cards">
+      <section class="route-intro-card"><div class="route-mascot" role="img" aria-label="Искорик с картой"><img data-route-mascot-source src="assets/iskorik/iskorik-route-map.gif" alt="" aria-hidden="true"><canvas data-route-mascot-canvas width="438" height="435" aria-hidden="true"></canvas></div><div><h2>Твой профессиональный маршрут</h2><p>13 недель адаптации: от знакомства с системой до реализации собственных проектов</p><small>${escapeHtml(periodNote)}</small></div></section>
+      <section class="route-overall-card"><div class="route-progress-ring" style="--route-progress:${progress() * 3.6}deg"><span><b>${progress()}%</b><small>пройдено</small></span></div><div class="route-overall-stats"><h2>Твой прогресс</h2><p>${iconSvg('calendarCheck')}<span><b>${escapeHtml(calendarText)}</b><small>календарный период</small></span></p><p>${iconSvg('check')}<span><b>${completedCount()} из ${TOTAL_PLANNED_TASKS}</b><small>заданий принято</small></span></p><p>${iconSvg('trophy')}<span><b>${earnedAchievements}</b><small>достижений получено</small></span></p></div></section>
+    </div>
+    <div class="route-workspace">
+      <section class="route-game-map" aria-label="Карта из 13 недель адаптации">
+        <div class="route-map-landscape" aria-hidden="true"><i></i><i></i><i></i><span class="city">▥ ▥ ▤ ▥</span><svg class="route-green-geometry" viewBox="0 0 1000 690" preserveAspectRatio="none"><path d="M20 72 170 18l102 76 145-46 136 75 155-82 126 80 144-52"/><path d="M4 615 142 540l115 74 133-88 148 79 153-91 118 72 174-97"/><path d="m78 250 72-35 65 41 76-32M745 245l66-39 82 45 73-32"/><circle cx="170" cy="18" r="7"/><circle cx="553" cy="123" r="7"/><circle cx="691" cy="514" r="7"/><circle cx="257" cy="614" r="7"/></svg></div>
+        <svg class="route-road" viewBox="0 0 1000 690" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="routeRoadGradient" x1="0" x2="1"><stop stop-color="#b991ee"/><stop offset=".5" stop-color="#8b5dde"/><stop offset="1" stop-color="#b675ec"/></linearGradient><linearGradient id="routeRoadDone" x1="0" x2="1"><stop stop-color="#36d6a9"/><stop offset="1" stop-color="#00a98f"/></linearGradient></defs><path d="M95 112H900C975 112 975 338 900 338H95C25 338 25 560 95 560H655C745 560 750 628 850 628"/><path class="route-road-complete" pathLength="13" stroke-dasharray="${completedRouteWeeks} 13" d="M95 112H900C975 112 975 338 900 338H95C25 338 25 560 95 560H655C745 560 750 628 850 628"/><g><path d="M278 112l-18-10v20zM588 112l-18-10v20zM880 243l10-18h-20zM742 338l18-10v20zM412 338l18-10v20zM95 463l10-18h-20zM268 560l-18-10v20zM538 560l-18-10v20z"/></g></svg>
+        <div class="route-nodes">${taskWeeks.map((week, index) => {
+          const weekState = routeWeekState(index, timing);
+          const firstWeekTask = tasks.find(task => task.id === week.tasks[0]?.id);
+          const locked = firstWeekTask ? !isTaskUnlocked(firstWeekTask.id) : true;
+          return `<button class="route-node route-node-${index + 1} state-${weekState.id} ${weekState.current ? 'is-calendar-current' : ''} ${selectedIndex === index ? 'is-selected' : ''}" data-route-select-week="${index}" aria-label="Неделя ${index + 1}: ${escapeHtml(week.title || week.value)}. ${weekState.label}" aria-pressed="${selectedIndex === index}">${weekState.current ? '<span class="route-location">●</span>' : ''}<span class="route-node-circle"><b>${index + 1}</b><small>неделя</small>${weekState.id === 'done' ? '<i>✓</i>' : weekState.id === 'debt' ? '<i>!</i>' : locked && weekState.id === 'future' ? `<i>${iconSvg('lock')}</i>` : ''}</span><span class="route-node-copy"><i>${iconSvg(routeWeekIcons[index])}</i><b>${escapeHtml(week.title || week.value)}</b></span></button>`;
+        }).join('')}<div class="route-finish ${completeRoute ? 'complete' : ''}"><span class="route-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="route-big-trophy">${iconSvg('trophy')}<i>★</i></span><b>Финал<br>адаптации</b></div></div>
+      </section>
+      <aside class="route-week-panel" aria-live="polite">
+        <header><button data-route-panel-nav="${selectedIndex - 1}" ${selectedIndex === 0 ? 'disabled' : ''} aria-label="Предыдущая неделя">‹</button><span>${iconSvg('calendarCheck')}</span><div><h2>${selectedIndex + 1}-я неделя</h2><p>${escapeHtml(selectedWeek.title || selectedWeek.value)}</p></div><button data-route-panel-nav="${selectedIndex + 1}" ${selectedIndex === taskWeeks.length - 1 ? 'disabled' : ''} aria-label="Следующая неделя">›</button></header>
+        <div class="route-week-progress"><div><span>Выполнено заданий: <b>${selectedDone} из ${selectedTasks.length}</b></span><strong>${selectedProgress}%</strong></div><i><span style="width:${selectedProgress}%"></span></i></div>
+        ${selectedTasks.length ? `<div class="route-panel-tasks">${selectedTasks.map(task => { const taskState = routeTaskState(task); return `<button class="state-${taskState.id}" data-task-open="${task.id}"><span>${taskState.mark || ''}</span><b>${escapeHtml(task.title)}</b><small>${taskState.label}</small><i>›</i></button>`; }).join('')}</div><button class="route-week-cta" data-route-open-tasks="${selectedIndex}"><span>▶</span>${selectedDone === selectedTasks.length ? 'Посмотреть выполненные задания' : 'Перейти к заданиям недели'} <b>→</b></button>` : '<div class="route-panel-empty"><b>Для этой недели пока нет заданий</b><span>Содержание появится после публикации программы.</span></div>'}
+      </aside>
+    </div>
+  </main>`;
+  startRouteMascotTransparency();
+}
+
+function startRouteMascotTransparency() {
+  const image = document.querySelector('[data-route-mascot-source]');
+  const canvas = document.querySelector('[data-route-mascot-canvas]');
+  const context = canvas?.getContext('2d', { willReadFrequently: true });
+  if (!image || !canvas || !context) return;
+  let lastPaint = 0;
+  const paint = time => {
+    if (!canvas.isConnected) return;
+    if (image.complete && image.naturalWidth) {
+      if (time - lastPaint > 70) {
+        lastPaint = time;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const frame = context.getImageData(0, 0, canvas.width, canvas.height);
+        const { data, width, height } = frame;
+        const background = new Uint8Array(width * height);
+        const queue = new Int32Array(width * height);
+        let head = 0, tail = 0;
+        const isBackgroundColor = index => {
+          const offset = index * 4;
+          const red = data[offset], green = data[offset + 1], blue = data[offset + 2];
+          return green < 78 && red < 132 && blue < 145 && red > green * 1.35 && blue > green * 1.55;
+        };
+        const addEdge = index => { if (!background[index] && isBackgroundColor(index)) { background[index] = 1; queue[tail++] = index; } };
+        const addNeighbor = (index, source) => {
+          if (background[index] || !isBackgroundColor(index)) return;
+          const offset = index * 4, sourceOffset = source * 4;
+          const red = data[offset] - data[sourceOffset], green = data[offset + 1] - data[sourceOffset + 1], blue = data[offset + 2] - data[sourceOffset + 2];
+          if (red * red + green * green + blue * blue > 190) return;
+          background[index] = 1;
+          queue[tail++] = index;
+        };
+        for (let x = 0; x < width; x++) { addEdge(x); addEdge((height - 1) * width + x); }
+        for (let y = 1; y < height - 1; y++) { addEdge(y * width); addEdge(y * width + width - 1); }
+        while (head < tail) {
+          const index = queue[head++], x = index % width;
+          if (index >= width) addNeighbor(index - width, index);
+          if (index < width * (height - 1)) addNeighbor(index + width, index);
+          if (x) addNeighbor(index - 1, index);
+          if (x < width - 1) addNeighbor(index + 1, index);
+        }
+        for (let pass = 0; pass < 2; pass++) {
+          const edge = background.slice();
+          for (let index = width; index < background.length - width; index++) {
+            if (background[index] || !isBackgroundColor(index)) continue;
+            if (edge[index - 1] || edge[index + 1] || edge[index - width] || edge[index + width]) background[index] = 1;
+          }
+        }
+        for (let index = 0; index < background.length; index++) if (background[index]) data[index * 4 + 3] = 0;
+        context.putImageData(frame, 0, 0);
+      }
+      requestAnimationFrame(paint);
+    } else requestAnimationFrame(paint);
+  };
+  requestAnimationFrame(paint);
+}
+
+const mentorTips = [
+  { tag: 'Проект', text: 'Начните с постановки цели — она должна быть конкретной, измеримой и значимой для молодёжи.' },
+  { tag: 'Мероприятие', text: 'Продумайте путь участника: от первого контакта с анонсом до финала и понятного следующего шага.' },
+  { tag: 'Проект', text: 'Проверьте идею на пяти представителях аудитории до того, как писать заявку или план.' },
+  { tag: 'Мероприятие', text: 'Правило третей: треть времени — контент, треть — практика, треть — живое общение.' },
+  { tag: 'Команда', text: 'Назовите ответственного за каждый блок. «Мы где-то это держим» — главный источник сбоев.' },
+  { tag: 'Бюджет', text: 'Заложите 10–15% резерва на непредвиденное — он всегда находит, куда пригодиться.' },
+  { tag: 'Проект', text: 'Формулируйте результат через изменение для молодого человека, а не через «проведено N мероприятий».' },
+  { tag: 'Мероприятие', text: 'Начинайте продвижение за 2–3 недели: анонс, напоминание, финальный призыв к действию.' },
+  { tag: 'Коммуникация', text: 'Замените «информировать и вовлекать» на одно конкретное действие, которое вы ждёте от участника.' },
+  { tag: 'Проект', text: 'Соберите паспорт проекта на одной странице: проблема, цель, аудитория, шаги, результат.' },
+  { tag: 'Мероприятие', text: 'Продумайте сценарий «плохого дня»: дождь, опоздание, техника — и план Б для каждого пункта.' },
+  { tag: 'Партнёры', text: 'Предложите партнёру конкретную пользу, а не абстрактное «поддержать молодёжь».' },
+  { tag: 'Проект', text: 'Риски записывайте честно: вероятность, влияние и что вы будете делать, если риск наступит.' },
+  { tag: 'Мероприятие', text: 'Спросите себя: что участник унесёт с собой через неделю? Этот ответ и есть ваш результат.' },
+  { tag: 'Команда', text: 'Короткий созвон на 15 минут в начале недели экономит часы переписки в середине.' },
+  { tag: 'Проект', text: 'Покажите черновик коллеге из другого отдела — свежий взгляд быстро находит слепые места.' },
+  { tag: 'Мероприятие', text: 'Доступность: подумайте, кто не сможет прийти, и какое одно изменение откроет ему участие.' },
+  { tag: 'Итоги', text: 'Завершайте проект коротким итогом: что сработало, что изменить в следующий раз, кому передать результат.' }
+];
+
+function mentorTipState() {
+  if (state.mentorTips?.order?.length === mentorTips.length) return state.mentorTips;
+  let seed = 7;
+  const key = state.userId || state.name || 'гость';
+  for (let i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
+  const order = mentorTips.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+  }
+  state.mentorTips = { order, index: seed % mentorTips.length };
+  saveState();
+  return state.mentorTips;
+}
+
+function showNextMentorTip() {
+  const tipState = mentorTipState();
+  tipState.index = (tipState.index + 1) % mentorTips.length;
+  saveState();
+  const tip = mentorTips[tipState.order[tipState.index]];
+  const textEl = document.getElementById('mentorTipText');
+  const countEl = document.getElementById('mentorTipCount');
+  const tagEl = document.getElementById('mentorTipTag');
+  if (textEl) textEl.textContent = tip.text;
+  if (countEl) countEl.textContent = `Совет ${tipState.index + 1} из ${mentorTips.length}`;
+  if (tagEl) tagEl.textContent = tip.tag;
+}
+
+function renderWorkshopV2() {
+  const tipState = mentorTipState();
+  const tip = mentorTips[tipState.order[tipState.index]];
+  content.innerHTML = `<div class="page-title workshop-head"><div><h1 class="ws-title"><span>М</span><span>а</span><span>с</span><span>т</span><span>е</span><span>р</span><span>с</span><span>к</span><span>а</span><span>я</span></h1></div></div>
+    <section class="workshop-hero">
+      <div class="workshop-iskorik"><img src="assets/iskorik/iskorik-workshop.gif" alt="Искорик за ноутбуком" width="220" height="220" loading="lazy" decoding="async" style="display:block;width:190px;height:190px;object-fit:cover;border-radius:24px;"><div class="workshop-bubble"><b>Привет! Я Искорик!</b>Помогу придумать, спланировать и оформить твою идею — от задумки до готового проекта!</div></div>
+      <div class="workshop-create"><h2>Что хочешь создать сегодня?</h2><div class="create-row">
+        <button data-action="event-hub">${iconSvg('eventSolid')}<b>Мероприятие</b></button>
+        <button data-workshop-tool="project">${iconSvg('rocket')}<b>Проект</b></button>
+        <button data-workshop-tool="initiative">${iconSvg('bulb')}<b>Свою идею</b></button>
+      </div></div>
+    </section>
+    <section class="constructor-grid">
+      <article class="constructor-card">${sceneSvg('project')}<div class="constructor-body"><h2>Конструктор проектов</h2><p>Пошагово собери свой проект: цели, задачи, план, ресурсы и результат.</p><button class="cta-turquoise" data-workshop-tool="project">Создать проект <span>→</span></button></div></article>
+      <article class="constructor-card">${sceneSvg('event')}<div class="constructor-body"><h2>Конструктор мероприятий</h2><p>Разработай и оформи молодёжное мероприятие: от идеи до сценария.</p><button class="cta-blue" data-action="event-hub">Создать мероприятие <span>→</span></button></div></article>
+      <article class="constructor-card">${sceneSvg('idea')}<div class="constructor-body"><h2>Предложи идею</h2><p>Уже получилось у тебя? Поделись опытом, чтобы получилось у других!</p><button class="cta-turquoise" data-workshop-tool="initiative">Поделиться идеей <span>→</span></button></div></article>
+    </section>
+    <section class="mentor-tips"><span class="mentor-avatar">${iconSvg('mentor')}</span><div class="mentor-tips-main"><h2>Подсказки наставника</h2><span class="tip-tag" id="mentorTipTag">${escapeHtml(tip.tag)}</span><p id="mentorTipText">${escapeHtml(tip.text)}</p><small id="mentorTipCount">Совет ${tipState.index + 1} из ${mentorTips.length}</small></div><button class="cta-blue" data-mentor-next>Ещё советы <span>→</span></button></section>`;
+}
+
+function sceneSvg(kind) {
+  if (kind === 'project') return `<svg class="scene" viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="140" rx="105" ry="10" fill="#efe9ff"/><g transform="translate(16,50)"><path d="M6 44h26l-4 34H10Z" fill="#b58cff"/><rect x="10" y="14" width="18" height="34" rx="9" fill="#3ecf8e"/><rect x="0" y="24" width="9" height="16" rx="4.5" fill="#3ecf8e"/><rect x="29" y="20" width="9" height="14" rx="4.5" fill="#3ecf8e"/></g><g transform="translate(62,26)"><rect x="0" y="0" width="130" height="86" rx="10" fill="#5b2ea6"/><rect x="7" y="7" width="116" height="72" rx="6" fill="#8a55d6"/><rect x="20" y="40" width="12" height="26" rx="3" fill="#c9b3f2"/><rect x="40" y="30" width="12" height="36" rx="3" fill="#e0d2fa"/><rect x="60" y="22" width="12" height="44" rx="3" fill="#ffffff"/><path d="M22 32 44 24 66 16 92 10" stroke="#ffce54" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 6l12-2-6 10Z" fill="#ffce54"/><rect x="-14" y="86" width="158" height="10" rx="5" fill="#3d1470"/></g><g transform="translate(196,64) rotate(6)"><rect x="0" y="0" width="40" height="52" rx="6" fill="#ffffff" stroke="#d9cdf0" stroke-width="2"/><path d="M8 12h24M8 20h24M8 28h18" stroke="#c3b2e6" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="8" r="2.4" fill="#b9a7e0"/><circle cx="0" cy="18" r="2.4" fill="#b9a7e0"/><circle cx="0" cy="28" r="2.4" fill="#b9a7e0"/></g></svg>`;
+  if (kind === 'event') return `<svg class="scene" viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="140" rx="105" ry="10" fill="#efe9ff"/><g transform="translate(70,18)"><rect x="0" y="10" width="100" height="94" rx="14" fill="#ffffff" stroke="#d9cdf0" stroke-width="3"/><rect x="0" y="10" width="100" height="26" rx="13" fill="#7c4bd0"/><rect x="14" y="0" width="7" height="18" rx="3.5" fill="#5b2ea6"/><rect x="79" y="0" width="7" height="18" rx="3.5" fill="#5b2ea6"/><g fill="#c9b3f2"><circle cx="22" cy="56" r="5"/><circle cx="42" cy="56" r="5"/><circle cx="62" cy="56" r="5"/><circle cx="82" cy="56" r="5"/><circle cx="22" cy="76" r="5"/><circle cx="42" cy="76" r="5"/><circle cx="62" cy="76" r="5"/></g><path d="m74 72 8 8 16-18" stroke="#00bfc5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="#ffce54"><circle cx="50" cy="30" r="4"/><circle cx="198" cy="24" r="5"/></g><g fill="#ff9f1c"><circle cx="208" cy="52" r="3.4"/><circle cx="40" cy="60" r="3.2"/></g><path d="M186 82l16-7-4.5 16Z" fill="#5b2ea6" opacity=".85"/></svg>`;
+  return `<svg class="scene" viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="140" rx="105" ry="10" fill="#efe9ff"/><g transform="translate(84,12)"><path d="M36 8a30 30 0 0 1 22 50c-3 3-4 6-4 10H18c0-4-1-7-4-10A30 30 0 0 1 36 8Z" fill="#ffd76a"/><circle cx="36" cy="38" r="30" fill="none" stroke="#ffce54" stroke-width="4" opacity=".55"/><path d="M22 76h28v8a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6Z" fill="#8a94a6"/><path d="M25 94h22M28 102h16" stroke="#8a94a6" stroke-width="5" stroke-linecap="round"/><path d="M36 26v14M29 33h14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/></g><g stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"><path d="M64 34l-6-10M150 30l8-8M158 62l10 4"/></g><g fill="#ffce54"><circle cx="60" cy="20" r="3"/><circle cx="172" cy="44" r="3.4"/></g><path d="M180 98l30-12-10 26-7-9Z" fill="#7c4bd0"/></svg>`;
+}
+
+let communityTab = 'cases';
+function renderCommunity(tab = communityTab) {
+  communityTab = tab;
+  const titles = { cases:'Кейсы специалистов', discussions:'Обсуждения', practices:'Практики муниципалитетов' };
+  const cards = [
+    ['Молодёжный центр как точка притяжения','Команда Алчевска','Алчевск','Как команда перестроила пространство под реальные запросы молодёжи.'],
+    ['Добровольцы помогли городу','Мария Ковалёва','Луганск','Практика вовлечения молодых людей в полезные городские инициативы.'],
+    ['От идеи до первого гранта','Алексей Миронов','Свердловск','Как сопровождать проектную команду без подмены её самостоятельности.']
+  ];
+  content.innerHTML = `<div class="page-title"><div><span class="eyebrow">Опыт коллег</span><h1>Сообщество</h1><p>Проверенные решения, профессиональные вопросы и практики муниципалитетов.</p></div></div><nav class="tabs-modern">${Object.entries(titles).map(([id,title]) => `<button class="${id===tab?'active':''}" data-community-tab="${id}">${title}</button>`).join('')}</nav><section class="community-grid">${cards.map((item,index)=>`<article class="case-card"><div class="case-cover"><b>${tab==='discussions'?'Обсуждаем вместе':tab==='practices'?'Практика территории':'Рабочий кейс'}</b></div><div class="case-card-body"><div class="case-meta"><span>${item[1]}</span><span>${item[2]}</span></div><h2>${item[0]}</h2><p>${item[3]}</p><div class="contact-row"><button class="secondary-button" data-action="save-community">☆ Сохранить</button><button class="secondary-button" data-action="community-useful">Полезно · ${12+index*7}</button></div></div></article>`).join('')}</section>`;
+}
+
+function renderMentor(tab = 'communication') {
+  content.innerHTML = `<div class="page-title"><div><span class="eyebrow">Персональная поддержка</span><h1>Мой наставник</h1><p>Обсуждайте задания, получайте рекомендации и планируйте встречи.</p></div></div><section class="mentor-card"><div class="mentor-photo">А</div><div class="mentor-info"><span class="eyebrow">Наставник на связи</span><h2>Анна Сергеевна</h2><p><b>Руководитель направления</b><br>10 лет в сфере молодёжной политики</p><div class="contact-row"><button class="primary-button" data-action="mentor-message">Написать сообщение</button><button class="secondary-button" data-action="mentor-meeting">Назначить встречу</button></div><nav class="tabs-modern">${[['communication','Общение'],['assignments','Задания'],['recommendations','Рекомендации'],['meetings','Встречи']].map(([id,title])=>`<button class="${id===tab?'active':''}" data-mentor-tab="${id}">${title}</button>`).join('')}</nav><div class="week-card"><h2>${tab==='communication'?'Последнее сообщение':tab==='assignments'?'Задания на проверке':tab==='recommendations'?'Рекомендации наставника':'Ближайшая встреча'}</h2><p>${tab==='communication'?'«Посмотрела ваш черновик. Хорошо сформулирована аудитория — обсудим показатели результата».':tab==='assignments'?'Отправленных работ пока нет. Выполните задание текущей недели.':tab==='recommendations'?'Обратите внимание на раздел «Работа с молодёжью» в базе знаний.':'Встреча не запланирована. Выберите удобное время.'}</p></div></div></section>`;
+}
+
+function renderProfilePage(tab = 'progress') {
+  const name = escapeHtml(state.name || 'Новый сотрудник');
+  const photoStyle = state.profilePhoto ? `style="background-image:url('${state.profilePhoto}')"` : '';
+  content.innerHTML = `<div class="page-title"><div><span class="eyebrow">Личный кабинет</span><h1>Профиль</h1><p>Ваш профессиональный прогресс, достижения и результаты работы.</p></div></div><section class="profile-layout"><aside class="profile-panel"><div class="profile-big-avatar" ${photoStyle}>${state.profilePhoto?'':name.charAt(0)}</div><h2>${name}</h2><p>${escapeHtml(state.workplace || 'Специалист молодёжной политики')}</p><p>${escapeHtml(state.organization || 'Организация не указана')}</p><p>${escapeHtml(state.location || 'Муниципалитет не указан')}</p><button class="secondary-button" data-action="profile" style="margin-top:20px">Редактировать профиль</button></aside><div class="profile-main"><nav class="tabs-modern">${[['progress','Мой прогресс'],['achievements','Достижения'],['portfolio','Портфолио'],['settings','Настройки']].map(([id,title])=>`<button class="${id===tab?'active':''}" data-profile-tab="${id}">${title}</button>`).join('')}</nav>${tab==='progress'?`<h2>Освоение компетенций</h2><div class="mentor-progress"><div><span>Маршрут адаптации</span><b>${progress()}%</b></div><i><span style="width:${progress()}%"></span></i></div><div class="competencies">${[['Система молодёжной политики',Math.max(18,progress())],['Работа с молодёжью',Math.max(12,progress()-5)],['Проектная работа',Math.max(8,progress()-12)],['Командное взаимодействие',Math.max(20,progress()+4)]].map(([title,value])=>`<div class="competency"><span>${title}<b>${value}%</b></span><i><b style="width:${value}%"></b></i></div>`).join('')}</div>`:tab==='achievements'?`<h2>Достижения</h2><div class="profile-achievements">${ACHIEVEMENTS.map(item => { const earned = item.earned(); return `<button class="profile-achievement ${earned ? 'earned' : 'locked'}" data-achievement="${item.id}"><span class="profile-achievement-icon">${iconSvg(item.icon)}</span><b>${item.title}</b><small>${earned ? 'Получено · нажмите, чтобы открыть описание' : item.cond}</small></button>`; }).join('')}</div>`:tab==='portfolio'?`<h2>Портфолио результатов</h2><p>Здесь появятся принятые задания, проекты, мероприятия и сертификаты.</p><button class="primary-button" data-view="tasks">Открыть задания</button>`:`<h2>Настройки профиля</h2><p>Измените фотографию, должность, организацию и муниципалитет.</p><button class="primary-button" data-action="profile">Изменить данные</button>`}</div></section>`;
+}
+
+function renderSavedV2() {
+  const items = [...(state.savedItems || [])].sort((a,b) => b.savedAt - a.savedAt);
+  const category = item => /нпа|документ|стандарт/i.test(item.type || '') ? 'documents' : /кейс|сценар/i.test(item.type || '') ? 'cases' : /чернов/i.test(item.type || '') ? 'drafts' : 'materials';
+  content.innerHTML = `<div class="page-title"><div><span class="eyebrow">Личная подборка</span><h1>Сохранённое</h1><p>Материалы, документы, кейсы и рабочие черновики в одном месте.</p></div><div class="route-summary"><b>${items.length}</b><span>элементов</span></div></div><nav class="tabs-modern saved-filters"><button class="active" data-saved-filter="all">Все</button><button data-saved-filter="materials">Материалы</button><button data-saved-filter="documents">Документы</button><button data-saved-filter="cases">Кейсы</button><button data-saved-filter="drafts">Черновики</button></nav><label class="search-box"><span>⌕</span><input id="savedSearch" type="search" placeholder="Найти в сохранённом"></label>${items.length ? `<div class="saved-grid">${items.map(item=>`<article class="saved-card" data-saved-type="${category(item)}" data-saved-search="${escapeHtml(`${item.title} ${item.text||''}`.toLowerCase())}"><span>${escapeHtml(item.type||'Материал')}</span><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.text||'Сохранённый материал')}</p><div><button data-saved-open="${escapeHtml(item.id)}">Открыть →</button>${saveButton(item)}</div></article>`).join('')}</div>`:`<div class="saved-empty"><div class="saved-iskorik">${iskorikCharacter()}</div><h2>Здесь появится ваша подборка</h2><p>Сохраняйте полезные материалы, документы и кейсы — Искорик поможет быстро к ним вернуться.</p><button data-view="knowledge">Перейти в базу знаний</button></div>`}`;
+  document.getElementById('savedSearch')?.addEventListener('input', event => { const q=event.target.value.trim().toLowerCase();document.querySelectorAll('[data-saved-search]').forEach(card=>{card.hidden=q&&!card.dataset.savedSearch.includes(q);}); });
+}
+
+function renderIskorik() {
+  content.innerHTML = `<section class="iskorik-page"><aside class="iskorik-side"><span class="eyebrow" style="color:#86eee8">Цифровой помощник</span><h1>Искорик</h1><p>Помогу найти материал, разобраться в задании и подготовить рабочий результат.</p>${iskorikCharacter()}</aside><div class="iskorik-panel"><h2>Чем помочь?</h2><div class="iskorik-commands"><button data-iskorik-command="Найди нужный документ">Найти документ</button><button data-iskorik-command="Объясни простыми словами">Объяснить</button><button data-iskorik-command="Помоги с текущим заданием">Помочь с заданием</button><button data-iskorik-command="Проверь мой текст">Проверить текст</button><button data-iskorik-command="Помоги создать мероприятие">Создать мероприятие</button></div><div class="iskorik-conversation" id="iskorikPageMessages"><div class="iskorik-message">Здравствуйте! Я Искорик. Задайте вопрос или выберите быструю команду выше.</div></div><form class="iskorik-page-form" id="iskorikPageForm"><input id="iskorikPageInput" maxlength="500" placeholder="Напишите сообщение…" autocomplete="off"><button aria-label="Отправить">↑</button></form></div></section>`;
+  document.getElementById('iskorikPageForm')?.addEventListener('submit', event => { event.preventDefault(); sendIskorikPageMessage(document.getElementById('iskorikPageInput')?.value); });
+}
+
+function sendIskorikPageMessage(text) {
+  const value = String(text || '').trim();
+  const messages = document.getElementById('iskorikPageMessages');
+  if (!value || !messages) return;
+  messages.insertAdjacentHTML('beforeend', `<div class="iskorik-message user">${escapeHtml(value)}</div>`);
+  let answer = 'Уточните, пожалуйста, задачу — я предложу короткий следующий шаг и подходящий материал.';
+  if (/документ|найди|поиск/i.test(value)) answer = 'Откройте «Базу знаний» и введите название документа. Там доступны просмотр, скачивание и дата актуальности.';
+  if (/задан/i.test(value)) answer = adaptationTiming().currentWeek ? `Сейчас вы на ${adaptationTiming().currentWeek}-й календарной неделе. Начните с первого незавершённого задания — оно уже открыто в маршруте.` : 'Дата начала адаптации пока не назначена. При этом доступные задания можно продолжать выполнять в разделе «Мои задания».';
+  if (/мероприят/i.test(value)) answer = 'Начните с аудитории и ожидаемого изменения. Затем мастерская поможет собрать сценарий, ресурсы и оценку результата.';
+  if (/текст|проверь/i.test(value)) answer = 'Вставьте текст и укажите его назначение. Проверим ясность, структуру, конкретность и понятный призыв к действию.';
+  messages.insertAdjacentHTML('beforeend', `<div class="iskorik-message">${answer}</div>`);
+  const input = document.getElementById('iskorikPageInput'); if (input) input.value='';
+  messages.scrollTop = messages.scrollHeight;
+}
+
+const ACHIEVEMENTS = [
+  { id: 'start', title: 'Старт адаптации', icon: 'flag', desc: 'Профиль настроен, маршрут адаптации начат.', cond: 'Заполните профиль и нажмите «Начать маршрут».', earned: () => Boolean(state.onboarded) },
+  { id: 'first', title: 'Первые задания', icon: 'book', desc: 'Первые практические шаги по маршруту выполнены.', cond: 'Выполните первое задание маршрута.', earned: () => completedCount() >= 1 },
+  { id: 'active', title: 'Активный участник', icon: 'users', desc: 'Уверенный темп прохождения маршрута.', cond: 'Выполните 10 заданий маршрута.', earned: () => completedCount() >= 10 },
+  { id: 'project', title: 'Проектный подход', icon: 'crown', desc: 'Есть сформулированный профиль развития или собственная рабочая разработка.', cond: 'Сформируйте профиль развития в конце маршрута либо создайте проект или мероприятие в мастерской.', earned: () => Boolean(state.developmentProfile) || (state.partners || []).length > 0 }
+];
+
+function openAchievementInfo(id) {
+  const item = ACHIEVEMENTS.find(entry => entry.id === id);
+  if (!item) return;
+  const earned = item.earned();
+  modalContent.innerHTML = `<div class="modal-body achievement-modal"><span class="achievement-modal-icon ${earned ? 'earned' : 'locked'}">${iconSvg(item.icon)}</span><h2>${item.title}</h2><p class="modal-lead">${item.desc}</p><div class="achievement-condition"><b>${earned ? 'Условие выполнено' : 'Как получить'}</b><p>${item.cond}</p></div><div class="button-row">${earned ? '<span class="achievement-earned-note">Достижение получено</span>' : '<button class="primary-button" data-action="go-route">Перейти к маршруту</button>'}<button class="secondary-button dark" data-action="close-modal">Закрыть</button></div></div>`;
+  if (!modal.open) modal.showModal();
+}
+
+function closeTopMenus() {
+  document.querySelectorAll('.topbar-menu').forEach(menu => { menu.hidden = true; });
+}
+
+function toggleTopMenu(id) {
+  const menu = document.getElementById(id);
+  if (!menu) return;
+  const willOpen = menu.hidden;
+  closeTopMenus();
+  if (!willOpen) return;
+  if (id === 'notificationsMenu') renderNotifications();
+  if (id === 'profileMenu') {
+    const adminItem = document.getElementById('profileMenuAdmin');
+    if (adminItem) adminItem.textContent = state.isAdmin ? 'Выйти из режима администратора' : 'Вход администратора';
+  }
+  menu.hidden = false;
+}
+
+function renderNotifications() {
+  const menu = document.getElementById('notificationsMenu');
+  if (!menu) return;
+  const items = [
+    [iconSvg('calendar'), adaptationTiming().currentWeek ? `Вы на ${adaptationTiming().currentWeek}-й календарной неделе адаптации` : 'Дата начала адаптации пока не назначена'],
+    [iconSvg('check'), `Принято заданий: ${completedCount()}`]
+  ];
+  if ((state.savedItems || []).length) items.push([iconSvg('flag'), `В сохранённом: ${state.savedItems.length} материалов`]);
+  if (state.gameBest) items.push([iconSvg('trophy'), `Рекорд в игре «Ситуации»: ${state.gameBest} очков`]);
+  if (!state.onboarded) items.push([iconSvg('mentor'), 'Заполните профиль, чтобы персонализировать маршрут']);
+  menu.innerHTML = `<b class="topbar-menu-title">Уведомления</b>${items.map(([icon, text]) => `<div class="topbar-menu-item">${icon}<span>${text}</span></div>`).join('')}`;
+  const dot = document.querySelector('.notification-button i');
+  if (dot) dot.style.opacity = '0';
+}
+
 document.addEventListener('click', async event => {
+  if (!event.target.closest('.topbar-menu') && !event.target.closest('.notification-button') && !event.target.closest('.top-profile')) closeTopMenus();
+  if (document.body.classList.contains('menu-open') && !event.target.closest('.sidebar') && !event.target.closest('.menu-toggle') && !event.target.closest('.mobile-nav')) document.body.classList.remove('menu-open');
   const mascotPrompt = event.target.closest('[data-mascot-prompt]');
   if (mascotPrompt) {
     if (mascotPrompt.dataset.mascotPrompt === 'reminders') {
@@ -3286,6 +3887,30 @@ document.addEventListener('click', async event => {
   if (mascotAgentAction) return runMascotAgentAction(mascotAgentAction.dataset.mascotAgentAction, mascotAgentAction.dataset.mascotAgentValue);
   const viewButton = event.target.closest('[data-view]');
   if (viewButton) return setView(viewButton.dataset.view);
+  const kbZoom = event.target.closest('[data-kb-map-zoom]');
+  if (kbZoom) {
+    const target = document.querySelector('[data-kb-map-scale-target]');
+    if (!target) return;
+    let scale = Number(target.dataset.scale || 1);
+    scale = kbZoom.dataset.kbMapZoom === 'in' ? Math.min(1.4, scale + .1) : kbZoom.dataset.kbMapZoom === 'out' ? Math.max(.7, scale - .1) : 1;
+    target.dataset.scale = scale;
+    target.style.transform = `scale(${scale})`;
+    const label = document.querySelector('[data-kb-map-scale]');
+    if (label) label.textContent = `${Math.round(scale * 100)}%`;
+    return;
+  }
+  const achievementButton = event.target.closest('[data-achievement]');
+  if (achievementButton) return openAchievementInfo(achievementButton.dataset.achievement);
+  const mentorNextButton = event.target.closest('[data-mentor-next]');
+  if (mentorNextButton) return showNextMentorTip();
+  const communityTabButton = event.target.closest('[data-community-tab]');
+  if (communityTabButton) return renderCommunity(communityTabButton.dataset.communityTab);
+  const mentorTabButton = event.target.closest('[data-mentor-tab]');
+  if (mentorTabButton) return renderMentor(mentorTabButton.dataset.mentorTab);
+  const profileTabButton = event.target.closest('[data-profile-tab]');
+  if (profileTabButton) return renderProfilePage(profileTabButton.dataset.profileTab);
+  const iskorikCommand = event.target.closest('[data-iskorik-command]');
+  if (iskorikCommand) return sendIskorikPageMessage(iskorikCommand.dataset.iskorikCommand);
   const saveItemButton = event.target.closest('[data-save-id]');
   if (saveItemButton) return toggleSaved(saveItemButton);
   const savedFilter = event.target.closest('[data-saved-filter]');
@@ -3301,11 +3926,25 @@ document.addEventListener('click', async event => {
      knowledgeTab = knowledgeTabButton.dataset.knowledgeTab;
      return renderKnowledge('');
    }
-   const routeWeek = event.target.closest('[data-route-week]');
+    const routeSelectWeek = event.target.closest('[data-route-select-week]');
+    if (routeSelectWeek) { routeSelectedWeek = Number(routeSelectWeek.dataset.routeSelectWeek); return renderRouteV2(); }
+    const routePanelNav = event.target.closest('[data-route-panel-nav]');
+    if (routePanelNav && !routePanelNav.disabled) { routeSelectedWeek = Number(routePanelNav.dataset.routePanelNav); return renderRouteV2(); }
+    const routeOpenTasks = event.target.closest('[data-route-open-tasks]');
+    if (routeOpenTasks) {
+      const weekIndex = Number(routeOpenTasks.dataset.routeOpenTasks);
+      const weekTask = firstTaskForRouteWeek(weekIndex);
+      if (!weekTask) return showToast('Для этой недели пока нет опубликованных заданий');
+      routeTasksFocusWeek = weekIndex;
+      tasksTab = 'route';
+      tasksStage = weekTask.stageId;
+      return setView('tasks');
+    }
+    const routeWeek = event.target.closest('[data-route-week]');
    if (routeWeek) return openRouteTask(firstTaskForRouteWeek(Number(routeWeek.dataset.routeWeek)));
-   const routeStage = event.target.closest('[data-route-stage]');
-   if (routeStage) return openRouteTask(firstTaskForStage(routeStage.dataset.routeStage));
-   const adminReview = event.target.closest('[data-admin-review]');
+    const routeStage = event.target.closest('[data-route-stage]');
+    if (routeStage) return openRouteTask(firstTaskForStage(routeStage.dataset.routeStage));
+    const adminReview = event.target.closest('[data-admin-review]');
   if (adminReview) return reviewTask(adminReview.dataset.reviewUser, adminReview.dataset.reviewTask, adminReview.dataset.adminReview);
   const myDayTabButton = event.target.closest('[data-my-day-tab]');
   if (myDayTabButton) return switchMyDayTab(myDayTabButton.dataset.myDayTab);
@@ -3426,6 +4065,15 @@ document.addEventListener('click', async event => {
   if (action.dataset.action === 'start-game') startGame();
   if (action.dataset.action === 'rules') openRules();
   if (action.dataset.action === 'toggle-theme') toggleTheme();
+  if (action.dataset.action === 'toggle-notifications') return toggleTopMenu('notificationsMenu');
+  if (action.dataset.action === 'toggle-profile-menu') return toggleTopMenu('profileMenu');
+  if (action.dataset.action === 'go-route') { modal.close(); return setView('route'); }
+  if (action.dataset.action === 'menu-toggle') document.body.classList.toggle('menu-open');
+  if (action.dataset.action === 'notifications') showToast('Новых уведомлений пока нет');
+  if (action.dataset.action === 'mentor-message') showToast('Сообщение наставнику можно отправить после подключения учётной записи');
+  if (action.dataset.action === 'mentor-meeting') showToast('Календарь встреч готовится к подключению');
+  if (action.dataset.action === 'save-community') showToast('Кейс добавлен в сохранённое');
+  if (action.dataset.action === 'community-useful') showToast('Спасибо, отметка сохранена');
   if (action.dataset.action === 'mascot-open') openMascotChat();
   if (action.dataset.action === 'mascot-close') closeMascotChat();
   if (action.dataset.action === 'mascot-sound') toggleMascotSound();
@@ -3454,7 +4102,26 @@ document.getElementById('mascotForm')?.addEventListener('submit', event => {
   sendMascotMessage(document.getElementById('mascotInput')?.value);
 });
 
+document.getElementById('globalSearch')?.addEventListener('keydown', event => {
+  if (event.key !== 'Enter') return;
+  event.preventDefault();
+  const query = event.target.value.trim();
+  setView('knowledge');
+  if (query) renderKnowledge(query);
+});
 document.addEventListener('change', event => {
+  const adminStartDate = event.target.closest('[data-admin-start-date]');
+  if (adminStartDate) {
+    const user = analytics.users[adminStartDate.dataset.adminStartDate];
+    if (!state.isAdmin || !user || !/^\d{4}-\d{2}-\d{2}$/.test(adminStartDate.value)) return;
+    user.adaptationStartDate = adminStartDate.value;
+    if (user.id === state.userId) {
+      state.adaptationStartDate = adminStartDate.value;
+      localStorage.setItem('digitalMentorState', JSON.stringify(state));
+    }
+    saveAnalytics();
+    return showToast('Дата начала адаптации сохранена');
+  }
   const profilePhoto = event.target.closest('[data-profile-photo]');
   if (profilePhoto) return setProfilePhoto(profilePhoto.files?.[0]);
   const input = event.target.closest('[data-file-upload]');
@@ -3588,7 +4255,7 @@ document.addEventListener('keydown', event => {
 applyTheme();
 updateProfile();
 trackVisit();
-renderHome();
+renderHomeV2();
 scheduleCalendarRefresh();
 renderMascotMessages();
 scheduleDailyMascotGreeting();
