@@ -2068,32 +2068,6 @@ dialog#modal.ft-open::backdrop { background: rgba(38, 12, 80, 0.45) !important; 
 .ft-btn:disabled { opacity: .4; cursor: default; }
 @media print { .ft-questions, .ft-top { display: none !important; } }
 
-/* Адаптив главной при масштабе 100%: Искорик не накрывает текст, иллюстрация меню — под меню */
-.home-top-grid .spark-character { width: 224px; height: 262px; right: 22px; bottom: -14px; }
-.home-top-grid .welcome-copy { position: relative; z-index: 3; max-width: 68%; }
-@media (max-width: 1450px) {
-  .home-top-grid .spark-character { width: 188px; height: 224px; right: 16px; }
-  .home-top-grid .welcome-copy { max-width: 70%; }
-}
-.sidebar-nav { position: relative; z-index: 2; }
-.sidebar-art { max-height: 150px; object-fit: cover; object-position: center bottom; }
-@media (max-height: 760px) { .sidebar-art { max-height: 104px; } }
-
-/* Компактный режим 100% (как на референсе) */
-.sidebar { width: 226px !important; padding: 22px 14px 16px !important; }
-.sidebar .nav-item { padding: 0 12px !important; font-size: 14.5px !important; min-height: 42px !important; }
-.home-top-grid { grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr) !important; gap: 16px !important; }
-.home-top-grid .welcome-banner { min-height: 212px !important; padding: 22px 28px !important; }
-.home-top-grid .spark-character { width: 168px !important; height: 198px !important; right: 18px !important; bottom: -8px !important; }
-.home-top-grid .welcome-copy { max-width: 68% !important; }
-.home-top-grid .welcome-copy h1 { font-size: 30px !important; margin-bottom: 8px !important; }
-.home-top-grid .welcome-copy p { font-size: 15px !important; margin-bottom: 16px !important; }
-.adaptation-card { padding: 20px 22px !important; }
-.adaptation-card h2 { font-size: 21px !important; }
-.sidebar-art { max-height: 136px !important; object-fit: cover !important; object-position: center bottom !important; }
-@media (max-height: 760px) { .sidebar-art { max-height: 96px !important; } }
-@media (max-width: 1100px) { .home-top-grid { grid-template-columns: 1fr !important; } .home-top-grid .welcome-copy { max-width: 76% !important; } }
-
 /* Компактные окна приветствия министра и регистрации */
 dialog#modal.welcome-dialog { width: min(92vw, 1020px) !important; max-width: 1020px !important; max-height: 92dvh !important; border-radius: 26px !important; overflow: hidden !important; padding: 0 !important; }
 .minister-welcome { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-height: 92dvh; overflow-y: auto; }
