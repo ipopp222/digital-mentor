@@ -2119,3 +2119,26 @@ dialog#modal:has(.onboarding) { width: min(94vw, 900px) !important; max-width: 9
 .onboarding .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .onboarding-content > b { font-size: 14px !important; }
 @media (max-width: 720px) { .onboarding .form-grid { grid-template-columns: 1fr !important; } }
+
+/* Компактный вид по умолчанию для всех */
+.sidebar { width: 216px !important; padding: 20px 14px 14px !important; }
+.brand strong, .brand small { font-size: 18px !important; line-height: 1.15 !important; }
+.brand-mark { width: 40px !important; height: 40px !important; }
+.brand { padding-bottom: 16px !important; }
+.sidebar .nav-item { min-height: 38px !important; font-size: 14px !important; padding: 0 12px !important; }
+.sidebar-nav { position: relative; z-index: 2; }
+.sidebar-art { max-height: 132px !important; object-fit: cover !important; object-position: center bottom !important; }
+.home-top-grid { grid-template-columns: minmax(0, 1.2fr) minmax(310px, 0.8fr) !important; gap: 16px !important; }
+.home-top-grid .welcome-banner { min-height: 190px !important; padding: 20px 26px !important; border-radius: 22px !important; }
+.home-top-grid .spark-character { width: 170px !important; height: 198px !important; right: 18px !important; bottom: -8px !important; }
+.home-top-grid .welcome-copy { max-width: 68% !important; position: relative; z-index: 3; }
+.home-top-grid .welcome-copy h1 { font-size: 27px !important; margin-bottom: 8px !important; }
+.home-top-grid .welcome-copy p { font-size: 14.5px !important; line-height: 1.45 !important; margin-bottom: 14px !important; }
+.adaptation-card { padding: 18px 20px !important; border-radius: 22px !important; }
+.adaptation-card h2 { font-size: 20px !important; }
+.adaptation-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; margin-top: 14px !important; }
+.adaptation-stats > div { grid-template-columns: 1fr !important; gap: 3px !important; padding: 0 8px !important; }
+.adaptation-stats span { grid-row: auto !important; font-size: 16px !important; }
+.adaptation-stats b { font-size: 18px !important; }
+.adaptation-stats small { font-size: 10.5px !important; }
+@media (max-width: 1100px) { .home-top-grid { grid-template-columns: 1fr !important; } .home-top-grid .welcome-copy { max-width: 78% !important; } }
